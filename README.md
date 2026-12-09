@@ -1,62 +1,11 @@
 # Dự án ma
 
-Game Block: bắn súng trong đấu trường, làm bằng Unity.
-
 ## Thông tin kỹ thuật
-
-| Mục | Giá trị |
-|---|---|
-| Engine | Unity 6.3 LTS |
-| Render pipeline | URP (Universal 3D) |
-| Ngôn ngữ | C# |
-| Mô hình 3D | Blender, xuất `.fbx` |
-| Quản lý file nặng | Git LFS |
-
-## Bắt đầu (lần đầu tiên trên máy mới)
-
-1. Cài **Git**, **Git LFS**, **Unity Hub** và **Unity 6.3 LTS**.
-2. Bật Git LFS (chỉ làm một lần):
-   ```bash
-   git lfs install
-   ```
-3. Tải repo về:
-   ```bash
-   cd D:/GameDev
-   git clone https://github.com/phanyen06ym-ien/du-an-ma.git
-   cd du-an-ma
-   git checkout develop
-   ```
-4. Cài Smart Merge của Unity để gộp Scene/Prefab ít lỗi (sửa đường dẫn cho đúng bản Unity trên máy):
-   ```bash
-   git config merge.unityyamlmerge.name "Unity SmartMerge"
-   git config merge.unityyamlmerge.driver "'D:/Unity/Editors/6000.3.xf1/Editor/Data/Tools/UnityYAMLMerge.exe' merge -p %O %B %A %A"
-   git config merge.unityyamlmerge.recursive binary
-   ```
-5. Mở Unity Hub → **Add → Add project from disk** → chọn thư mục `du-an-ma`.
 
 ## Cấu trúc thư mục
 
-```
-Assets/
-├── _Project/
-│   ├── Scenes/
-│   ├── Scripts/
-│   │   ├── Player/
-│   │   ├── Enemy/
-│   │   ├── Managers/
-│   │   └── UI/
-│   ├── Prefabs/
-│   ├── Materials/
-│   ├── Models/
-│   ├── Animations/
-│   ├── Audio/
-│   └── UI/
-└── ThirdParty/
-```
-
 ## Quy trình làm việc
-
-Đọc kỹ [CONTRIBUTING.md](CONTRIBUTING.md) trước khi code. Tóm tắt:
+ [CONTRIBUTING.md](CONTRIBUTING.md) Tóm tắt:
 
 - `main`: bản ổn định, chỉ cập nhật khi phát hành. **Không push thẳng.**
 - `develop`: nhánh phát triển chung. **Không push thẳng.**

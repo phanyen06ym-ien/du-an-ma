@@ -1,62 +1,38 @@
 # Dự án ma
 
-Game Block: bắn súng trong đấu trường, làm bằng Unity.
+Dự án game làm bằng Unity. **Ý tưởng game chưa chốt** (đang ở Giai đoạn 1: lên kế hoạch).
 
 ## Thông tin kỹ thuật
 
 | Mục | Giá trị |
 |---|---|
-| Engine | Unity 6.3 LTS |
-| Render pipeline | URP (Universal 3D) |
-| Ngôn ngữ | C# |
-| Mô hình 3D | Blender, xuất `.fbx` |
-| Quản lý file nặng | Git LFS |
-
-## Bắt đầu (lần đầu tiên trên máy mới)
-
-1. Cài **Git**, **Git LFS**, **Unity Hub** và **Unity 6.3 LTS**.
-2. Bật Git LFS (chỉ làm một lần):
-   ```bash
-   git lfs install
-   ```
-3. Tải repo về:
-   ```bash
-   cd D:/GameDev
-   git clone https://github.com/phanyen06ym-ien/du-an-ma.git
-   cd du-an-ma
-   git checkout develop
-   ```
-4. Cài Smart Merge của Unity để gộp Scene/Prefab ít lỗi (sửa đường dẫn cho đúng bản Unity trên máy):
-   ```bash
-   git config merge.unityyamlmerge.name "Unity SmartMerge"
-   git config merge.unityyamlmerge.driver "'D:/Unity/Editors/6000.3.xf1/Editor/Data/Tools/UnityYAMLMerge.exe' merge -p %O %B %A %A"
-   git config merge.unityyamlmerge.recursive binary
-   ```
-5. Mở Unity Hub → **Add → Add project from disk** → chọn thư mục `du-an-ma`.
+| Engine | Unity 6.3 LTS (6000.3.30f1) |
+| Đồ họa | URP (Universal 3D) |
+| Ngôn ngữ | C#, viết bằng VS Code |
+| Mô hình 3D | Blender 5.2 LTS, xuất `.fbx` |
+| File nặng | Git LFS |
 
 ## Cấu trúc thư mục
 
 ```
 Assets/
-├── _Project/
+├── _Project/          ← mọi thứ của dự án
 │   ├── Scenes/
-│   ├── Scripts/
-│   │   ├── Player/
-│   │   ├── Enemy/
-│   │   ├── Managers/
-│   │   └── UI/
+│   ├── Scripts/  (Player, Enemy, Managers, UI)
 │   ├── Prefabs/
 │   ├── Materials/
 │   ├── Models/
 │   ├── Animations/
 │   ├── Audio/
 │   └── UI/
-└── ThirdParty/
+└── ThirdParty/        ← asset tải về
+Packages/              ← danh sách package
+ProjectSettings/       ← cài đặt project
 ```
 
 ## Quy trình làm việc
 
-Đọc kỹ [CONTRIBUTING.md](CONTRIBUTING.md) trước khi code. Tóm tắt:
+Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước khi code. Tóm tắt:
 
 - `main`: bản ổn định, chỉ cập nhật khi phát hành. **Không push thẳng.**
 - `develop`: nhánh phát triển chung. **Không push thẳng.**
@@ -64,7 +40,7 @@ Assets/
 
 ## Lộ trình
 
-- [ ] Giai đoạn 0: Chuẩn bị công cụ
+- [x] Giai đoạn 0: Chuẩn bị công cụ
 - [ ] Giai đoạn 1: Lên kế hoạch (thể loại, core loop, thắng/thua)
 - [ ] Giai đoạn 2: Dựng khung (sàn đấu, điều khiển, va chạm)
 - [ ] Giai đoạn 3: Gameplay (Enemy AI, Wave/Spawner, Health & Power-ups)

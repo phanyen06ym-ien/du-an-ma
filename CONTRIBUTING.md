@@ -35,6 +35,10 @@ git push -u origin feature/player-movement
 6. Chờ duyệt. Sửa theo góp ý (commit thêm vào cùng nhánh).
 7. Được duyệt thì bấm **Squash and merge**. Nhánh tự xóa sau khi merge.
 
+**Phát hành bản mới** (gộp `develop` vào `main`): tạo Pull Request từ `develop` vào `main`, chọn **Create a merge commit** (không dùng Squash, để hai nhánh không bị lệch lịch sử).
+
+**Bảo vệ nhánh:** `main` và `develop` đã được khóa. Không ai push thẳng được, không xóa được, không force push được. Mọi thay đổi phải qua Pull Request và được chủ dự án duyệt.
+
 ## 3. Cách viết commit
 
 Theo chuẩn Conventional Commits: `loai(pham-vi): mo ta ngan`

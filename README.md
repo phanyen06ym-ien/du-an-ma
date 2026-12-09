@@ -1,6 +1,6 @@
 # Dự án ma
 
-Game Block làm bằng Unity.
+Dự án game làm bằng Unity. **Ý tưởng game chưa chốt** (đang ở Giai đoạn 1: lên kế hoạch).
 
 ## Thông tin kỹ thuật
 

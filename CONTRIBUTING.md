@@ -128,7 +128,7 @@ Phạm vi không bắt buộc. Thay đổi đụng nhiều phần hoặc không 
 
 Dấu `!` dùng khi thay đổi làm hỏng thứ người khác đang dùng, ví dụ đổi tên biến trong file luật trận khiến script của người khác không chạy nữa. Khi đó ghi thêm ở chân commit: `BREAKING CHANGE: doi ten maxLives thanh livesPerMatch`.
 
-**Tiêu đề Pull Request cũng phải theo chuẩn này**, vì khi Squash and merge, tiêu đề PR trở thành commit trên `develop`. GitHub Actions tự kiểm tra tiêu đề PR mỗi khi mở hoặc sửa PR.
+**Tiêu đề Pull Request cũng phải theo chuẩn này**, vì khi Squash and merge, tiêu đề PR trở thành commit trên `develop`. GitHub Actions tự kiểm tra tiêu đề PR mỗi khi mở hoặc sửa PR (xem mục 7.5).
 
 ### 3.5. Ví dụ một vòng làm Issue #9
 
@@ -277,3 +277,18 @@ Issue chỉ được đóng khi đã tích hết tiêu chí chấp nhận.
 - [ ] Có đủ file `.meta`, không có `Library/`, `Temp/`, `Logs/`, `Build/`
 - [ ] Không sửa Scene hay Prefab của người khác ngoài phạm vi Issue
 - [ ] Code theo quy tắc C# (mục 5), không còn `Debug.Log` thừa
+
+### 7.5. Robot kiểm tra PR
+
+File `.github/workflows/pr-title.yml` chạy mỗi khi mở PR, sửa tiêu đề hoặc mô tả, hay đẩy thêm commit. Sai một mục là PR hiện dấu ✗ đỏ, kèm lời giải thích cách sửa.
+
+| Mục kiểm tra | Quy định | Ví dụ sai |
+|---|---|---|
+| Loại | 1 trong 11 loại ở mục 3.2 | `update: them menu` |
+| Phạm vi | Bỏ trống hoặc 1 trong 13 phạm vi ở mục 3.3 | `feat(abc): them menu` |
+| Mô tả | Không dấu, bắt đầu bằng chữ thường hoặc số, 2 đến 72 ký tự, không chấm cuối | `feat: Thêm menu.` |
+| Tên nhánh | `feature/`, `fix/`, `art/`, `docs/`, `chore/`, `hotfix/` + tên viết thường không dấu, nối bằng gạch ngang | `Feature/Joystick`, `yen-test` |
+| Nhánh đích | Mọi PR vào `develop`. Chỉ `develop` hoặc `hotfix/...` được vào `main` | `feature/abc` → `main` |
+| Issue liên quan | PR loại `feat`, `fix`, `perf`, `refactor`, `test` phải ghi `Closes #so-issue` trong mô tả | PR `feat` không có `Closes #` |
+
+Robot chưa kiểm tra file `.meta`, Git LFS, `Debug.Log` hay lỗi compile. Các mục đó reviewer kiểm tra theo mục 7.4.

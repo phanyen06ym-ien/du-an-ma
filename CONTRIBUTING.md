@@ -103,5 +103,23 @@ Ví dụ:
 
 ## 6. Issue
 
-- Mỗi lỗi hoặc tính năng tạo một **Issue** theo mẫu có sẵn.
-- Ghi `Closes #so-issue` trong mô tả PR để issue tự đóng khi merge.
+**Ai được tạo Issue nào:**
+
+| Loại Issue | Nhãn | Ai tạo | Tiêu đề |
+|---|---|---|---|
+| Phát triển: tính năng, sàn đấu, model, âm thanh, UI | `gameplay`, `level`, `camera`, `ui`, `art`, `test` | Chỉ Product Owner (Yến) | `feat(pham-vi): mo ta` |
+| Báo lỗi | `bug` | Ai cũng được, dùng mẫu **Báo lỗi** | `fix(pham-vi): mo ta loi` |
+
+Người khác muốn thêm việc phát triển thì nhắn Product Owner, hoặc mở Issue nhãn `change-request` để nhóm bàn ở Sprint Planning. Issue phát triển do người khác tạo sẽ được Product Owner đổi sang `change-request` hoặc đóng kèm lý do.
+
+**Mỗi Issue cần có:**
+- Tiêu đề theo Conventional Commits (mục 3).
+- Mô tả: làm gì, vì sao cần.
+- Tiêu chí chấp nhận dạng `- [ ]`, mỗi dòng kiểm tra được đúng hoặc sai. Ví dụ: `- [ ] Rơi khỏi sân thì trừ 1 mạng`.
+- Nhãn và Milestone (M1–M5).
+- Người làm: tự gán tên mình khi nhận việc ở Sprint Planning.
+
+**Khi làm:**
+- Không làm việc chưa có Issue, trừ sửa nhỏ dưới 10 phút.
+- Ghi `Closes #so-issue` trong mô tả PR để Issue tự đóng khi merge.
+- Issue chỉ được đóng khi đã tích hết tiêu chí chấp nhận.

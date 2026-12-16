@@ -34,12 +34,12 @@ git push -u origin feature/player-movement
 ```
 
 5. Lên GitHub → **Compare & pull request** → chọn đích là `develop` → điền mẫu PR.
-6. Chờ duyệt. Sửa theo góp ý (commit thêm vào cùng nhánh).
+6. Chờ review: GitHub tự gán 2 người còn lại làm reviewer. Sửa theo góp ý (commit thêm vào cùng nhánh). Xem mục 7.
 7. Được duyệt thì bấm **Squash and merge**. Nhánh tự xóa sau khi merge.
 
 **Phát hành bản mới** (gộp `develop` vào `main`): tạo Pull Request từ `develop` vào `main`, chọn **Create a merge commit** (không dùng Squash, để hai nhánh không bị lệch lịch sử).
 
-**Bảo vệ nhánh:** `main` và `develop` đã được khóa. Không ai push thẳng được, không xóa được, không force push được. Mọi thay đổi phải qua Pull Request và được chủ dự án duyệt.
+**Bảo vệ nhánh:** `main` và `develop` đã được khóa. Không ai push thẳng được, không xóa được, không force push được. Mọi thay đổi phải qua Pull Request và được một thành viên khác duyệt (xem mục 7).
 
 ## 3. Cách viết commit
 
@@ -239,3 +239,41 @@ Issue chỉ được đóng khi đã tích hết tiêu chí chấp nhận.
 | Nhận việc, tự gán tên mình | Developers, chọn ở Sprint Planning |
 | Duyệt `change-request` | Product Owner, sau khi cả nhóm bàn |
 | Đóng Issue không làm nữa | Product Owner, ghi lý do |
+
+## 7. Review và duyệt Pull Request
+
+### 7.1. Quy định
+
+- Mỗi PR **gán đủ 2 người còn lại** trong nhóm làm reviewer. GitHub tự gán nhờ file `.github/CODEOWNERS`. Nếu chưa thấy tự gán, người mở PR tự thêm ở mục **Reviewers**.
+- PR cần **ít nhất 1 Approve** từ một trong 2 reviewer thì mới merge được.
+- Không tự duyệt PR của mình.
+- Mọi góp ý (conversation) phải được xử lý và bấm **Resolve** trước khi merge.
+- Nếu đẩy thêm commit sau khi đã được Approve, approval cũ tự bị bỏ và cần duyệt lại.
+
+### 7.2. Các bước
+
+| Bước | Ai | Làm gì |
+|---|---|---|
+| 1. Mở PR | Người làm | Tiêu đề theo mục 3, mô tả ghi `Closes #so-issue`, điền mẫu PR |
+| 2. Gán reviewer | GitHub (tự động) | Gán 2 người còn lại làm reviewer |
+| 3. Review | Cả 2 reviewer | Đọc thay đổi ở tab **Files changed**, kéo nhánh về chạy thử nếu cần |
+| 4. Phản hồi | Reviewer | Chọn **Comment**, **Approve** hoặc **Request changes** |
+| 5. Sửa | Người làm | Sửa theo góp ý trên cùng nhánh, trả lời và Resolve từng góp ý |
+| 6. Merge | Người làm | Đủ 1 Approve, không còn góp ý mở, robot kiểm tra ✓ thì bấm **Squash and merge** |
+
+### 7.3. Ba lựa chọn khi review
+
+| Lựa chọn | Khi nào dùng |
+|---|---|
+| **Comment** | Hỏi hoặc góp ý nhỏ, chưa quyết định duyệt |
+| **Approve** | Đã xem, đạt yêu cầu, đồng ý merge |
+| **Request changes** | Có lỗi hoặc thiếu sót phải sửa trước khi merge |
+
+### 7.4. Reviewer kiểm tra gì
+
+- [ ] Tiêu đề PR và commit theo chuẩn Conventional Commits (mục 3)
+- [ ] Làm đủ tiêu chí chấp nhận của Issue liên quan
+- [ ] Bấm Play không có lỗi đỏ trong Console
+- [ ] Có đủ file `.meta`, không có `Library/`, `Temp/`, `Logs/`, `Build/`
+- [ ] Không sửa Scene hay Prefab của người khác ngoài phạm vi Issue
+- [ ] Code theo quy tắc C# (mục 5), không còn `Debug.Log` thừa

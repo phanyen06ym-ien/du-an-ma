@@ -1,7 +1,7 @@
 # Dự án ma
 
-Dự án game làm bằng Unity. Nội dung game **chưa quyết**, cả nhóm sẽ chốt khi đủ 3 thành viên.
-Kế hoạch và các quyết định ghi tại [docs/KE-HOACH.md](docs/KE-HOACH.md).
+Dự án game làm bằng Unity.
+Định hướng kỹ thuật và cách tổ chức tài nguyên: xem [docs/PROJECT-FOUNDATION.md](docs/PROJECT-FOUNDATION.md).
 
 ## Thành viên
 
@@ -39,7 +39,7 @@ Assets/
 └── ThirdParty/        ← asset tải về
 Packages/              ← danh sách package
 ProjectSettings/       ← cài đặt project
-docs/                  ← tài liệu kế hoạch
+docs/                  ← tài liệu dự án
 ```
 
 ## Quy trình làm việc

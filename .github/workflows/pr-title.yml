@@ -1,14 +1,14 @@
-name: Kiem tra tieu de PR
+name: Kiem tra Pull Request
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
   pull-requests: read
 
 jobs:
-  conventional-commits:
+  tieu-de:
     name: Tieu de PR theo Conventional Commits
     runs-on: ubuntu-latest
     steps:
@@ -16,6 +16,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          # 11 loai commit (CONTRIBUTING.md muc 3.2)
           types: |
             feat
             fix
@@ -28,4 +29,79 @@ jobs:
             ci
             chore
             revert
+          # 13 pham vi (CONTRIBUTING.md muc 3.3), khong bat buoc
+          scopes: |
+            core
+            player
+            input
+            camera
+            physics
+            combat
+            match
+            net
+            audio
+            ui
+            level
+            art
+            project
           requireScope: false
+          # Mo ta: khong dau, bat dau bang chu thuong hoac so, 2-72 ky tu, khong cham cuoi (muc 3.4)
+          subjectPattern: ^(?=.{2,72}$)[a-z0-9][ -~]*[^. ]$
+          subjectPatternError: |
+            Mo ta "{subject}" trong tieu de "{title}" chua dung quy dinh (CONTRIBUTING.md muc 3.4):
+            - viet tieng Viet khong dau
+            - bat dau bang chu thuong hoac so, vi du "them ...", "sua ...", "bo ..."
+            - dai 2 den 72 ky tu
+            - khong co dau cham o cuoi
+
+  quy-dinh:
+    name: Nhanh, nhanh dich va Issue lien quan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiem tra
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          loi=0
+          type="${TITLE%%[(:!]*}"
+
+          # 1. Ten nhanh (muc 1)
+          if [ "$BASE" = "main" ] && [ "$HEAD" = "develop" ]; then
+            echo "OK: PR phat hanh develop -> main"
+          elif printf '%s' "$HEAD" | grep -Eq '^(feature|fix|art|docs|chore|hotfix)/[a-z0-9]+(-[a-z0-9]+)*$'; then
+            echo "OK: ten nhanh '$HEAD'"
+          else
+            echo "::error::Ten nhanh '$HEAD' sai quy dinh. Dung feature/, fix/, art/, docs/, chore/ hoac hotfix/ + ten viet thuong khong dau, noi bang gach ngang (CONTRIBUTING.md muc 1)."
+            loi=1
+          fi
+
+          # 2. Nhanh dich: main chi nhan tu develop hoac hotfix/
+          if [ "$BASE" = "main" ]; then
+            case "$HEAD" in
+              develop|hotfix/*) echo "OK: nhanh dich main" ;;
+              *) echo "::error::Chi develop hoac hotfix/... duoc PR vao main. Hay doi nhanh dich thanh develop."; loi=1 ;;
+            esac
+          else
+            echo "OK: nhanh dich '$BASE'"
+          fi
+
+          # 3. Issue lien quan: bat buoc voi feat, fix, perf, refactor, test (muc 6.2)
+          if [ "$BASE" = "main" ] && [ "$HEAD" = "develop" ]; then
+            echo "OK: PR phat hanh khong can Closes #"
+          else
+            case "$type" in
+              feat|fix|perf|refactor|test)
+                if printf '%s' "$BODY" | grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+'; then
+                  echo "OK: co lien ket Issue"
+                else
+                  echo "::error::PR loai '$type' phai ghi 'Closes #so-issue' trong mo ta de lien ket Issue (CONTRIBUTING.md muc 6)."
+                  loi=1
+                fi ;;
+              *) echo "OK: loai '$type' khong bat buoc lien ket Issue" ;;
+            esac
+          fi
+
+          exit $loi

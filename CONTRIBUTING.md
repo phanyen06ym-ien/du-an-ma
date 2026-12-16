@@ -9,6 +9,8 @@
 | `feature/<ten-ngan>` | Tính năng mới | Người làm tính năng |
 | `fix/<ten-ngan>` | Sửa lỗi | Người sửa lỗi |
 | `art/<ten-ngan>` | Model, ảnh, âm thanh | Người làm mỹ thuật |
+| `docs/<ten-ngan>` | Tài liệu | Người viết tài liệu |
+| `chore/<ten-ngan>` | Cấu hình repo, CI, package | Người được giao |
 | `hotfix/<ten-ngan>` | Sửa gấp lỗi trên `main` | Trưởng dự án |
 
 Tên nhánh viết thường, không dấu, nối bằng gạch ngang. Ví dụ: `feature/player-movement`, `fix/enemy-stuck-wall`.
@@ -41,22 +43,47 @@ git push -u origin feature/player-movement
 
 ## 3. Cách viết commit
 
-Theo chuẩn Conventional Commits: `loai(pham-vi): mo ta ngan`
+Theo chuẩn [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<loai>(<pham-vi>): <mo ta ngan>
+
+[than commit, khong bat buoc]
+
+[chan commit, khong bat buoc, vi du: Closes #9]
+```
+
+**Loại** (theo bộ chuẩn `@commitlint/config-conventional`):
 
 | Loại | Khi nào dùng |
 |---|---|
-| `feat` | Thêm tính năng |
-| `fix` | Sửa lỗi |
-| `art` | Thêm hoặc sửa model, ảnh, âm thanh |
-| `refactor` | Sửa lại code, không đổi chức năng |
+| `feat` | Thêm tính năng, kể cả thêm model, ảnh, âm thanh mới |
+| `fix` | Sửa lỗi, kể cả sửa asset bị lỗi |
+| `docs` | Chỉ sửa tài liệu |
+| `style` | Chỉ đổi định dạng code (khoảng trắng, xuống dòng), không đổi chức năng |
+| `refactor` | Viết lại code, không thêm tính năng, không sửa lỗi |
 | `perf` | Tối ưu hiệu năng |
-| `docs` | Sửa tài liệu |
-| `chore` | Việc lặt vặt: cài package, đổi cài đặt |
+| `test` | Thêm hoặc sửa test |
+| `build` | Cài, nâng package Unity, đổi cài đặt build |
+| `ci` | Sửa GitHub Actions |
+| `chore` | Việc khác không thuộc các loại trên |
+| `revert` | Hoàn tác một commit trước đó |
+
+**Phạm vi** (không bắt buộc, theo thư mục `Assets/_Project/Scripts/` và các mảng của game): `core`, `player`, `input`, `camera`, `physics`, `combat`, `match`, `net`, `audio`, `ui`, `level`, `art`, `project`.
+
+**Quy tắc:**
+- Loại và phạm vi viết thường. Mô tả viết tiếng Việt không dấu, ngắn (dưới 72 ký tự), không chấm cuối câu.
+- Mô tả nói việc đã làm: `them ...`, `sua ...`, `bo ...`.
+- Thay đổi làm hỏng tương thích (ví dụ đổi cấu trúc file luật trận): thêm `!` sau loại hoặc phạm vi, và ghi `BREAKING CHANGE: ...` ở chân commit.
+- **Tiêu đề Pull Request cũng phải theo chuẩn này**, vì khi Squash and merge, tiêu đề PR trở thành commit trên `develop`. GitHub Actions sẽ tự kiểm tra tiêu đề PR; sai chuẩn thì không merge được.
 
 Ví dụ:
-- `feat(enemy): them AI duoi theo nguoi choi`
-- `fix(wave): sua loi sinh quai trung vi tri`
-- `art(player): them model nhan vat chinh`
+- `feat(input): them joystick ao di chuyen nhan vat`
+- `feat(level): them san dau lo lung cho scene thu nghiem`
+- `feat(art): them model nhan vat chinh`
+- `fix(physics): sua nhan vat xuyen qua san khi roi nhanh`
+- `build: nang Input System len 1.20.1`
+- `docs: chot luat choi 100 HP, 3 mang, 600 giay`
 
 ## 4. Quy tắc riêng cho Unity
 

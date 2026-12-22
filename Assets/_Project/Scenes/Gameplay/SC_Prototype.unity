@@ -751,10 +751,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_ArenaFloor
       objectReference: {fileID: 0}
-    - target: {fileID: 230001, guid: 89357332799f4b7e849f90881bd5ab27, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a23a694cbe4e6e743b2977dd7cc2281e, type: 2}
     - target: {fileID: 400001, guid: 89357332799f4b7e849f90881bd5ab27, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

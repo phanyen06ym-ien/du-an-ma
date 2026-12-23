@@ -1,6 +1,6 @@
 # Sprint 5 · Menu và lưu dữ liệu
 
-Mục tiêu dự kiến cho tuần 8–9. Chưa ghi kết quả.
+Mục tiêu dự kiến cho tuần 7 (25/01–31/01/2027). Chưa ghi kết quả.
 
 | Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
 |---|---|---|---|---|

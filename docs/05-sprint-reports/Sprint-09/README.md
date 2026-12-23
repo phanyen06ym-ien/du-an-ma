@@ -1,6 +1,6 @@
 # Sprint 9 · Ký APK và bàn giao
 
-Mục tiêu dự kiến cho tuần 15. Chưa ghi kết quả.
+Mục tiêu dự kiến cho tuần 12 (08/03–14/03/2027). Chưa ghi kết quả.
 
 | Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
 |---|---|---|---|---|

@@ -1,4 +1,6 @@
-# Kế hoạch 15 tuần dự kiến
+# Kế hoạch 12 tuần làm việc
+
+Dự án chạy từ 14/12/2026, nghỉ Tết từ 01/02 đến 07/02/2027 và nộp trước 18/03/2027. Ngày của từng Sprint xem ở [GANTT.md](GANTT.md), việc cần làm xem ở [WBS.md](WBS.md).
 
 Yến quản lý Backlog, Hậu điều phối Daily Scrum 15 phút trên Zalo. Cả ba tự nhận việc khi lập kế hoạch Sprint, tối đa hai người mỗi Issue.
 

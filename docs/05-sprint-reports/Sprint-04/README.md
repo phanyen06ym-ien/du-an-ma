@@ -1,6 +1,6 @@
 # Sprint 4 · Combat, HP và quyết định Online
 
-Mục tiêu dự kiến cho tuần 6–7. Chưa ghi kết quả.
+Mục tiêu dự kiến cho tuần 6 (18/01–24/01/2027). Chưa ghi kết quả.
 
 | Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
 |---|---|---|---|---|

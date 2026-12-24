@@ -1,6 +1,6 @@
 # Sprint 3 · Model và thử nghiệm vật lý
 
-Mục tiêu dự kiến cho tuần 4–5. Chưa ghi kết quả.
+Mục tiêu dự kiến cho tuần 4–5 (04/01–17/01/2027). Chưa ghi kết quả.
 
 | Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Sprint 6 · Tích hợp chế độ chơi, khóa tính năng
 
-Mục tiêu dự kiến cho tuần 10–11. Chưa ghi kết quả.
+Mục tiêu dự kiến cho tuần 8–9 (08/02–21/02/2027). Chưa ghi kết quả.
 
 | Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
 |---|---|---|---|---|

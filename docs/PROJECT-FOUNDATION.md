@@ -4,7 +4,7 @@ Trạng thái: Đề xuất kỹ thuật cho nhánh `feature/project-foundation`
 
 ## 1. Mục tiêu và phạm vi
 
-Chuẩn bị nền tảng cho game đối kháng vật lý 3D, Mobile-first, online/offline; camera trên cao nhìn chéo bám theo người chơi. Nhóm đã chốt luật: 100 HP, 3 mạng, trận tối đa 600 giây, loại khi hết mạng hoặc rơi khỏi sân. Công việc này chỉ tổ chức tài nguyên, không triển khai luật, scene, model hay multiplayer; không thay đổi KE-HOACH.md.
+Chuẩn bị nền tảng cho game đối kháng vật lý 3D, Mobile-first, online/offline; camera trên cao nhìn chéo bám theo người chơi. Nhóm đã chốt luật: 100 HP, 3 mạng, trận tối đa 600 giây, rơi khỏi sân mất 1 mạng, hết mạng thì thua. Luật đầy đủ xem [GAME-RULES.md](02-mobile-development/GAME-RULES.md). Công việc này chỉ tổ chức tài nguyên, không triển khai luật, scene, model hay multiplayer; không thay đổi KE-HOACH.md.
 
 ## 2. Môi trường giữ nguyên
 

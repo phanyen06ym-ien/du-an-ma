@@ -7,7 +7,7 @@ Bản thiết kế để ba người viết code khớp nhau trước khi làm p
 - **Luật trận:** [GAME-RULES.md](../GAME-RULES.md)
 - **Yêu cầu:** [SRS.md](../SRS.md)
 
-**Đã có trong code:** `PlayerMovement` (PR #22). Các lớp khác là dự kiến. Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
+**Đã có trong code:** `PlayerMovement` (#9), `MatchConfig`, `MatchTimer`, `MatchClock` (#37). Các lớp khác là dự kiến. Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
 
 ## 1. Ca sử dụng
 
@@ -83,9 +83,21 @@ classDiagram
     }
     class MatchTimer {
         +float Remaining
+        +bool IsRunning
         +bool IsExpired
+        +event Expired
+        +Start() void
+        +Stop() void
         +Tick(float deltaTime) void
         +Reset(float seconds) void
+    }
+    class MatchClock {
+        <<MonoBehaviour>>
+        -MatchConfig _config
+        -bool _startOnPlay
+        +MatchTimer Timer
+        +Restart() void
+        -FixedUpdate() void
     }
     class MatchRules {
         +Decide(int playerLives, int opponentLives, bool timeUp)$ MatchResult
@@ -132,7 +144,9 @@ classDiagram
     MatchManager --> "2" Fighter
     MatchManager --> MatchConfig
     MatchManager *-- LifeSystem
-    MatchManager *-- MatchTimer
+    MatchManager --> MatchClock
+    MatchClock *-- MatchTimer
+    MatchClock --> MatchConfig
     MatchManager ..> MatchRules
     MatchHud --> MatchManager : nghe, gọi chơi tiếp
     ResultScreen --> MatchManager : nghe, gọi chơi lại
@@ -145,6 +159,8 @@ Ghi chú:
 
 - `LivesPerMatch` là 3, `MatchDuration` là 600 giây. `RespawnDelay` nhóm chưa chốt.
 - `LifeSystem`, `MatchTimer`, `MatchRules` không kế thừa `MonoBehaviour` để viết test EditMode được (NFR07).
+- `MatchClock` chỉ gọi `Tick` cho `MatchTimer` theo thời gian của Unity. Khi có `MatchManager`, tắt `_startOnPlay` để `MatchManager` bắt đầu trận.
+- `MatchConfig` hiện mới có `MatchDuration`. `LivesPerMatch` và `RespawnDelay` thêm ở #35.
 - Camera bám theo dự kiến dùng `CinemachineCamera` có sẵn, chưa cần lớp riêng.
 - Joystick dùng `OnScreenStick` có sẵn của Input System, không có lớp riêng.
 
@@ -202,21 +218,23 @@ sequenceDiagram
 sequenceDiagram
     actor P as Người chơi
     participant M as MatchManager
-    participant T as MatchTimer
+    participant T as MatchClock
     participant C as MatchRules
     participant S as ResultScreen
     loop Mỗi FixedUpdate khi đang đấu
-        M->>T: Tick(deltaTime)
-        M->>C: Decide(mạng hai bên, T.IsExpired)
+        T->>T: Timer.Tick(deltaTime)
+        M->>C: Decide(mạng hai bên, Timer.IsExpired)
         C-->>M: MatchResult
     end
     opt Kết quả khác None
         M->>M: State = Ended
+        M->>T: Timer.Stop()
         M-->>S: MatchEnded(result)
         S-->>P: Thắng, thua hoặc hòa
     end
     P->>S: Bấm chơi lại
     S->>M: StartMatch()
+    M->>T: Restart()
     Note over M: 3 mạng, 600 giây, hai bên về điểm xuất hiện
 ```
 
@@ -281,7 +299,7 @@ Trong lúc một nhân vật chờ hồi sinh, trận vẫn ở `Playing` và đ
 | FR03 Rơi mất 1 mạng | `FallDetector`, `LifeSystem` | 3.2 |
 | FR04 Hồi sinh | `MatchManager`, `Fighter` | 3.2 |
 | FR05 Bắt đầu 3 mạng | `MatchConfig`, `LifeSystem` | 3.3 |
-| FR06 Đồng hồ 600 giây | `MatchConfig`, `MatchTimer` | 3.3 |
+| FR06 Đồng hồ 600 giây | `MatchConfig`, `MatchTimer`, `MatchClock` | 3.3 |
 | FR07 Hết mạng thì thua | `MatchRules` | 3.3 |
 | FR08 Hết giờ | `MatchTimer`, `MatchRules` | 3.3 |
 | FR09 HUD | `MatchHud` | 3.2 |

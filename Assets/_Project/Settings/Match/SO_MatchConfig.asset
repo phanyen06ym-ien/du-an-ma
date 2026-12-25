@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: SO_MatchConfig
   m_EditorClassIdentifier: DuAnMa::DuAnMa.Match.MatchConfig
   _matchDuration: 600
+  _livesPerMatch: 3
+  _respawnDelay: 2

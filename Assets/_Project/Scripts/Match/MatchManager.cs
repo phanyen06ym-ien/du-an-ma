@@ -25,12 +25,16 @@ namespace DuAnMa.Match
         [SerializeField] private int _opponentLives;
 
         private LifeSystem _lives;
+        private MatchTimer _timer;
         private FallDetector _source;
         private float _respawnDelay;
         private double _playerWait;
         private double _opponentWait;
 
         public event Action<Side, int> LivesChanged;
+        public event Action<MatchResult> MatchEnded;
+        public MatchResult Result { get; private set; }
+        public float Remaining => _timer?.Remaining ?? 0f;
         public bool IsRunning => _source != null;
 
         private void Start()
@@ -68,6 +72,9 @@ namespace DuAnMa.Match
             }
 
             _lives = new LifeSystem(_config.LivesPerMatch);
+            Result = MatchResult.None;
+            _timer = new MatchTimer(_config.MatchDuration);
+            _timer.Start();
             _respawnDelay = _config.RespawnDelay;
             _player.ResetForMatch(_playerSpawn);
             _opponent.ResetForMatch(_opponentSpawn);
@@ -90,6 +97,7 @@ namespace DuAnMa.Match
             }
 
             _source = null;
+            _timer?.Stop();
             _playerWait = 0d;
             _opponentWait = 0d;
         }
@@ -130,10 +138,35 @@ namespace DuAnMa.Match
 
         private void FixedUpdate()
         {
-            TickRespawns(Time.fixedDeltaTime);
+            TickMatch(Time.fixedDeltaTime);
         }
 
-        // Chi FixedUpdate goi khi choi. Test EditMode truyen thoi gian truc tiep.
+        public void TickMatch(float seconds)
+        {
+            if (!IsRunning || !(seconds > 0f) || float.IsInfinity(seconds))
+            {
+                return;
+            }
+
+            // Xet tat ca va cham cua buoc vat ly truoc, ke ca hai ben cung mat mang cuoi.
+            int player = LivesOf(Side.Player);
+            int opponent = LivesOf(Side.Opponent);
+            if (player > 0 && opponent > 0)
+            {
+                _timer.Tick(seconds);
+            }
+
+            Result = MatchRules.Decide(player, opponent, _timer.IsExpired);
+            if (Result != MatchResult.None)
+            {
+                StopMatch();
+                MatchEnded?.Invoke(Result);
+                return;
+            }
+
+            TickRespawns(seconds);
+        }
+
         public void TickRespawns(float seconds)
         {
             if (!IsRunning || !(seconds > 0f) || float.IsInfinity(seconds))
@@ -167,6 +200,7 @@ namespace DuAnMa.Match
         private string CheckSetup()
         {
             if (!isActiveAndEnabled || _config == null || _config.LivesPerMatch < 1 ||
+                !(_config.MatchDuration > 0f) || float.IsInfinity(_config.MatchDuration) ||
                 !(_config.RespawnDelay >= 0f) || float.IsInfinity(_config.RespawnDelay))
             {
                 return "Kiem tra trang thai Manager, MatchConfig, so mang va thoi gian hoi sinh.";

@@ -203,6 +203,65 @@ namespace DuAnMa.Tests
             Assert.IsFalse(Fall(_player));
         }
 
+        [TestCase(Side.Player, MatchResult.OpponentWin)]
+        [TestCase(Side.Opponent, MatchResult.PlayerWin)]
+        public void HetMang_DungDongHoVaKhongTruMangSauKetThuc(Side loser, MatchResult expected)
+        {
+            SetConfig(1, 2f);
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            _manager.TickMatch(1f);
+            float remaining = _manager.Remaining;
+            Assert.IsTrue(Fall(loser == Side.Player ? _player : _opponent));
+            _manager.TickMatch(0.02f);
+            Assert.IsFalse(_manager.IsRunning);
+            Assert.IsFalse(Fall(loser == Side.Player ? _opponent : _player));
+            _manager.TickMatch(remaining);
+            Assert.AreEqual(remaining, _manager.Remaining);
+            Assert.AreEqual(1, _manager.LivesOf(Side.Player) + _manager.LivesOf(Side.Opponent));
+            CollectionAssert.AreEqual(new[] { expected }, results);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void MatMangCuoiCungBuoc_HoaBatKeThuTu(bool playerFirst)
+        {
+            SetConfig(1, 2f);
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(playerFirst ? _player : _opponent));
+            Assert.IsTrue(Fall(playerFirst ? _opponent : _player));
+            _manager.TickMatch(0.02f);
+            _manager.TickMatch(0.02f);
+            CollectionAssert.AreEqual(new[] { MatchResult.Draw }, results);
+        }
+
+        [Test]
+        public void HetGio_DungHoiSinhVaBaoMotLanMoiTran()
+        {
+            var data = new SerializedObject(_config);
+            data.FindProperty("_matchDuration").floatValue = 1f;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            _manager.TickMatch(1f);
+            _manager.TickMatch(3f);
+            Assert.AreEqual(0f, _manager.Remaining);
+            Assert.IsFalse(_player.gameObject.activeSelf);
+            Assert.IsFalse(Fall(_opponent));
+            Assert.AreEqual(MatchResult.OpponentWin, _manager.Result);
+
+            _manager.StartMatch();
+            Assert.AreEqual(MatchResult.None, _manager.Result);
+            Assert.AreEqual(1f, _manager.Remaining);
+            _manager.TickMatch(1f);
+            CollectionAssert.AreEqual(new[] { MatchResult.OpponentWin, MatchResult.Draw }, results);
+        }
+
         private bool Fall(Fighter fighter)
         {
             return _zone.TryReportFall(fighter.GetComponent<BoxCollider>());

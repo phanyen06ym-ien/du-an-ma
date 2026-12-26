@@ -7,7 +7,7 @@ Bản thiết kế để ba người viết code khớp nhau trước khi làm p
 - **Luật trận:** [GAME-RULES.md](../GAME-RULES.md)
 - **Yêu cầu:** [SRS.md](../SRS.md)
 
-**Đã có trong code:** `PlayerMovement` (#9), `MatchConfig`, `MatchTimer`, `MatchClock` (#37). Các lớp khác là dự kiến. Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
+**Đã có trong code:** `PlayerMovement` (#9), `MatchConfig`, `MatchTimer`, `MatchClock` (#37), `MatchRules`, `MatchResult` (#38). Các lớp khác là dự kiến. Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
 
 ## 1. Ca sử dụng
 

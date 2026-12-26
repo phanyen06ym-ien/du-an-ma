@@ -11,7 +11,7 @@ Sơ đồ lớp, trình tự và trạng thái nằm ở [UML/README.md](UML/REA
 | Cấu hình | `MatchConfig` | `Settings/Match` | Số mạng, thời gian, thời gian chờ hồi sinh |
 | Giao diện | `MatchHud`, `ResultScreen` | `Scripts/UI` | Hiển thị, nhận nút bấm |
 
-Đã có `PlayerMovement` (#9), `MatchConfig`, `MatchTimer` và `MatchClock` (#37). Các lớp còn lại là thiết kế dự kiến.
+Đã có `PlayerMovement` (#9), `MatchConfig`, `MatchTimer` và `MatchClock` (#37), `MatchRules` và `MatchResult` (#38). Các lớp còn lại là thiết kế dự kiến.
 
 Mọi script trong `Scripts/` thuộc assembly `DuAnMa` (`Scripts/DuAnMa.asmdef`) để test gọi được. Dùng thêm package mới trong code thì thêm tên assembly của package đó vào mục Assembly Definition References. Test EditMode nằm trong `Tests/EditMode/`.
 

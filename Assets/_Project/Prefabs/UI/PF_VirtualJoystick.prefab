@@ -263,9 +263,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7948636283906631079}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9d677f1681015749b15c436eec6d880, type: 3}
+  m_Script: {fileID: 11500000, guid: bca7e42facc74b44ad66c2843ada2ed6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.OnScreen.OnScreenStick
+  m_EditorClassIdentifier: DuAnMa::DuAnMa.Gameplay.MovementStick
   m_MovementRange: 110
   m_DynamicOriginRange: 100
   m_ControlPath: <Gamepad>/leftStick

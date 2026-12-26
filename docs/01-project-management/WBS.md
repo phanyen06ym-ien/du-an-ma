@@ -35,7 +35,7 @@ Việc nào chưa có Issue thì Yến tạo trước khi nhóm nhận việc.
 | 1.1.1 | Sàn đấu | Prefab `PF_ArenaFloor` 12 × 12 m | | | #12 |
 | 1.1.2 | Scene chính, KillZone, điểm xuất hiện | Scene mở được, khối rơi chạm KillZone | 1.1.1 | | #11 |
 | 1.2.1 | Khối nhân vật và joystick ảo | Khối đi đúng hướng kéo trên điện thoại | | FR01 | #9 |
-| 1.2.2 | Bỏ lệnh di chuyển khi rời ứng dụng | Quay lại game, khối không tự chạy | 1.2.1 | FR14 | Chưa có |
+| 1.2.2 | Bỏ lệnh di chuyển khi rời ứng dụng | Quay lại game, khối không tự chạy | 1.2.1 | FR14 | #42 |
 | 1.3.1 | Camera bám theo người chơi | Đi ra 4 góc sân vẫn thấy nhân vật | 1.1.2, 1.2.1 | FR13 | Chưa có |
 | 1.3.2 | Đẩy nhau bằng va chạm | Đẩy được khối thứ hai rơi khỏi sân | 1.1.2, 1.2.1 | FR02 | Chưa có |
 | 1.4.1 | Mất mạng và hồi sinh | Rơi một lần mất đúng 1 mạng rồi về sân | 1.1.2 | FR03, FR04, FR05 | Chưa có |

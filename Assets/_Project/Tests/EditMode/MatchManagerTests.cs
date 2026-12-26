@@ -1,0 +1,237 @@
+using System.Collections.Generic;
+using DuAnMa.Gameplay;
+using DuAnMa.Match;
+using DuAnMa.Physics;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace DuAnMa.Tests
+{
+    // Goi cung ham voi OnTriggerEnter. Va cham that can thu them trong Play Mode.
+    public sealed class MatchManagerTests
+    {
+        private GameObject _root;
+        private MatchConfig _config;
+        private MatchManager _manager;
+        private FallDetector _zone;
+        private Fighter _player;
+        private Fighter _opponent;
+        private Transform _spawn1;
+        private Transform _spawn2;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _root = new GameObject("Test_MatchManager");
+            _config = ScriptableObject.CreateInstance<MatchConfig>();
+            SetConfig(3, 2f);
+            GameObject zone = CreateObject("KillZone");
+            zone.transform.position = Vector3.down * 6f;
+            zone.AddComponent<BoxCollider>().isTrigger = true;
+            _zone = zone.AddComponent<FallDetector>();
+            _player = CreateActor(Side.Player);
+            _opponent = CreateActor(Side.Opponent);
+            _spawn1 = CreateObject("SpawnPoint_01").transform;
+            _spawn2 = CreateObject("SpawnPoint_02").transform;
+            _spawn1.position = new Vector3(-3f, 1f, 0f);
+            _spawn2.position = new Vector3(3f, 1f, 0f);
+            _manager = CreateObject("Manager").AddComponent<MatchManager>();
+            var data = new SerializedObject(_manager);
+            data.FindProperty("_config").objectReferenceValue = _config;
+            data.FindProperty("_fallDetector").objectReferenceValue = _zone;
+            data.FindProperty("_player").objectReferenceValue = _player;
+            data.FindProperty("_opponent").objectReferenceValue = _opponent;
+            data.FindProperty("_playerSpawn").objectReferenceValue = _spawn1;
+            data.FindProperty("_opponentSpawn").objectReferenceValue = _spawn2;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.DestroyImmediate(_root);
+            Object.DestroyImmediate(_config);
+        }
+
+        [Test]
+        public void BatDau_LaySoMangTuConfigVaBaoDuHaiBen()
+        {
+            SetConfig(5, 1.25f);
+            var sides = new List<Side>();
+            _manager.LivesChanged += (side, lives) =>
+            {
+                sides.Add(side);
+                Assert.AreEqual(5, lives);
+            };
+            _manager.StartMatch();
+
+            Assert.IsTrue(_manager.IsRunning);
+            CollectionAssert.AreEquivalent(new[] { Side.Player, Side.Opponent }, sides);
+            Assert.AreEqual(5, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(5, _manager.LivesOf(Side.Opponent));
+        }
+
+        [TestCase(Side.Player, Side.Opponent)]
+        [TestCase(Side.Opponent, Side.Player)]
+        public void MotLanRoi_ChiTruMotMang_HoiSinhDungCho_VaRoiLai(Side side, Side other)
+        {
+            Fighter actor = side == Side.Player ? _player : _opponent;
+            Transform spawn = side == Side.Player ? _spawn1 : _spawn2;
+            _manager.StartMatch();
+            var changes = new List<int>();
+            _manager.LivesChanged += (who, count) =>
+            {
+                Assert.AreEqual(side, who);
+                changes.Add(count);
+            };
+
+            Rigidbody body = actor.GetComponent<Rigidbody>();
+            body.position = _zone.transform.position;
+            body.linearVelocity = new Vector3(1f, -10f, 0f);
+            body.angularVelocity = Vector3.right;
+            Assert.IsTrue(Fall(actor));
+            Assert.IsFalse(Fall(actor));
+            Assert.IsFalse(actor.gameObject.activeSelf);
+            Assert.AreEqual(2, _manager.LivesOf(side));
+
+            for (int i = 0; i < 99; i++)
+            {
+                _manager.TickRespawns(0.02f);
+            }
+
+            Assert.IsTrue(actor.IsRespawning);
+            _manager.TickRespawns(0.02f);
+            Assert.IsTrue(actor.gameObject.activeSelf);
+            Assert.IsFalse(actor.IsRespawning);
+            Assert.Less(Vector3.Distance(actor.transform.position, spawn.position), 0.001f);
+            Assert.Less(body.linearVelocity.sqrMagnitude, 0.000001f);
+            Assert.Less(body.angularVelocity.sqrMagnitude, 0.000001f);
+            Assert.IsTrue(Fall(actor));
+            CollectionAssert.AreEqual(new[] { 2, 1 }, changes);
+            Assert.AreEqual(1, _manager.LivesOf(side));
+            Assert.AreEqual(3, _manager.LivesOf(other));
+        }
+
+        [Test]
+        public void HaiBenRoiLechNhau_ChoHoiSinhDocLap()
+        {
+            SetConfig(3, 1.25f);
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            _manager.TickRespawns(0.5f);
+            Assert.IsTrue(Fall(_opponent));
+            _manager.TickRespawns(0.75f);
+            Assert.IsFalse(_player.IsRespawning);
+            Assert.IsTrue(_opponent.IsRespawning);
+            _manager.TickRespawns(0.5f);
+            Assert.IsFalse(_opponent.IsRespawning);
+            Assert.AreEqual(2, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(2, _manager.LivesOf(Side.Opponent));
+        }
+
+        [Test]
+        public void HaiBenMatMangCuoiCungBuoc_GhiNhanCaHaiVaKhongHoiSinh()
+        {
+            SetConfig(1, 2f);
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            Assert.IsTrue(Fall(_opponent));
+            _manager.TickRespawns(10f);
+            Assert.IsTrue(_player.IsEliminated);
+            Assert.IsTrue(_opponent.IsEliminated);
+            Assert.IsFalse(_player.gameObject.activeSelf);
+            Assert.IsFalse(_opponent.gameObject.activeSelf);
+            Assert.IsFalse(Fall(_player));
+            Assert.AreEqual(0, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(0, _manager.LivesOf(Side.Opponent));
+        }
+
+        [Test]
+        public void DungTran_KhongHoiSinhVaKhongNhanThemLuotRoi()
+        {
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            _manager.StopMatch();
+            _manager.TickRespawns(5f);
+            Assert.IsFalse(_manager.IsRunning);
+            Assert.IsFalse(_player.gameObject.activeSelf);
+            Assert.IsFalse(Fall(_opponent));
+            Assert.AreEqual(2, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(3, _manager.LivesOf(Side.Opponent));
+        }
+
+        [Test]
+        public void ChoiLai_XoaTrangThaiBiLoaiVaMoLaiPhatHienRoi()
+        {
+            SetConfig(1, 2f);
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            Assert.IsTrue(_player.IsEliminated);
+            SetConfig(3, 2f);
+            _manager.StartMatch();
+            Assert.IsFalse(_player.IsEliminated);
+            Assert.IsTrue(_player.gameObject.activeSelf);
+            Assert.AreEqual(3, _manager.LivesOf(Side.Player));
+            Assert.IsTrue(Fall(_player));
+            Assert.AreEqual(2, _manager.LivesOf(Side.Player));
+        }
+
+        [Test]
+        public void ChoBangKhong_VanChiMoLaiTuBuocVatLyTiepTheo()
+        {
+            SetConfig(3, 0f);
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(_player));
+            Assert.IsFalse(Fall(_player));
+            _manager.TickRespawns(0.02f);
+            Assert.IsTrue(_player.gameObject.activeSelf);
+            Assert.AreEqual(2, _manager.LivesOf(Side.Player));
+        }
+
+        [Test]
+        public void DoiThuGanNhamPlayer_BaoLoiVaDungKhoiDong()
+        {
+            var data = new SerializedObject(_opponent);
+            data.FindProperty("_side").intValue = (int)Side.Player;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            LogAssert.Expect(LogType.Error,
+                "MatchManager: Gan dung hai Fighter va dat Side la Player, Opponent.");
+            _manager.StartMatch();
+            Assert.IsFalse(_manager.IsRunning);
+            Assert.IsFalse(Fall(_player));
+        }
+
+        private bool Fall(Fighter fighter)
+        {
+            return _zone.TryReportFall(fighter.GetComponent<BoxCollider>());
+        }
+
+        private GameObject CreateObject(string name)
+        {
+            var instance = new GameObject(name);
+            instance.transform.SetParent(_root.transform, false);
+            return instance;
+        }
+
+        private Fighter CreateActor(Side side)
+        {
+            GameObject actor = CreateObject(side.ToString());
+            Fighter fighter = actor.AddComponent<Fighter>();
+            actor.AddComponent<BoxCollider>();
+            var data = new SerializedObject(fighter);
+            data.FindProperty("_side").intValue = (int)side;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return fighter;
+        }
+
+        private void SetConfig(int lives, float delay)
+        {
+            var data = new SerializedObject(_config);
+            data.FindProperty("_livesPerMatch").intValue = lives;
+            data.FindProperty("_respawnDelay").floatValue = delay;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

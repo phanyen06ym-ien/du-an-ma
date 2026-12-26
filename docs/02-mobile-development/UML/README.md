@@ -162,7 +162,7 @@ Ghi chú:
 - `MatchClock` chỉ gọi `Tick` cho `MatchTimer` theo thời gian của Unity. Khi có `MatchManager`, tắt `_startOnPlay` để `MatchManager` bắt đầu trận.
 - `MatchConfig` hiện mới có `MatchDuration`. `LivesPerMatch` và `RespawnDelay` thêm ở #35.
 - Camera bám theo dự kiến dùng `CinemachineCamera` có sẵn, chưa cần lớp riêng.
-- Joystick dùng `OnScreenStick` có sẵn của Input System, không có lớp riêng.
+- Joystick dùng `MovementStick` kế thừa `OnScreenStick` của Input System để hủy lần chạm khi rời ứng dụng (#42).
 
 ## 3. Trình tự
 
@@ -171,7 +171,7 @@ Ghi chú:
 ```mermaid
 sequenceDiagram
     actor P as Người chơi
-    participant J as OnScreenStick
+    participant J as MovementStick
     participant A as Action Move
     participant M as PlayerMovement
     participant R as Rigidbody
@@ -261,7 +261,7 @@ sequenceDiagram
     M->>M: State = Playing, Time.timeScale = 1
 ```
 
-Lệnh di chuyển do Input System xóa khi game mất tiêu điểm (thiết lập mặc định). Cần kiểm lại trên điện thoại bằng TC13. Nếu khối vẫn tự chạy thì `PlayerMovement` phải tự xóa lệnh.
+Khi mất tiêu điểm hoặc tạm ngưng, `PlayerMovement` đặt lại action `Move`. `MovementStick` đưa núm về tâm và bỏ qua thao tác kéo cũ. Chỉ nhận lần chạm mới khi ứng dụng đã hoạt động và có tiêu điểm. Kiểm tra trên Android theo TC13.
 
 ## 4. Trạng thái
 
@@ -307,7 +307,7 @@ Trong lúc một nhân vật chờ hồi sinh, trận vẫn ở `Playing` và đ
 | FR11 Chơi lại | `ResultScreen`, `MatchManager` | 3.3 |
 | FR12 Hết trận thì khóa | `MatchManager` | 3.2, 3.3 |
 | FR13 Camera bám theo | `CinemachineCamera` (có sẵn) | 2 |
-| FR14 Bỏ lệnh di chuyển | `OnScreenStick`, `PlayerMovement` | 3.1, 3.4 |
+| FR14 Bỏ lệnh di chuyển | `MovementStick`, `PlayerMovement` | 3.1, 3.4 |
 | FR15 Tạm dừng | `MatchManager`, `MatchHud` | 3.4 |
 
 ## 6. Chưa chốt

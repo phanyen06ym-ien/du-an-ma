@@ -33,6 +33,22 @@ namespace DuAnMa.Gameplay
             _moveAction.action.Enable();
         }
 
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused)
+            {
+                _moveAction?.action?.Reset();
+            }
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused)
+            {
+                _moveAction?.action?.Reset();
+            }
+        }
+
         private void FixedUpdate()
         {
             Vector2 input = Vector2.ClampMagnitude(_moveAction.action.ReadValue<Vector2>(), 1f);

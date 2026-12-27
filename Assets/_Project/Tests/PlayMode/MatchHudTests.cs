@@ -65,6 +65,53 @@ namespace DuAnMa.Tests
         }
 
         [UnityTest]
+        public IEnumerator BackgroundWaitsForConfirmation()
+        {
+            var hud = _match.GetComponent<MatchHud>();
+            float original = Time.timeScale;
+            try
+            {
+                Time.timeScale = .75f;
+                Assert.IsTrue(_zone.TryReportFall(_player.GetComponent<Collider>()));
+                float remaining = _match.Remaining;
+                hud.SendMessage("OnApplicationFocus", false);
+                hud.SendMessage("OnApplicationPause", true);
+                Assert.AreEqual(0f, Time.timeScale);
+                _button.onClick.Invoke();
+                Assert.AreEqual(0f, Time.timeScale);
+                hud.SendMessage("OnApplicationPause", false);
+                hud.SendMessage("OnApplicationFocus", true);
+                yield return new WaitForSecondsRealtime(.15f);
+                Assert.AreEqual("Tiếp tục", Read("Caption"));
+                Assert.AreEqual(remaining, _match.Remaining);
+                Assert.AreEqual(2, _match.LivesOf(Side.Player));
+                Assert.IsTrue(_player.IsRespawning);
+                _button.onClick.Invoke();
+                Assert.AreEqual(.75f, Time.timeScale);
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                Assert.Less(_match.Remaining, remaining);
+                hud.SendMessage("OnApplicationPause", true);
+                hud.enabled = false;
+                Assert.AreEqual(.75f, Time.timeScale);
+            }
+            finally
+            {
+                Time.timeScale = original;
+            }
+        }
+
+        [Test]
+        public void LosingFocusAfterMatchKeepsResult()
+        {
+            _match.TickMatch(600);
+            _match.SendMessage("OnApplicationFocus", false);
+            _match.SendMessage("OnApplicationFocus", true);
+            Assert.AreEqual("Hòa", Read("Result"));
+            Assert.AreEqual("Chơi lại", Read("Caption"));
+        }
+
+        [UnityTest]
         public IEnumerator ClockAndLivesFollowMatch()
         {
             _match.StartMatch();

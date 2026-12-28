@@ -7,6 +7,8 @@ namespace DuAnMa.Gameplay
     [DisallowMultipleComponent]
     public sealed class LocalPlayerCamera : MonoBehaviour
     {
+        private const float SnapDistance = 4f;
+
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _anchor;
         [SerializeField] private CinemachineBrain _brain;
@@ -24,6 +26,17 @@ namespace DuAnMa.Gameplay
             _waiting = true;
         }
 
+        private void Awake()
+        {
+            if (_anchor == null || _brain == null)
+            {
+                string missing = _anchor == null && _brain == null
+                    ? "_anchor va _brain"
+                    : (_anchor == null ? "_anchor" : "_brain");
+                Debug.LogWarning($"LocalPlayerCamera: Thieu {missing}. Kiem tra prefab trong Inspector.", this);
+            }
+        }
+
         private void OnEnable() => _waiting = true;
 
         private void LateUpdate()
@@ -37,7 +50,7 @@ namespace DuAnMa.Gameplay
             {
                 Vector3 target = _player.position;
                 target.y = _floorY;
-                if (_waiting || (target - _anchor.position).sqrMagnitude > 16f)
+                if (_waiting || (target - _anchor.position).sqrMagnitude > SnapDistance * SnapDistance)
                 {
                     _anchor.position = target;
                     _velocity = Vector3.zero;

@@ -21,6 +21,55 @@ namespace DuAnMa.UI
         private Text _action;
         private int _seconds = -1;
 
+        private bool _paused;
+        private bool _inBackground;
+        private bool _lostFocus;
+        private float _previousScale;
+
+        private void OnApplicationPause(bool paused)
+        {
+            _inBackground = paused;
+            if (paused)
+            {
+                PauseMatch();
+            }
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            _lostFocus = !focused;
+            if (!focused)
+            {
+                PauseMatch();
+            }
+        }
+
+        private void PauseMatch()
+        {
+            if (_paused || !isActiveAndEnabled || !_match.IsRunning)
+            {
+                return;
+            }
+
+            // FixedUpdate dung ca dong ho, hoi sinh va vat ly. UI van nhan cham.
+            _previousScale = Time.timeScale;
+            Time.timeScale = 0f;
+            _paused = true;
+            ShowDialog("Tạm dừng", "Tiếp tục");
+        }
+
+        private void ReleasePause()
+        {
+            if (!_paused)
+            {
+                return;
+            }
+
+            _paused = false;
+            Time.timeScale = _previousScale;
+            _overlay.SetActive(false);
+        }
+
         private void Awake()
         {
             _match = GetComponent<MatchManager>();
@@ -75,6 +124,7 @@ namespace DuAnMa.UI
 
         private void OnDisable()
         {
+            ReleasePause();
             _match.LivesChanged -= ShowLives;
             _match.MatchEnded -= ShowResult;
             _canvas.gameObject.SetActive(false);
@@ -111,7 +161,7 @@ namespace DuAnMa.UI
                 _opponent.text = $"ĐỐI THỦ   {lives}";
             }
 
-            if (_match.IsRunning)
+            if (_match.IsRunning && !_paused)
             {
                 _overlay.SetActive(false);
             }
@@ -119,6 +169,7 @@ namespace DuAnMa.UI
 
         private void ShowResult(MatchResult result)
         {
+            ReleasePause();
             string title = result switch
             {
                 MatchResult.PlayerWin => "Thắng",
@@ -138,6 +189,15 @@ namespace DuAnMa.UI
 
         private void Confirm()
         {
+            if (_paused)
+            {
+                if (!_inBackground && !_lostFocus)
+                {
+                    ReleasePause();
+                }
+                return;
+            }
+
             if (_match.Result != MatchResult.None)
             {
                 _match.StartMatch();

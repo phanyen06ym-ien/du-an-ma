@@ -15,7 +15,7 @@
 & "<thư mục Unity>\Unity.exe" -batchmode -quit -projectPath . -buildTarget Android -executeMethod DuAnMa.Editor.AndroidBuild.Development -apk "Builds\M1-Android-arm64.apk" -logFile "Builds\build.log"
 ```
 
-Lệnh dùng các scene đang bật trong Build Profiles và luôn tạo Development Build. Chạy `git status` trước và sau khi build. Nếu có tệp thay đổi, ghi rõ trong PR.
+Lệnh dùng các scene đang bật trong Build Profiles và luôn tạo Development Build. Chạy `git status` trước và sau khi build. Khi build, URP tự cập nhật `DefaultVolumeProfile`, `Mobile_RPAsset` và `UniversalRenderPipelineGlobalSettings` trong `Assets/Settings`. Không commit ba tệp này cùng bản build. Nếu có tệp khác thay đổi, ghi rõ trong PR.
 
 ## Kiểm tra trên thiết bị
 

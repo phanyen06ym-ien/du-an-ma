@@ -8,6 +8,14 @@
 - [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) ghi APK dựng trên nền `e64a9b3` với thay đổi #50 trước khi tạo commit `6145b6c`. Mã tích hợp vào develop là `3154232`. Không ghi APK này được dựng từ `4b23ae4`.
 - [Kiểm thử sau merge](../../04-testing/UNIT-TEST.md) trên `4b23ae4` đạt 86/86 EditMode và 9/9 PlayMode. [Galaxy A23](../../04-testing/DEVICE-TEST.md) đã thử một trận và chơi lại. [Đo hiệu năng](../../04-testing/TEST-REPORT.md) cho 29,93 FPS trên A23 và 28,01 FPS trên giả lập. Mục tiêu 30 FPS cho M4 cần chốt riêng.
 
+## Bản ứng viên 0.1.0 (2)
+
+- Dựng ngày 29/12/2026 từ commit sạch `88f2554` bằng [lệnh build](../../03-software-deployment/ANDROID-BUILD.md). SHA-256 `d6cc27f1676ddc57dbc4ba5b67cee351ca66a42b27213b409ee68782906ba1a6`. Yến đang giữ APK, chưa phân phối cho nhóm.
+- So với `develop` tại `8243f9c`, phần `Assets`, `Packages` và `ProjectSettings` chỉ thêm lệnh build trong Editor và tăng Version Code từ 1 lên 2. Mã chạy trong game không đổi.
+- Trong lúc build, URP tự cập nhật ba tệp cấu hình đồ họa. Không commit các thay đổi này.
+- Trên Galaxy A23, [9/13 ca đạt, 4 ca đạt một phần](../../04-testing/TEST-CASES.md), không ca nào trượt. Hai bộ test đạt 95/95.
+- FPS chưa đo lại. Số 29,93 thuộc bản 0.1.0 (1).
+
 ## Đối chiếu nguồn và bản cài cho #53
 
 | Nội dung | Kết quả kiểm tra | Giới hạn |
@@ -42,9 +50,9 @@
 
 ## Điều kiện cần Yến xác nhận
 
-- [ ] Xác định commit phát hành và kiểm chứng bản cài tương ứng. Nếu dựng lại, lưu mã băm mới, chạy lại các phép thử chịu ảnh hưởng và giữ riêng số liệu cũ.
-- [ ] Rà [TC01–TC13](../../04-testing/TEST-CASES.md), đặc biệt trận đủ 600 giây, hai trường hợp hết giờ và bốn góc camera. Ghi kết quả hoặc quyết định xử lý phần thiếu, kèm người phụ trách và hạn.
-- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Máy thật mới thử Android 12, chưa có minh chứng trên Android 7.1 hoặc khi cầm dọc máy. Thử thêm hoặc ghi lý do hoãn.
+- [ ] Chọn commit gắn tag. Sau khi squash merge, kiểm tra `Assets`, `Packages` và `ProjectSettings` giống `88f2554` rồi mới gắn tag trên commit của `develop`.
+- [ ] Chấp nhận hoặc yêu cầu thử tiếp [phần còn thiếu của TC08, TC11, TC12, TC13](../../04-testing/TEST-CASES.md). Ghi người phụ trách và hạn nếu hoãn.
+- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy. Máy thật mới thử Android 12, chưa có minh chứng trên Android 7.1. Thử thêm hoặc ghi lý do hoãn.
 - [ ] Ghi nhận phản hồi rằng lực đẩy làm trận kết thúc nhanh. Chốt thử lại ở M1 hay chuyển việc cân bằng sang M2. Ý định chơi lại chưa chứng minh gameplay đã vui.
 - [ ] Chốt máy tham chiếu, mục tiêu FPS, ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
 

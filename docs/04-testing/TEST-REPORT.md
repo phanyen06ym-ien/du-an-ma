@@ -1,8 +1,8 @@
 # Báo cáo kiểm thử
 
-Mỗi báo cáo cần ghi mốc, commit, phiên bản APK và thiết bị.
+**Rà soát sau merge ngày 29/12/2026** · Mã nguồn `4b23ae4`, Unity 6000.3.30f1 trên Windows. [Hai bộ test](UNIT-TEST.md) đạt 86/86 EditMode và 9/9 PlayMode, không trượt hoặc bỏ qua. Kết quả chạy trên Editor tách riêng khỏi APK được dựng trước commit tích hợp.
 
-Thống kê đạt, trượt, bị chặn và chưa chạy. Liệt kê lỗi mở, minh chứng và kết luận nghiệm thu.
+[Thiết bị](DEVICE-TEST.md) · [Phương pháp đo](PERFORMANCE-TEST.md) · [Đối chiếu ca thủ công](TEST-CASES.md) · [Biên bản chờ duyệt](../06-milestone-reports/M1-Prototype/README.md). Phần dưới giữ nguyên số liệu của #55 và #56.
 
 ## M1 – Kiểm thử luật trận (#49, NFR07)
 

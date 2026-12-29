@@ -1,12 +1,19 @@
-# Sprint 2 · Va chạm, mạng và APK
+# Sprint 02 · Tích hợp và nghiệm thu Prototype
 
-Mục tiêu dự kiến cho tuần 3 (28/12/2026–03/01/2027). Chưa ghi kết quả.
+28/12/2026–03/01/2027 · Cập nhật đến 29/12, Sprint đang diễn ra. Mục tiêu là một trận chơi được trên Android và đủ bằng chứng cho quyết định M1.
 
-| Issue | Người nhận | Tiêu chí | PR / demo | Kết quả |
-|---|---|---|---|---|
-| — | — | — | — | — |
+| Ngày gộp | Công việc | Kết quả |
+|---|---|---|
+| 28/12 | #46, #47, #48 | HUD, tạm dừng và camera đã vào develop. Camera chuyển tiếp từ Sprint 01 |
+| 29/12 | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Scene tích hợp, bản cài 0.1.0 (1), thử trên A23 |
+| 29/12 | [#55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55) | Thêm 11 ca EditMode, kiểm tra đồng hồ khi mất mạng cuối |
+| 29/12 | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | A23 đạt trung bình 29,93 FPS trong ba lượt 60 giây |
+| 29/12 | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Yến muốn chơi lại nhưng thấy lực đẩy và mức cạnh tranh cần cải thiện |
 
-## Tổng kết
+## Việc còn lại
 
-- Việc hoàn thành và việc chuyển tiếp —
-- Vướng mắc và thay đổi cho Sprint sau —
+- Yến đối chiếu bản cài với nguồn và quyết định tại [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53). Hồ sơ quản lý nằm ở [#59](https://github.com/phanyen06ym-ien/du-an-ma/pull/59).
+- Trung hỗ trợ rà các [ca thiếu minh chứng](../../04-testing/TEST-CASES.md). Hậu cập nhật lịch nếu phải thử lại.
+- Đề xuất cho buổi tổng kết là lưu mã nguồn trước khi build, lưu SHA-256 cùng APK và tách kết quả theo thiết bị. Khi nhiều người cùng sửa báo cáo, phân phần theo issue rồi kiểm tra lại sau merge.
+
+[Báo cáo kiểm thử](../../04-testing/TEST-REPORT.md) · [Biên bản M1](../../06-milestone-reports/M1-Prototype/README.md)

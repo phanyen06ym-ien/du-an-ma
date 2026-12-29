@@ -33,6 +33,6 @@ Dự án chưa xác định người bảo trợ. Đây là mục cần có tron
 ## Giới hạn và quyết định còn mở
 
 - [Dự toán](COST-PLAN.md) giả định 360 giờ công, tương đương 18 triệu đồng quy đổi trước dự phòng. Ghi riêng chi phí thực chi và xin ý kiến nhóm trước khi dùng dịch vụ trả phí.
-- Chốt thiết bị mục tiêu và ngưỡng FPS khi tổng kết M1. Galaxy A23 là máy đã thử trong [PR #54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54).
+- Máy mục tiêu là Galaxy A23, trung bình ít nhất 30 FPS ở M4, Yến chốt ngày 29/12/2026. Máy này đã thử trong [PR #54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54).
 - Xác nhận Unity/C# có đáp ứng bài tập lớn PROG3002 và cần trình diễn hệ thống nào cho INFO3004. Ghi quyết định online trước M3.
 - Mỗi thay đổi ảnh hưởng phạm vi, lịch hoặc chi phí đi qua [quy trình thay đổi](CHANGE-MANAGEMENT.md). Lưu ngày, người duyệt và liên kết quyết định trên issue liên quan.

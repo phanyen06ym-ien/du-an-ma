@@ -64,7 +64,7 @@ flowchart LR
 | **2** | **M2 Vertical slice** | **Một trận hoàn chỉnh, tag `v0.2.0`** |
 | 2.1 | Nhân vật | Model của Yến chạy được trong Unity |
 | 2.2 | Thử nghiệm ragdoll | Kết quả đo và quyết định dùng hay không |
-| 2.3 | HP và đấm | FR16 đến FR19 đạt |
+| 2.3 | HP, đấm và cân chỉnh lực đẩy | FR16 đến FR19 đạt. So sánh ít nhất hai mức lực đẩy trên Galaxy A23, ghi phản hồi |
 | 2.4 | Máy đối thủ | Máy tự tiến lại, đẩy và tránh mép sân (FR21) |
 | 2.5 | Âm thanh | Tiếng va chạm, rơi, thắng thua |
 | 2.6 | Giao diện trận | Thanh HP hai bên, nút đấm (FR20) |

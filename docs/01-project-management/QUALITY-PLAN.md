@@ -15,8 +15,8 @@ Robot trên PR chỉ kiểm tra tiêu đề, tên nhánh, nhánh đích và liê
 | Tiêu chuẩn | Mức | Tình trạng |
 |---|---|---|
 | Test tự động | Không có ca trượt trước khi gộp | 95/95 trên `4b23ae4`, xem [chi tiết](../04-testing/UNIT-TEST.md) |
-| Ca thủ công của mốc | Có kết quả riêng cho từng ca, hoặc quyết định hoãn | M1 còn thiếu, xem [TC01–TC13](../04-testing/TEST-CASES.md) |
-| FPS | Đề xuất trung bình từ 30 trên máy mục tiêu, đạt ở M4 | A23 đo 29,93 ở M1. Chưa chốt mục tiêu |
+| Ca thủ công của mốc | Có kết quả riêng cho từng ca, hoặc quyết định hoãn | M1 đạt 13/13 trên Galaxy A23, xem [TC01–TC13](../04-testing/TEST-CASES.md) |
+| FPS | Trung bình từ 30 trên Galaxy A23, đạt ở M4 | A23 đo 29,93 ở M1 |
 | Độ ổn định | Đề xuất 10 trận liên tiếp không thoát game, đạt ở M4 | Chưa đo |
 
 ## Khi không đạt

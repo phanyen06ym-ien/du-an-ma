@@ -13,7 +13,7 @@
 ## Việc còn lại
 
 - Yến đối chiếu bản cài với nguồn và quyết định tại [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53). Hồ sơ quản lý nằm ở [#59](https://github.com/phanyen06ym-ien/du-an-ma/pull/59).
-- Trung hỗ trợ rà các [ca thiếu minh chứng](../../04-testing/TEST-CASES.md). Hậu cập nhật lịch nếu phải thử lại.
+- Yến đã thử bản 0.1.0 (2) trên Galaxy A23, [13/13 ca đạt](../../04-testing/TEST-CASES.md). Trung review kết quả.
 - Đề xuất cho buổi tổng kết là lưu mã nguồn trước khi build, lưu SHA-256 cùng APK và tách kết quả theo thiết bị. Khi nhiều người cùng sửa báo cáo, phân phần theo issue rồi kiểm tra lại sau merge.
 
 [Báo cáo kiểm thử](../../04-testing/TEST-REPORT.md) · [Biên bản M1](../../06-milestone-reports/M1-Prototype/README.md)

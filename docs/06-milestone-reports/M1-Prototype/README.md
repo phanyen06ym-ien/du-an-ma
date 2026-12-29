@@ -8,6 +8,14 @@
 - [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) ghi APK dựng trên nền `e64a9b3` với thay đổi #50 trước khi tạo commit `6145b6c`. Mã tích hợp vào develop là `3154232`. Không ghi APK này được dựng từ `4b23ae4`.
 - [Kiểm thử sau merge](../../04-testing/UNIT-TEST.md) trên `4b23ae4` đạt 86/86 EditMode và 9/9 PlayMode. [Galaxy A23](../../04-testing/DEVICE-TEST.md) đã thử một trận và chơi lại. [Đo hiệu năng](../../04-testing/TEST-REPORT.md) cho 29,93 FPS trên A23 và 28,01 FPS trên giả lập. Mục tiêu 30 FPS cho M4 cần chốt riêng.
 
+## Bản ứng viên 0.1.0 (2)
+
+- Dựng ngày 29/12/2026 từ commit sạch `88f2554` bằng [lệnh build](../../03-software-deployment/ANDROID-BUILD.md). SHA-256 `d6cc27f1676ddc57dbc4ba5b67cee351ca66a42b27213b409ee68782906ba1a6`. Yến đang giữ APK, chưa phân phối cho nhóm.
+- So với `develop` tại `8243f9c`, phần `Assets`, `Packages` và `ProjectSettings` chỉ thêm lệnh build trong Editor và tăng Version Code từ 1 lên 2. Mã chạy trong game không đổi.
+- Trong lúc build, URP tự cập nhật ba tệp cấu hình đồ họa. Không commit các thay đổi này.
+- Trên Galaxy A23, [13/13 ca đạt](../../04-testing/TEST-CASES.md). Hai bộ test đạt 95/95.
+- FPS chưa đo lại. Số 29,93 thuộc bản 0.1.0 (1).
+
 ## Đối chiếu nguồn và bản cài cho #53
 
 | Nội dung | Kết quả kiểm tra | Giới hạn |
@@ -42,13 +50,15 @@
 
 ## Điều kiện cần Yến xác nhận
 
-- [ ] Xác định commit phát hành và kiểm chứng bản cài tương ứng. Nếu dựng lại, lưu mã băm mới, chạy lại các phép thử chịu ảnh hưởng và giữ riêng số liệu cũ.
-- [ ] Rà [TC01–TC13](../../04-testing/TEST-CASES.md), đặc biệt trận đủ 600 giây, hai trường hợp hết giờ và bốn góc camera. Ghi kết quả hoặc quyết định xử lý phần thiếu, kèm người phụ trách và hạn.
-- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Máy thật mới thử Android 12, chưa có minh chứng trên Android 7.1 hoặc khi cầm dọc máy. Thử thêm hoặc ghi lý do hoãn.
-- [ ] Ghi nhận phản hồi rằng lực đẩy làm trận kết thúc nhanh. Chốt thử lại ở M1 hay chuyển việc cân bằng sang M2. Ý định chơi lại chưa chứng minh gameplay đã vui.
-- [ ] Chốt máy tham chiếu, mục tiêu FPS, ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
+- [ ] Chọn commit gắn tag. Sau khi squash merge, kiểm tra `Assets`, `Packages` và `ProjectSettings` giống `88f2554` rồi mới gắn tag trên commit của `develop`.
+- [x] Thử [TC01–TC13](../../04-testing/TEST-CASES.md) trên Galaxy A23, gồm hai trận đủ 600 giây. Yến thực hiện ngày 29/12/2026.
+- [x] NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy.
+- [ ] NFR04. Đã chạy trên Android 12, chip ARM64. Nhóm không có máy Android 7.1. Đề xuất hoãn phần Android 7.1 sang kiểm thử thiết bị ở M4, chờ Yến xác nhận khi nghiệm thu.
+- [x] Lực đẩy làm trận kết thúc nhanh. Ngày 29/12/2026 Yến quyết định chuyển việc cân chỉnh sang M2, WBS 2.3.
+- [x] Ngày 29/12/2026 Yến chốt Galaxy A23 là máy mục tiêu, trung bình ít nhất 30 FPS ở M4. Xem [giới hạn 30 FPS cần gỡ trước khi đo](../../04-testing/PERFORMANCE-TEST.md).
+- [ ] Ghi ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
 
-**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Chưa ghi nhận quyết định chính thức.
+**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Cân chỉnh lực đẩy chuyển sang M2. Đề xuất chuyển thử Android 7.1 sang M4.
 
 ## M1 – Phản hồi chơi thử (#52)
 

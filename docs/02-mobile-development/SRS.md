@@ -106,7 +106,7 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 
 | Mã | Đặc tính | Yêu cầu | Mốc | Cách kiểm |
 |---|---|---|---|---|
-| NFR01 | Hiệu năng | Trung bình ít nhất 30 FPS trên máy mục tiêu (đề xuất) | M1 đo, M4 đạt | T, theo [PERFORMANCE-TEST.md](../04-testing/PERFORMANCE-TEST.md) |
+| NFR01 | Hiệu năng | Trung bình ít nhất 30 FPS trên máy mục tiêu Galaxy A23 | M1 đo, M4 đạt | T, theo [PERFORMANCE-TEST.md](../04-testing/PERFORMANCE-TEST.md) |
 | NFR02 | Hiệu năng | Giới hạn RAM và dung lượng APK: TBD | M4 | T |
 | NFR03 | Độ tin cậy | Chơi 10 trận liên tiếp không bị thoát game (đề xuất) | M4 | T |
 | NFR04 | Tương thích | Cài và chạy được trên Android 7.1 (API 25) trở lên, chip ARM64 | M1 | T |
@@ -134,6 +134,5 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 |---|---|---|
 | FR04 | Thời gian chờ và bảo vệ khi hồi sinh | Khi làm phần mất mạng của M1 |
 | FR21 | Máy đối thủ làm ở mốc nào | Sprint Planning gần nhất |
-| NFR01 | Điện thoại nào là máy mục tiêu, có giữ mức 30 FPS không | Kết thúc M1 |
 | NFR02 | Giới hạn RAM và dung lượng APK | Bắt đầu M4 |
 | NFR03 | Có giữ mức 10 trận không | Bắt đầu M4 |

@@ -8,6 +8,8 @@ Unity 6000.3.30f1 trên Windows · [develop tại 4b23ae4](https://github.com/ph
 | [PlayMode](../../Assets/_Project/Tests/PlayMode) | 9 | 0 | 0 | Joystick, HUD, tạm dừng và scene Prototype |
 | Tổng | 95 | 0 | 0 | Hai bộ chạy riêng trong Editor |
 
+Chạy lại ngày 29/12/2026 trên commit ứng viên `88f2554`. Kết quả vẫn 86/86 EditMode và 9/9 PlayMode.
+
 ## Cách chạy lại
 
 1. Ghi SHA của mã cần kiểm tra và các thay đổi chưa commit. Mở bằng đúng phiên bản trong [ProjectVersion.txt](../../ProjectSettings/ProjectVersion.txt).

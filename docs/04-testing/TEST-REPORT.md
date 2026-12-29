@@ -1,6 +1,8 @@
 # Báo cáo kiểm thử
 
-**Rà soát sau merge ngày 29/12/2026** · Mã nguồn `4b23ae4`, Unity 6000.3.30f1 trên Windows. [Hai bộ test](UNIT-TEST.md) đạt 86/86 EditMode và 9/9 PlayMode, không trượt hoặc bỏ qua. Kết quả chạy trên Editor tách riêng khỏi APK được dựng trước commit tích hợp.
+**Rà soát sau merge ngày 29/12/2026** · Mã nguồn `4b23ae4`, Unity 6000.3.30f1 trên Windows. [Hai bộ test](UNIT-TEST.md) đạt 86/86 EditMode và 9/9 PlayMode, không trượt hoặc bỏ qua. Kết quả chạy trên Editor tách riêng khỏi APK 0.1.0 (1), được dựng trước commit tích hợp.
+
+**Bản ứng viên 0.1.0 (2)** · Dựng từ `88f2554`, hai bộ test vẫn đạt 95/95. Trên Galaxy A23 đạt 13/13 ca. Xem [chi tiết](DEVICE-TEST.md). Số đo FPS bên dưới thuộc bản 0.1.0 (1).
 
 [Thiết bị](DEVICE-TEST.md) · [Phương pháp đo](PERFORMANCE-TEST.md) · [Đối chiếu ca thủ công](TEST-CASES.md) · [Biên bản chờ duyệt](../06-milestone-reports/M1-Prototype/README.md). Phần dưới giữ nguyên số liệu của #55 và #56.
 

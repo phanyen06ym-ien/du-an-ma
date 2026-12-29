@@ -3,7 +3,7 @@
 Danh sách việc phải làm để ra được game, chia theo sản phẩm bàn giao. Cách chia theo cấu trúc phân rã công việc (WBS) của PMI: các gói con cộng lại phải đủ 100% việc của gói cha, không thừa không thiếu.
 
 - **Người phụ trách:** Yến (Product Owner)
-- **Issue:** #29
+- **Lịch cơ sở** [#29](https://github.com/phanyen06ym-ien/du-an-ma/issues/29) · **Cập nhật** [#58](https://github.com/phanyen06ym-ien/du-an-ma/issues/58)
 - **Lịch:** [GANTT.md](GANTT.md)
 
 M1 chia tới gói việc để giao ngay. M2 đến M5 chia tới tầng 2, chia tiếp ở Sprint Planning đầu tiên của mốc đó.
@@ -28,39 +28,34 @@ flowchart LR
 
 ## 2. M1 Prototype
 
-Việc nào chưa có Issue thì Yến tạo trước khi nhóm nhận việc.
+**Ngày 29/12/2026 · 11/16 gói đã gộp vào develop, 4 PR mở, 1 gói chờ nghiệm thu.** Đây là số gói theo trạng thái, không phải phần trăm công sức. Chưa có quyết định phát hành.
 
-| Mã | Gói việc | Đầu ra kiểm tra được | Cần xong trước | Yêu cầu | Issue |
-|---|---|---|---|---|---|
-| 1.1.1 | Sàn đấu | Prefab `PF_ArenaFloor` 12 × 12 m | | | #12 |
-| 1.1.2 | Scene chính, KillZone, điểm xuất hiện | Scene mở được, khối rơi chạm KillZone | 1.1.1 | | #11 |
-| 1.2.1 | Khối nhân vật và joystick ảo | Khối đi đúng hướng kéo trên điện thoại | | FR01 | #9 |
-| 1.2.2 | Bỏ lệnh di chuyển khi rời ứng dụng | Quay lại game, khối không tự chạy | 1.2.1 | FR14 | #42 |
-| 1.3.1 | Camera bám theo người chơi | Đi ra 4 góc sân vẫn thấy nhân vật | 1.1.2, 1.2.1 | FR13 | Chưa có |
-| 1.3.2 | Đẩy nhau bằng va chạm | Đẩy được khối thứ hai rơi khỏi sân | 1.1.2, 1.2.1 | FR02 | Chưa có |
-| 1.4.1 | Mất mạng và hồi sinh | Rơi một lần mất đúng 1 mạng rồi về sân | 1.1.2 | FR03, FR04, FR05 | Chưa có |
-| 1.4.2 | Đồng hồ trận | Đếm từ 600 giây về 0, không âm | | FR06 | Chưa có |
-| 1.4.3 | Kết thúc trận và tính thắng thua | Đúng bảng kết quả trong `GAME-RULES.md` | 1.4.1, 1.4.2 | FR07, FR08, FR12 | Chưa có |
-| 1.4.4 | HUD, màn kết quả, chơi lại | Hiện số mạng, đồng hồ, kết quả và nút chơi lại | 1.4.3 | FR09, FR10, FR11 | Chưa có |
-| 1.4.5 | Tạm dừng khi rời ứng dụng | Đồng hồ dừng, hỏi trước khi chơi tiếp | 1.4.2, 1.4.4 | FR15 (ưu tiên Vừa) | Chưa có |
-| 1.5.1 | Test tự động cho luật trận | Test EditMode của số mạng, đồng hồ, thắng thua đều đạt | 1.4.3 | NFR07 | Chưa có |
-| 1.5.2 | Build APK bản M1 | APK cài và chạy trọn một trận trên điện thoại | 1.3.1, 1.3.2, 1.4.4 | NFR04, NFR05, NFR06 | Chưa có |
-| 1.5.3 | Đo FPS | Kết quả đo ghi vào `TEST-REPORT.md` | 1.5.2 | NFR01 | Chưa có |
-| 1.5.4 | Chơi thử | Cả nhóm trả lời: đẩy nhau cho rơi có vui không? | 1.5.2 | | Chưa có |
-| 1.5.5 | Nghiệm thu M1 | Biên bản mốc, tag `v0.1.0` | 1.2.2, 1.5.1, 1.5.3, 1.5.4 | | Chưa có |
+Đối chiếu [đặc tả](../02-mobile-development/SRS.md), [ca kiểm thử](../04-testing/TEST-CASES.md), [phân công](RACI.md) và [lịch](GANTT.md). Mỗi hàng có một đầu ra riêng. Ví dụ 1.4.3 quyết định kết quả, 1.4.4 hiển thị kết quả và 1.5.1 kiểm chứng độc lập. Có thể thử riêng trước khi đủ phụ thuộc, nhưng chỉ tính hoàn thành khi đầu ra đã được kiểm tra và gộp. Riêng 1.5.5 cần quyết định của Product Owner.
 
-Mã yêu cầu lấy từ [SRS.md](../02-mobile-development/SRS.md). Ca kiểm thử nằm ở [TEST-CASES.md](../04-testing/TEST-CASES.md).
+| WBS | Gói | Đầu ra và điều kiện kiểm tra | Phụ thuộc | SRS và kiểm thử | Issue | PR | 29/12 |
+|---|---|---|---|---|---|---|---|
+| 1.1.1 | Sàn đấu | PF_ArenaFloor rộng 12 × 12 m, có collider, đặt vào scene không mất vật liệu | — | Hỗ trợ FR02 · TC02 | [#12](https://github.com/phanyen06ym-ien/du-an-ma/issues/12) | [#17](https://github.com/phanyen06ym-ien/du-an-ma/pull/17) | Đã gộp |
+| 1.1.2 | Sân chính | SC_Prototype có hai điểm xuất hiện và KillZone nhận vật rơi | 1.1.1 | Hỗ trợ FR03–05 · TC03–05 | [#11](https://github.com/phanyen06ym-ien/du-an-ma/issues/11) | [#16](https://github.com/phanyen06ym-ien/du-an-ma/pull/16) | Đã gộp |
+| 1.2.1 | Nhân vật và joystick | PF_Player di chuyển theo hướng kéo trên Android | — | FR01 · TC01 | [#9](https://github.com/phanyen06ym-ien/du-an-ma/issues/9) | [#22](https://github.com/phanyen06ym-ien/du-an-ma/pull/22) | Đã gộp |
+| 1.2.2 | Hủy lệnh cũ | Thả tay hoặc rời ứng dụng đưa cần về tâm, kéo mới được nhận | 1.2.1 | FR14 · TC01, TC13 | [#42](https://github.com/phanyen06ym-ien/du-an-ma/issues/42) | [#43](https://github.com/phanyen06ym-ien/du-an-ma/pull/43) | Đã gộp |
+| 1.3.1 | Camera | PF_PlayerCamera bám người chơi, thấy nhân vật và mép sân ở cả bốn góc | 1.1.2, 1.2.1 | FR13 · TC12 | [#33](https://github.com/phanyen06ym-ien/du-an-ma/issues/33) | [#48](https://github.com/phanyen06ym-ien/du-an-ma/pull/48) | Đã gộp |
+| 1.3.2 | Lực đẩy | PF_Opponent dịch chuyển khi va chạm và có thể bị đẩy khỏi sân | 1.1.2, 1.2.1 | FR02 · TC02 | [#34](https://github.com/phanyen06ym-ien/du-an-ma/issues/34) | [#36](https://github.com/phanyen06ym-ien/du-an-ma/pull/36) | Đã gộp |
+| 1.4.1 | Mạng và hồi sinh | Mỗi bên có 3 mạng, rơi mất đúng 1, còn mạng thì trở về sân sau 2 giây | 1.1.2, 1.3.2, [#23](https://github.com/phanyen06ym-ien/du-an-ma/issues/23) | FR03–05 · TC03–05 | [#35](https://github.com/phanyen06ym-ien/du-an-ma/issues/35) | [#40](https://github.com/phanyen06ym-ien/du-an-ma/pull/40) | Đã gộp |
+| 1.4.2 | Đồng hồ | MatchTimer đếm từ 600 về 0 giây, không âm | — | FR06 · TC06 | [#37](https://github.com/phanyen06ym-ien/du-an-ma/issues/37) | [#39](https://github.com/phanyen06ym-ien/du-an-ma/pull/39) | Đã gộp |
+| 1.4.3 | Kết quả | MatchManager kết luận một lần, hết giờ so mạng, dừng cập nhật khi kết thúc | 1.4.1, 1.4.2 | FR07, FR08, FR12 · TC07–08, TC11 | [#38](https://github.com/phanyen06ym-ien/du-an-ma/issues/38) | [#41](https://github.com/phanyen06ym-ien/du-an-ma/pull/41) | Đã gộp |
+| 1.4.4 | HUD và chơi lại | Hiện mạng, giờ và một kết quả. Chơi lại đặt lại vị trí, 3 mạng và 600 giây | 1.4.3 | FR09–11 · TC09–10 | [#44](https://github.com/phanyen06ym-ien/du-an-ma/issues/44) | [#46](https://github.com/phanyen06ym-ien/du-an-ma/pull/46) | Đã gộp |
+| 1.4.5 | Tạm dừng | Đóng băng đồng hồ và hồi sinh, chỉ chạy khi người chơi xác nhận | 1.4.2, 1.4.4, 1.2.2 | FR15 · TC13 | [#45](https://github.com/phanyen06ym-ien/du-an-ma/issues/45) | [#47](https://github.com/phanyen06ym-ien/du-an-ma/pull/47) | Đã gộp |
+| 1.5.1 | Kiểm thử luật | Báo cáo EditMode ghi commit, số đạt và trượt, kiểm tra không phát kết quả hai lần | 1.4.1, 1.4.2, 1.4.3 | NFR07 · TC03–08, TC11 | [#49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) | [#55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55) | Chờ duyệt |
+| 1.5.2 | APK M1 | APK ARM64 chơi trọn trận và chơi lại. Ghi phiên bản, mã nguồn, máy, ảnh hai tỷ lệ và nơi tải | 1.3.1, 1.3.2, 1.4.1–5 | NFR04–06 · TC01–13 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Chờ duyệt |
+| 1.5.3 | Hiệu năng | Bảng FPS khi di chuyển và va chạm ghi máy, cấu hình, bản build, thời lượng và giới hạn phép đo | 1.5.2 | NFR01 · đo M1 | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Chờ duyệt |
+| 1.5.4 | Chơi thử | Mỗi người chơi một trận trên điện thoại, ghi thiết bị, bản build, cảm nhận lực đẩy và ý định chơi lại | 1.5.2 | Đánh giá FR01, FR02, FR13 | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Chờ duyệt |
+| 1.5.5 | Nghiệm thu | Biên bản đối chiếu 16 gói, tồn đọng, quyết định của Yến và tag v0.1.0 nếu đạt | 1.2.2, 1.5.1–4 | Toàn bộ M1 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Chờ quyết định |
 
-### Chuỗi việc quyết định ngày xong M1
+### Điều kiện chuyển sang nghiệm thu
 
-```mermaid
-flowchart LR
-    A[1.1.2 Scene chính] --> B[1.4.1 Mất mạng] --> C[1.4.3 Kết thúc trận] --> D[1.4.4 HUD, kết quả] --> E[1.5.2 Build APK] --> F[1.5.3 Đo FPS<br/>1.5.4 Chơi thử] --> G[1.5.5 Nghiệm thu]
-```
-
-Đây là chuỗi có nhiều bước nối tiếp nhất. Việc nào trong chuỗi trễ thì M1 trễ theo. Nhóm chưa ước lượng giờ cho từng gói nên chưa tính được đường găng chính xác.
-
-**Làm được ngay, không phải chờ ai:** 1.4.2 đồng hồ trận.
+- Bản #50 dùng cả tạm dừng và hủy input. Kiểm tra chung TC13 dù mỗi phần có PR riêng. [Điều khiển](../02-mobile-development/MOBILE-INPUT.md) và [vòng đời](../02-mobile-development/APP-LIFECYCLE.md) mô tả hai trách nhiệm này.
+- Đối chiếu bản APK với mã nguồn trước khi so sánh số liệu. #56 ghi nhận LDPlayer, cần phân biệt với điện thoại. #57 cần đủ phản hồi có tên thiết bị của từng thành viên. Xem [rủi ro](RISK-REGISTER.md).
+- Yến ghi quyết định vào [biên bản M1](../06-milestone-reports/M1-Prototype/README.md). Chỉ tạo tag trên commit đã kiểm thử khi đạt. Xử lý thay đổi phạm vi theo mục 5.
 
 ## 3. M2 đến M5
 
@@ -100,5 +95,5 @@ Máy đối thủ làm ở M2 (Yến chọn ngày 23/12/2026, nhóm xác nhận 
 ## 5. Quy tắc cập nhật
 
 - Mỗi gói việc của M1 thành 1 Issue, tối đa 2 người làm. Tiêu đề Issue theo [CONTRIBUTING.md](../../CONTRIBUTING.md).
-- Người làm và trạng thái xem trên GitHub, không ghi lại ở đây.
+- GitHub là nguồn trạng thái hiện tại. Khi chốt Sprint, cập nhật ngày đối chiếu, PR và số gói cùng lúc.
 - Thêm hoặc bỏ gói việc thì mở Issue `change-request` theo [CHANGE-MANAGEMENT.md](CHANGE-MANAGEMENT.md). Mã đã bỏ không dùng lại.

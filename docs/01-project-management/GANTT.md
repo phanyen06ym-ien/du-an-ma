@@ -17,7 +17,7 @@ Bản trước dự kiến 15 tuần làm việc. Tính từ 14/12/2026 và ngh�
 | M4 | 3 tuần | 2 tuần |
 | M5 | 1 tuần | 1 tuần |
 
-Nhóm duyệt cách rút này khi review PR của Issue #29.
+Lịch cơ sở theo [PR #31](https://github.com/phanyen06ym-ien/du-an-ma/pull/31). Giữ nguyên mốc gốc để so sánh.
 
 ## 2. Lịch theo Sprint
 
@@ -67,27 +67,73 @@ gantt
     Dự phòng           :crit, dp, after s9, 4d
 ```
 
-## 4. Lịch chi tiết M1
+## 4. Tiến độ M1 ngày 29/12/2026
 
-| Sprint | Gói việc |
-|---|---|
-| 1 | 1.1.1, 1.1.2, 1.2.1, 1.2.2, 1.3.1, 1.4.2 |
-| 2 | 1.3.2, 1.4.1, 1.4.3, 1.4.4, 1.4.5, 1.5.1 đến 1.5.5 |
+Mốc M1 là cuối ngày 03/01/2027. Sau ngày 29/12 còn 5 ngày lịch, gồm ngày 01/01 và cuối tuần. Chỉ 30–31/12 là ngày trong tuần ngoài ngày lễ. Hậu cần xác nhận lịch trực trước khi dựa vào thời gian cuối tuần.
 
-**Sprint 2 chỉ có 1 tuần, có ngày nghỉ 01/01, mà phải làm phần lớn luật trận.** Để kịp:
+[Lịch gốc](https://github.com/phanyen06ym-ien/du-an-ma/pull/31) phân bổ theo Sprint. Bảng dùng cửa sổ kế hoạch chung của Sprint, chưa có ngày riêng từng gói. Ngày theo UTC+7. **Bắt đầu thực tế chưa được xác nhận** cho cả 16 gói. Ngày lập issue và mở PR là hai mốc quan sát riêng. Hoàn tất kỹ thuật tính khi merge. Khoảng review tính cả hai ngày đầu và cuối, không đo giờ lập trình. Độ lệch bằng ngày merge trừ ngày cuối Sprint theo ngày lịch. Dấu âm là sớm.
 
-- Merge #11 và #9 trước 27/12, vì hầu hết việc của Sprint 2 cần hai phần này.
-- Làm 1.4.2 (đồng hồ) ngay trong Sprint 1 vì không phụ thuộc việc nào.
-- Nếu ngày 31/12 vẫn chưa có APK chơi trọn trận, dời 1.4.5 (ưu tiên Vừa) sang M2.
+| WBS | Kế hoạch từ → đến | Mở issue | Mở PR | Hoàn tất | Review (ngày) | Lệch (ngày) |
+|---|---|---|---|---|---|---|
+| 1.1.1 | 14/12 → 27/12 | 16/12 | 19/12 | 22/12 | 4 | -5 |
+| 1.1.2 | 14/12 → 27/12 | 16/12 | 18/12 | 24/12 | 7 | -3 |
+| 1.2.1 | 14/12 → 27/12 | 16/12 | 22/12 | 23/12 | 2 | -4 |
+| 1.2.2 | 14/12 → 27/12 | 26/12 | 26/12 | 26/12 | 1 | -1 |
+| 1.3.1 | 14/12 → 27/12 | 23/12 | 28/12 | 28/12 | 1 | 1 |
+| 1.3.2 | 28/12 → 03/01 | 23/12 | 24/12 | 24/12 | 1 | -10 |
+| 1.4.1 | 28/12 → 03/01 | 23/12 | 26/12 | 26/12 | 1 | -8 |
+| 1.4.2 | 14/12 → 27/12 | 24/12 | 24/12 | 25/12 | 2 | -2 |
+| 1.4.3 | 28/12 → 03/01 | 24/12 | 26/12 | 26/12 | 1 | -8 |
+| 1.4.4 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
+| 1.4.5 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
+| 1.5.1 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
+| 1.5.2 | 28/12 → 03/01 | 28/12 | 28/12 | — | — | Chưa chốt |
+| 1.5.3 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
+| 1.5.4 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
+| 1.5.5 | 28/12 → 03/01 | 28/12 | — | — | — | Chưa chốt |
 
-## 5. Khi bị trễ (đề xuất)
+Đối chiếu từng dòng với [issue và PR](WBS.md). Trong 6 gói Sprint 01, camera chậm 1 ngày. Va chạm, hồi sinh và kết quả được gộp sớm. [Báo cáo Sprint 01](../05-sprint-reports/Sprint-01/README.md) giữ nguyên mốc chốt 27/12.
 
-1. Hậu ghi tuần thực tế và lý do vào bảng dưới ở cuối mỗi Sprint.
-2. Trễ dưới 1 tuần: bỏ bớt việc ưu tiên Vừa của mốc đó.
-3. Trễ từ 1 tuần: họp cả nhóm, bớt tính năng. Không dời hạn nộp, không bỏ kiểm thử.
+## 5. Phụ thuộc và dự báo
 
-Lịch này không có thời gian cho chơi online. Muốn làm online thì phải bỏ bớt việc khác.
+```mermaid
+flowchart LR
+  A["1.1.1 Sàn"] --> B["1.1.2 Sân"]
+  B --> C["1.3.1 Camera"]
+  B --> D["1.3.2 Va chạm"]
+  J["1.2.1 Joystick"] --> C
+  J --> D
+  J --> K["1.2.2 Xóa lệnh"]
+  D --> E["1.4.1 Hồi sinh"]
+  E --> F["1.4.3 Kết quả"]
+  T["1.4.2 Đồng hồ"] --> F
+  F --> H["1.4.4 HUD"]
+  H --> P["1.4.5 Tạm dừng"]
+  K --> P
+  C --> X["1.5.2 APK"]
+  P --> X
+  F --> Q["1.5.1 Kiểm thử"]
+  X --> Y["1.5.3 FPS"]
+  X --> Z["1.5.4 Chơi thử"]
+  Q --> M["1.5.5 Nghiệm thu"]
+  Y --> M
+  Z --> M
+```
 
-| Sprint | Ngày xong thực tế | Lệch | Lý do và cách xử lý |
-|---|---|---|---|
-| | | | |
+Sơ đồ rút gọn các phụ thuộc bắc cầu. Trước khi gộp hồi sinh còn cần luật #23. Đo FPS và chơi thử có thể bắt đầu trên bản ứng viên. Nếu bản đó đổi, phải xác định phép thử nào cần chạy lại.
+
+**CPM cho phần còn lại, kịch bản đề xuất từ 30/12.** Một đơn vị là một ngày lịch có người làm. Giả định chốt APK và rà test độc lập mỗi việc 1 ngày, kiểm tra FPS và phản hồi mỗi việc 1 ngày sau khi xác nhận APK, nghiệm thu 1 ngày. Tính tiến từ 0 và tính lùi từ ngày hoàn tất sớm nhất.
+
+| Issue | Trước | ES | EF | LS | LF | Dự trữ nội bộ |
+|---|---|---:|---:|---:|---:|---:|
+| #49 | — | 0 | 1 | 1 | 2 | 1 |
+| #50 | — | 0 | 1 | 0 | 1 | 0 |
+| #51 | #50 | 1 | 2 | 1 | 2 | 0 |
+| #52 | #50 | 1 | 2 | 1 | 2 | 0 |
+| #53 | #49–52 | 2 | 3 | 2 | 3 | 0 |
+
+ES/EF là mốc bắt đầu/kết thúc sớm, LS/LF là mốc muộn. Hai đường găng giả định đi từ #50 qua #51 hoặc #52 đến #53. Tổng 3 ngày, dư 2 ngày lịch đến hạn nếu làm liên tục. Trung phụ trách cả hai nhánh. Nếu phải làm tuần tự, cần 4 ngày, dư 1 ngày. Với lịch chỉ làm 30–31/12, cả hai phương án đều thiếu thời gian.
+
+**Hành động.** Ngày 30/12 Yến xác nhận quyền tải và bản dùng để đo, Trung đối chiếu #55. Ngày 31/12 cả nhóm đối chiếu #56, #57. Nếu thiếu người hoặc bản thay đổi, Hậu báo ngay cho Yến, xếp lại lịch kiểm tra và chốt người trực. Không bỏ kiểm thử hoặc gắn tag sớm. Nếu chưa đủ bằng chứng trước hạn, ghi chưa đạt ở #53 và mở [yêu cầu thay đổi](CHANGE-MANAGEMENT.md). Không tự dời hạn nộp.
+
+Chưa có ba ước lượng lạc quan, khả dĩ nhất và bi quan cho từng việc. Khi người làm cung cấp, Hậu tính PERT bằng (O + 4M + P)/6 và cập nhật lại đường găng.

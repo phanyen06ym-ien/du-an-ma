@@ -1,12 +1,12 @@
-# M1 · Prototype · Biên bản trình duyệt
+# M1 · Prototype · Biên bản nghiệm thu
 
-**Chờ Yến quyết định tại [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53).** Cập nhật 29/12/2026. Đã gộp 15/16 gói WBS. Mốc dự kiến 03/01/2027. Chưa cấp tag `v0.1.0`.
+**Đạt. Yến nghiệm thu ngày 30/12/2026 tại [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53)**, sớm 4 ngày so với hạn 03/01/2027. Hoàn thành 16/16 gói WBS. Tag [`v0.1.0`](https://github.com/phanyen06ym-ien/du-an-ma/tree/v0.1.0) gắn trên commit [`a6aa23a`](https://github.com/phanyen06ym-ien/du-an-ma/commit/a6aa23aaec6ccd5724c0a87146d5a261cb94181b).
 
 ## Bản thử và minh chứng
 
 - [APK 0.1.0 (1) trên Drive](https://drive.google.com/file/d/1LCYsWjfXzFkHS6jz4m9bKKUC_t7efLVJ/view) cần quyền xem. Unity 6000.3.30f1, IL2CPP ARM64, Development Build. Tên và SHA-256 nằm ở phần phản hồi dưới đây.
 - [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) ghi APK dựng trên nền `e64a9b3` với thay đổi #50 trước khi tạo commit `6145b6c`. Mã tích hợp vào develop là `3154232`. Không ghi APK này được dựng từ `4b23ae4`.
-- [Kiểm thử sau merge](../../04-testing/UNIT-TEST.md) trên `4b23ae4` đạt 86/86 EditMode và 9/9 PlayMode. [Galaxy A23](../../04-testing/DEVICE-TEST.md) đã thử một trận và chơi lại. [Đo hiệu năng](../../04-testing/TEST-REPORT.md) cho 29,93 FPS trên A23 và 28,01 FPS trên giả lập. Mục tiêu 30 FPS cho M4 cần chốt riêng.
+- [Kiểm thử sau merge](../../04-testing/UNIT-TEST.md) trên `4b23ae4` đạt 86/86 EditMode và 9/9 PlayMode. [Galaxy A23](../../04-testing/DEVICE-TEST.md) đã thử một trận và chơi lại. [Đo hiệu năng](../../04-testing/TEST-REPORT.md) cho 29,93 FPS trên A23 và 28,01 FPS trên giả lập. Mục tiêu 30 FPS cho M4 đã chốt ngày 29/12/2026.
 
 ## Bản ứng viên 0.1.0 (2)
 
@@ -25,7 +25,7 @@
 | Mã sau kiểm thử | [Từ #54 đến #57](https://github.com/phanyen06ym-ien/du-an-ma/compare/3154232...4b23ae4), trong ba thư mục trên chỉ thay đổi `Assets/_Project/Tests/EditMode/MatchManagerTests.cs` | Kết quả Editor không thay thế kiểm thử APK |
 | Phạm vi chơi thử | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) được điều chỉnh còn tối thiểu một người chơi trên điện thoại. Yến đã thực hiện. Trung bổ sung nhận xét giả lập | Đủ số người theo tiêu chí mới, chưa thể suy rộng mức độ yêu thích |
 
-Đã đối chiếu 15 issue hoàn thành với 15 PR đã merge bên dưới. Các phụ thuộc #42, #49, #50, #51 và #52 đều đã đóng. Chưa có quyết định hoãn chính thức trong các minh chứng được kiểm tra. Gói 1.5.5 chờ Product Owner.
+Đã đối chiếu 15 issue hoàn thành với 15 PR đã merge bên dưới. Các phụ thuộc #42, #49, #50, #51 và #52 đều đã đóng. Gói 1.5.5 hoàn thành khi Yến ghi quyết định tại #53. Hai việc được hoãn nằm ở cuối phần xác nhận.
 
 ## Đối chiếu 16 gói
 
@@ -46,19 +46,21 @@
 | 1.5.2 | APK M1 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Đã gộp |
 | 1.5.3 | Hiệu năng | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Đã gộp |
 | 1.5.4 | Chơi thử | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Đã gộp |
-| 1.5.5 | Nghiệm thu | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Chờ quyết định |
+| 1.5.5 | Nghiệm thu | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Đạt 30/12/2026 |
 
-## Điều kiện cần Yến xác nhận
+## Điều kiện Yến đã xác nhận
 
-- [ ] Chọn commit gắn tag. Sau khi squash merge, kiểm tra `Assets`, `Packages` và `ProjectSettings` giống `88f2554` rồi mới gắn tag trên commit của `develop`.
+- [x] Commit gắn tag là [`a6aa23a`](https://github.com/phanyen06ym-ien/du-an-ma/commit/a6aa23aaec6ccd5724c0a87146d5a261cb94181b) trên `develop`. Đã so `Assets`, `Packages` và `ProjectSettings` với `88f2554`, commit dựng APK thử, không có khác biệt.
 - [x] Thử [TC01–TC13](../../04-testing/TEST-CASES.md) trên Galaxy A23, gồm hai trận đủ 600 giây. Yến thực hiện ngày 29/12/2026.
 - [x] NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy.
-- [ ] NFR04. Đã chạy trên Android 12, chip ARM64. Nhóm không có máy Android 7.1. Đề xuất hoãn phần Android 7.1 sang kiểm thử thiết bị ở M4, chờ Yến xác nhận khi nghiệm thu.
+- [x] NFR04. Đã chạy trên Android 12, chip ARM64. Nhóm không có máy Android 7.1. Ngày 30/12/2026 Yến đồng ý hoãn phần Android 7.1 sang kiểm thử thiết bị ở M4.
 - [x] Lực đẩy làm trận kết thúc nhanh. Ngày 29/12/2026 Yến quyết định chuyển việc cân chỉnh sang M2, WBS 2.3.
 - [x] Ngày 29/12/2026 Yến chốt Galaxy A23 là máy mục tiêu, trung bình ít nhất 30 FPS ở M4. Xem [giới hạn 30 FPS cần gỡ trước khi đo](../../04-testing/PERFORMANCE-TEST.md).
-- [ ] Ghi ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
+- [x] Ghi ngày duyệt, quyết định và lý do tại #53, cập nhật liên kết tag ở đầu biên bản.
 
-**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Cân chỉnh lực đẩy chuyển sang M2. Đề xuất chuyển thử Android 7.1 sang M4.
+**Người duyệt** · Yến (Product Owner). **Ngày duyệt** · 30/12/2026. **Kết luận** · Đạt. 13/13 ca trên Galaxy A23 đều đạt.
+
+**Việc hoãn** · Cân chỉnh lực đẩy sang M2, gói 2.3. Thử trên Android 7.1 sang M4.
 
 ## M1 – Phản hồi chơi thử (#52)
 

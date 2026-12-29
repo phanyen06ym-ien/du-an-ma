@@ -90,7 +90,7 @@ Mốc M1 là cuối ngày 03/01/2027. Sau ngày 29/12 còn 5 ngày lịch, gồm
 | 1.5.2 | 28/12 → 03/01 | 28/12 | 28/12 | 29/12 | 2 | -5 |
 | 1.5.3 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
 | 1.5.4 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
-| 1.5.5 | 28/12 → 03/01 | 28/12 | — | — | — | Chưa chốt |
+| 1.5.5 | 28/12 → 03/01 | 28/12 | 30/12 | 30/12 | 1 | -4 |
 
 Đối chiếu từng dòng với [issue và PR](WBS.md). Trong 6 gói Sprint 01, camera chậm 1 ngày. Va chạm, hồi sinh và kết quả được gộp sớm. [Báo cáo Sprint 01](../05-sprint-reports/Sprint-01/README.md) giữ nguyên mốc chốt 27/12.
 
@@ -127,6 +127,8 @@ Sơ đồ rút gọn các phụ thuộc bắc cầu. Trước khi gộp hồi si
 | Việc còn lại | Điều kiện | Dự kiến | Người chốt |
 |---|---|---|---|
 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) · WBS 1.5.5 | #42 và #49–52 đã đóng. Đối chiếu mã nguồn với APK, kết quả kiểm tra, nhận xét và phần hoãn | 1 ngày làm việc nếu đủ bằng chứng | Yến |
+
+**Cập nhật 30/12/2026.** Yến đã nghiệm thu M1 đạt, không còn việc nào của M1. Đoạn dưới là dự báo lập ngày 29/12.
 
 Trong mạng công việc còn lại chỉ có #53. Nếu có đủ minh chứng và nhóm làm ngày 30/12 thì có thể ra quyết định cuối ngày đó, còn 4 ngày lịch đến 03/01. Đây là kịch bản dự kiến. Nếu phải dựng APK mới, Hậu xếp lại lịch cài, đo và thử lại phần bị ảnh hưởng trước khi tính ngày hoàn tất. Nếu thiếu bằng chứng, ghi rõ ở #53 và xử lý theo [quy trình thay đổi](CHANGE-MANAGEMENT.md).
 

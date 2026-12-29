@@ -40,7 +40,7 @@ Công thức theo chương IV môn Quản lý dự án.
 | ETC | BAC − EV, hoặc (BAC − EV) / CPI nếu độ lệch còn tiếp diễn | Chi phí còn cần |
 | EAC | AC + ETC | Tổng chi phí dự báo |
 
-**Tình trạng 29/12/2026.** Chưa tính được EV và AC của M1. 16 gói chưa có giờ ước lượng, nhóm chưa có bảng giờ thực tế. Số gói đã gộp 15/16 không thay cho EV vì các gói không bằng nhau. Không ước ngược số liệu M1.
+**Tình trạng 30/12/2026.** Chưa tính được EV và AC của M1. 16 gói chưa có giờ ước lượng, nhóm chưa có bảng giờ thực tế. Số gói đã xong 16/16 không thay cho EV vì các gói không bằng nhau. Không ước ngược số liệu M1.
 
 **Từ Sprint 3** · Ước lượng từng gói từ dưới lên theo [Gantt](GANTT.md). Mỗi người ghi giờ khi đóng issue. Hậu cập nhật bảng dưới vào cuối Sprint.
 

@@ -14,7 +14,7 @@ Sáu phiên thử, có quay màn hình và đối chiếu lại. 13/13 ca đạt
 
 - Khóa màn hình ở 09:39 rồi mở lại, đồng hồ vẫn 09:39 và game hỏi trước khi chơi tiếp.
 - Yến xác nhận game vẫn nằm ngang khi cầm dọc máy (NFR05). Video không thể hiện cách cầm máy.
-- Chưa thử trên Android 7.1 (NFR04) vì nhóm chỉ có Galaxy A23. Chưa đo lại FPS trên bản này.
+- Chưa thử trên Android 7.1 (NFR04) vì nhóm chỉ có Galaxy A23. Yến đồng ý hoãn sang M4. Chưa đo lại FPS trên bản này.
 - Video gốc do Yến giữ, không đăng công khai vì có thông báo và màn hình khóa của điện thoại.
 
 ## Bản 0.1.0 (1)

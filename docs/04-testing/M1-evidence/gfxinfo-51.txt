@@ -1,0 +1,16 @@
+Applications Graphics Acceleration Info:
+Uptime: 287944 Realtime: 287944
+
+** Graphics info for pid 3022 [com.duanma.prototype] **
+Profile data in ms:
+
+	com.duanma.prototype/com.unity3d.player.UnityPlayerGameActivity/android.view.ViewRootImpl@e80ddf4 (visibility=0)
+View hierarchy:
+
+  com.duanma.prototype/com.unity3d.player.UnityPlayerGameActivity/android.view.ViewRootImpl@e80ddf4
+  10 views, 12,50 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 10
+Total RenderNode     : 12,50 kB (used) / 12,50 kB (capacity)

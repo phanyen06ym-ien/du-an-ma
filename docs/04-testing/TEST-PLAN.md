@@ -8,8 +8,8 @@ Phân loại theo chương VII môn Quản lý dự án và bài 00 môn Phát t
 |---|---|---|---|
 | Đơn vị | EditMode cho luật trận, mạng, đồng hồ | Trước mỗi PR sửa mã | 86/86 |
 | Tích hợp | PlayMode cho joystick, HUD, scene | Trước mỗi PR sửa mã hoặc scene | 9/9 |
-| Chức năng | [TC01–TC13](TEST-CASES.md) | Trên bản ứng viên của mốc | Còn ca thiếu minh chứng |
-| Hệ thống | Trọn trận từ APK, đủ 600 giây một lần | Trước nghiệm thu mốc | Chưa xác nhận đủ 600 giây |
+| Chức năng | [TC01–TC13](TEST-CASES.md) | Trên bản ứng viên của mốc | 13/13 trên Galaxy A23 |
+| Hệ thống | Trọn trận từ APK, đủ 600 giây một lần | Trước nghiệm thu mốc | Đạt, hai trận đủ 600 giây |
 | Hiệu năng | [Đo FPS](PERFORMANCE-TEST.md) ba lượt 60 giây | Mỗi mốc, sau tối ưu | Đã đo trên A23 |
 | Nhiều thiết bị | [Thử thiết bị](DEVICE-TEST.md) | Mỗi mốc | Một máy thật, một giả lập |
 | Giao diện, trải nghiệm | Hai tỷ lệ màn hình, phản hồi người chơi | Mỗi mốc | Một người trên điện thoại |

@@ -10,11 +10,11 @@
 | Máy | Galaxy A23 SM-A235F, Android 12, 1080 × 2408 |
 | Người thử | Yến |
 
-Bốn lượt chơi, có quay màn hình. 9/13 ca đạt, 4 ca đạt một phần, không ca nào trượt. Xem [từng ca](TEST-CASES.md). Nhật ký của Unity không có dòng lỗi.
+Sáu phiên thử, có quay màn hình và đối chiếu lại. 13/13 ca đạt. Xem [từng ca](TEST-CASES.md). Nhật ký của Unity không có dòng lỗi.
 
 - Khóa màn hình ở 09:39 rồi mở lại, đồng hồ vẫn 09:39 và game hỏi trước khi chơi tiếp.
 - Yến xác nhận game vẫn nằm ngang khi cầm dọc máy (NFR05). Video không thể hiện cách cầm máy.
-- Chưa thử trên Android 7.1 (NFR04) và chưa đo lại FPS trên bản này.
+- Chưa thử trên Android 7.1 (NFR04) vì nhóm chỉ có Galaxy A23. Chưa đo lại FPS trên bản này.
 - Video gốc do Yến giữ, không đăng công khai vì có thông báo và màn hình khóa của điện thoại.
 
 ## Bản 0.1.0 (1)

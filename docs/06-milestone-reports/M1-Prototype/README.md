@@ -13,7 +13,7 @@
 - Dựng ngày 29/12/2026 từ commit sạch `88f2554` bằng [lệnh build](../../03-software-deployment/ANDROID-BUILD.md). SHA-256 `d6cc27f1676ddc57dbc4ba5b67cee351ca66a42b27213b409ee68782906ba1a6`. Yến đang giữ APK, chưa phân phối cho nhóm.
 - So với `develop` tại `8243f9c`, phần `Assets`, `Packages` và `ProjectSettings` chỉ thêm lệnh build trong Editor và tăng Version Code từ 1 lên 2. Mã chạy trong game không đổi.
 - Trong lúc build, URP tự cập nhật ba tệp cấu hình đồ họa. Không commit các thay đổi này.
-- Trên Galaxy A23, [9/13 ca đạt, 4 ca đạt một phần](../../04-testing/TEST-CASES.md), không ca nào trượt. Hai bộ test đạt 95/95.
+- Trên Galaxy A23, [13/13 ca đạt](../../04-testing/TEST-CASES.md). Hai bộ test đạt 95/95.
 - FPS chưa đo lại. Số 29,93 thuộc bản 0.1.0 (1).
 
 ## Đối chiếu nguồn và bản cài cho #53
@@ -51,13 +51,14 @@
 ## Điều kiện cần Yến xác nhận
 
 - [ ] Chọn commit gắn tag. Sau khi squash merge, kiểm tra `Assets`, `Packages` và `ProjectSettings` giống `88f2554` rồi mới gắn tag trên commit của `develop`.
-- [ ] Thử bù [phần còn thiếu của TC08, TC11, TC12, TC13](../../04-testing/TEST-CASES.md) trên Galaxy A23. Yến thực hiện.
-- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy. Máy thật mới thử Android 12. Nhóm có máy Android 7.1, Yến thử bản 0.1.0 (2) trên máy đó.
+- [x] Thử [TC01–TC13](../../04-testing/TEST-CASES.md) trên Galaxy A23, gồm hai trận đủ 600 giây. Yến thực hiện ngày 29/12/2026.
+- [x] NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy.
+- [ ] NFR04. Đã chạy trên Android 12, chip ARM64. Nhóm không có máy Android 7.1. Đề xuất hoãn phần Android 7.1 sang kiểm thử thiết bị ở M4, chờ Yến xác nhận khi nghiệm thu.
 - [x] Lực đẩy làm trận kết thúc nhanh. Ngày 29/12/2026 Yến quyết định chuyển việc cân chỉnh sang M2, WBS 2.3.
 - [x] Ngày 29/12/2026 Yến chốt Galaxy A23 là máy mục tiêu, trung bình ít nhất 30 FPS ở M4. Xem [giới hạn 30 FPS cần gỡ trước khi đo](../../04-testing/PERFORMANCE-TEST.md).
 - [ ] Ghi ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
 
-**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Cân chỉnh lực đẩy chuyển sang M2.
+**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Cân chỉnh lực đẩy chuyển sang M2. Đề xuất chuyển thử Android 7.1 sang M4.
 
 ## M1 – Phản hồi chơi thử (#52)
 

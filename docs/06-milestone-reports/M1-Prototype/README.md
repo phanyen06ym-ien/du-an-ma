@@ -1,13 +1,53 @@
-# M1 · Prototype
+# M1 · Prototype · Biên bản trình duyệt
 
-Theo bảng nhóm, M1 đang làm. Đối chiếu #8, #9, camera, lực đẩy, mạng, đồng hồ, kết quả, APK, FPS và phản hồi chơi thử.
+**Chờ Yến quyết định tại [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53).** Cập nhật 29/12/2026. Đã gộp 15/16 gói WBS. Mốc dự kiến 03/01/2027. Chưa cấp tag `v0.1.0`.
 
-## Biên bản nghiệm thu
+## Bản thử và minh chứng
 
-- Ngày và người duyệt —
-- Issue, PR, bản build và demo —
-- Kết quả đo và lỗi tồn đọng —
-- Quyết định và việc tiếp theo —
+- [APK 0.1.0 (1) trên Drive](https://drive.google.com/file/d/1LCYsWjfXzFkHS6jz4m9bKKUC_t7efLVJ/view) cần quyền xem. Unity 6000.3.30f1, IL2CPP ARM64, Development Build. Tên và SHA-256 nằm ở phần phản hồi dưới đây.
+- [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) ghi APK dựng trên nền `e64a9b3` với thay đổi #50 trước khi tạo commit `6145b6c`. Mã tích hợp vào develop là `3154232`. Không ghi APK này được dựng từ `4b23ae4`.
+- [Kiểm thử sau merge](../../04-testing/UNIT-TEST.md) trên `4b23ae4` đạt 86/86 EditMode và 9/9 PlayMode. [Galaxy A23](../../04-testing/DEVICE-TEST.md) đã thử một trận và chơi lại. [Đo hiệu năng](../../04-testing/TEST-REPORT.md) cho 29,93 FPS trên A23 và 28,01 FPS trên giả lập. Mục tiêu 30 FPS cho M4 cần chốt riêng.
+
+## Đối chiếu nguồn và bản cài cho #53
+
+| Nội dung | Kết quả kiểm tra | Giới hạn |
+|---|---|---|
+| APK trên Drive | Tệp 45.846.964 byte. SHA-256 do Drive trả về khớp toàn bộ 64 ký tự trong [báo cáo #51](../../04-testing/TEST-REPORT.md) và phản hồi #52 | Xác nhận đúng tệp nhóm đã ghi nhận, chưa chứng minh tệp được dựng từ một commit sạch |
+| Mã tích hợp | So sánh `Assets`, `Packages` và `ProjectSettings` giữa [đầu PR #54](https://github.com/phanyen06ym-ien/du-an-ma/commit/6145b6c799d0de9ef8c14676cdcf24fcce5dcd30) và [bản squash](https://github.com/phanyen06ym-ien/du-an-ma/commit/3154232b726ac63d5cf286ed94c8d9769c359f62) không có khác biệt | APK được tạo trước khi commit |
+| Mã sau kiểm thử | [Từ #54 đến #57](https://github.com/phanyen06ym-ien/du-an-ma/compare/3154232...4b23ae4), trong ba thư mục trên chỉ thay đổi `Assets/_Project/Tests/EditMode/MatchManagerTests.cs` | Kết quả Editor không thay thế kiểm thử APK |
+| Phạm vi chơi thử | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) được điều chỉnh còn tối thiểu một người chơi trên điện thoại. Yến đã thực hiện. Trung bổ sung nhận xét giả lập | Đủ số người theo tiêu chí mới, chưa thể suy rộng mức độ yêu thích |
+
+Đã đối chiếu 15 issue hoàn thành với 15 PR đã merge bên dưới. Các phụ thuộc #42, #49, #50, #51 và #52 đều đã đóng. Chưa có quyết định hoãn chính thức trong các minh chứng được kiểm tra. Gói 1.5.5 chờ Product Owner.
+
+## Đối chiếu 16 gói
+
+| WBS | Đầu ra | Issue | PR | Trạng thái |
+|---|---|---|---|---|
+| 1.1.1 | Sàn đấu | [#12](https://github.com/phanyen06ym-ien/du-an-ma/issues/12) | [#17](https://github.com/phanyen06ym-ien/du-an-ma/pull/17) | Đã gộp |
+| 1.1.2 | Sân chính | [#11](https://github.com/phanyen06ym-ien/du-an-ma/issues/11) | [#16](https://github.com/phanyen06ym-ien/du-an-ma/pull/16) | Đã gộp |
+| 1.2.1 | Nhân vật và joystick | [#9](https://github.com/phanyen06ym-ien/du-an-ma/issues/9) | [#22](https://github.com/phanyen06ym-ien/du-an-ma/pull/22) | Đã gộp |
+| 1.2.2 | Hủy lệnh cũ | [#42](https://github.com/phanyen06ym-ien/du-an-ma/issues/42) | [#43](https://github.com/phanyen06ym-ien/du-an-ma/pull/43) | Đã gộp |
+| 1.3.1 | Camera | [#33](https://github.com/phanyen06ym-ien/du-an-ma/issues/33) | [#48](https://github.com/phanyen06ym-ien/du-an-ma/pull/48) | Đã gộp |
+| 1.3.2 | Lực đẩy | [#34](https://github.com/phanyen06ym-ien/du-an-ma/issues/34) | [#36](https://github.com/phanyen06ym-ien/du-an-ma/pull/36) | Đã gộp |
+| 1.4.1 | Mạng và hồi sinh | [#35](https://github.com/phanyen06ym-ien/du-an-ma/issues/35) | [#40](https://github.com/phanyen06ym-ien/du-an-ma/pull/40) | Đã gộp |
+| 1.4.2 | Đồng hồ | [#37](https://github.com/phanyen06ym-ien/du-an-ma/issues/37) | [#39](https://github.com/phanyen06ym-ien/du-an-ma/pull/39) | Đã gộp |
+| 1.4.3 | Kết quả | [#38](https://github.com/phanyen06ym-ien/du-an-ma/issues/38) | [#41](https://github.com/phanyen06ym-ien/du-an-ma/pull/41) | Đã gộp |
+| 1.4.4 | HUD và chơi lại | [#44](https://github.com/phanyen06ym-ien/du-an-ma/issues/44) | [#46](https://github.com/phanyen06ym-ien/du-an-ma/pull/46) | Đã gộp |
+| 1.4.5 | Tạm dừng | [#45](https://github.com/phanyen06ym-ien/du-an-ma/issues/45) | [#47](https://github.com/phanyen06ym-ien/du-an-ma/pull/47) | Đã gộp |
+| 1.5.1 | Kiểm thử luật | [#49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) | [#55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55) | Đã gộp |
+| 1.5.2 | APK M1 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Đã gộp |
+| 1.5.3 | Hiệu năng | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Đã gộp |
+| 1.5.4 | Chơi thử | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Đã gộp |
+| 1.5.5 | Nghiệm thu | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Chờ quyết định |
+
+## Điều kiện cần Yến xác nhận
+
+- [ ] Xác định commit phát hành và kiểm chứng bản cài tương ứng. Nếu dựng lại, lưu mã băm mới, chạy lại các phép thử chịu ảnh hưởng và giữ riêng số liệu cũ.
+- [ ] Rà [TC01–TC13](../../04-testing/TEST-CASES.md), đặc biệt trận đủ 600 giây, hai trường hợp hết giờ và bốn góc camera. Ghi kết quả hoặc quyết định xử lý phần thiếu, kèm người phụ trách và hạn.
+- [ ] Ghi nhận phản hồi rằng lực đẩy làm trận kết thúc nhanh. Chốt thử lại ở M1 hay chuyển việc cân bằng sang M2. Ý định chơi lại chưa chứng minh gameplay đã vui.
+- [ ] Chốt máy tham chiếu, mục tiêu FPS, ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
+
+**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Chưa ghi nhận quyết định chính thức.
 
 ## M1 – Phản hồi chơi thử (#52)
 

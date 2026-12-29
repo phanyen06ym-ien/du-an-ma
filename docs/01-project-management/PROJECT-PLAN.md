@@ -1,7 +1,24 @@
-# Kế hoạch 12 tuần làm việc
+# Kế hoạch thực hiện 12 tuần
 
-Dự án chạy từ 14/12/2026, nghỉ Tết từ 01/02 đến 07/02/2027 và nộp trước 18/03/2027. Ngày của từng Sprint xem ở [GANTT.md](GANTT.md), việc cần làm xem ở [WBS.md](WBS.md).
+Nhóm làm việc từ 14/12/2026, nghỉ Tết 01–07/02/2027, dự kiến xong 14/03 để còn 4 ngày trước hạn 18/03. [Gantt](GANTT.md) quản lý ngày và phụ thuộc, [WBS](WBS.md) quản lý sản phẩm bàn giao, [RACI](RACI.md) phân công trách nhiệm.
 
-Yến quản lý Backlog, Hậu điều phối Daily Scrum 15 phút trên Zalo. Cả ba tự nhận việc khi lập kế hoạch Sprint, tối đa hai người mỗi Issue.
+## Nhịp làm việc
 
-M1 làm song song ba việc gồm chốt luật, thiết kế luồng trận và tích hợp #8 với #9. Cuối Sprint lưu demo, lỗi, phản hồi và quyết định.
+| Thời điểm | Công việc | Minh chứng |
+|---|---|---|
+| Lập kế hoạch Sprint | Yến sắp thứ tự backlog. Cả nhóm chọn gói có đầu ra kiểm tra được, tối đa hai người nhận mỗi issue | Mã WBS, tiêu chí, người nhận, phụ thuộc, mốc |
+| Hằng ngày | Hậu điều phối 15 phút trên Zalo. Mỗi người báo kết quả, việc kế tiếp và trở ngại | Cập nhật thẻ GitHub Project, ghi quyết định quan trọng vào issue |
+| Trước khi gộp | Tạo nhánh riêng, mở PR tới develop, ghi cách kiểm tra và nhờ thành viên khác review | PR, kết quả test, ảnh hoặc video nếu liên quan |
+| Cuối Sprint | Demo, so kế hoạch với thực tế, ghi việc chuyển tiếp và một cải tiến có người phụ trách | Báo cáo Sprint, ví dụ [Sprint 01](../05-sprint-reports/Sprint-01/README.md) |
+| Qua mốc | Đối chiếu đầu ra với [điều kiện nghiệm thu](MILESTONES.md). Yến ghi đạt hoặc chưa đạt | Biên bản, bản build và tag khi đạt |
+
+## Từ bản tích hợp đến nghiệm thu M1
+
+Ngày 29/12/2026, các PR #54–57 đã gộp. Yến thử trên Galaxy A23, Trung tổng hợp kết quả luật trận, hiệu năng và ý kiến chơi thử. [Báo cáo kiểm thử](../04-testing/TEST-REPORT.md) giữ cả phần luật trận lẫn số đo FPS. Theo [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52), một người chơi trên điện thoại đã đủ cho bước thu phản hồi. Ở #53, Yến đối chiếu bản cài với mã nguồn, quyết định cách xử lý các ca thiếu bằng chứng và phản hồi về lực đẩy.
+
+## Theo dõi và xử lý chậm
+
+- Ghi ngày mở issue, ngày mở PR và ngày gộp riêng. Thời gian review khác giờ công. Mỗi thành viên ghi giờ thực tế theo gói để so với [dự toán](COST-PLAN.md).
+- Hậu rà [rủi ro](RISK-REGISTER.md) và công việc bị chặn mỗi ngày. Khi cùng người nhận nhiều việc, lập thêm phương án tuần tự trước khi hứa ngày giao.
+- Nếu dự báo trễ, Yến đưa phương án giảm phạm vi ra nhóm duyệt. Giữ các bước kiểm thử và ghi rõ việc hoãn. Không tự đổi hạn nộp.
+- Tuân thủ [quy trình Git](../../CONTRIBUTING.md). Nếu bản build thay đổi sau khi thử, xác định các ca chịu ảnh hưởng và chạy lại trước khi ký nhận.

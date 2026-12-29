@@ -302,9 +302,12 @@ namespace DuAnMa.Tests
             _manager.MatchEnded += results.Add;
             _manager.StartMatch();
             _manager.TickMatch(_manager.Remaining - .01f);
+            float remaining = _manager.Remaining;
             Assert.IsTrue(Fall(playerFalls ? _player : _opponent));
             _manager.TickMatch(.02f);
+            Assert.AreEqual(remaining, _manager.Remaining);
             _manager.TickMatch(600f);
+            Assert.AreEqual(remaining, _manager.Remaining);
             Assert.IsFalse(_manager.IsRunning);
             CollectionAssert.AreEqual(new[] { expected }, results);
         }

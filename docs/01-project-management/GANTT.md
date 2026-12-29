@@ -17,7 +17,7 @@ Bản trước dự kiến 15 tuần làm việc. Tính từ 14/12/2026 và ngh�
 | M4 | 3 tuần | 2 tuần |
 | M5 | 1 tuần | 1 tuần |
 
-Nhóm duyệt cách rút này khi review PR của Issue #29.
+Lịch cơ sở theo [PR #31](https://github.com/phanyen06ym-ien/du-an-ma/pull/31). Giữ nguyên mốc gốc để so sánh.
 
 ## 2. Lịch theo Sprint
 
@@ -67,27 +67,109 @@ gantt
     Dự phòng           :crit, dp, after s9, 4d
 ```
 
-## 4. Lịch chi tiết M1
+## 4. Tiến độ M1 ngày 29/12/2026
 
-| Sprint | Gói việc |
-|---|---|
-| 1 | 1.1.1, 1.1.2, 1.2.1, 1.2.2, 1.3.1, 1.4.2 |
-| 2 | 1.3.2, 1.4.1, 1.4.3, 1.4.4, 1.4.5, 1.5.1 đến 1.5.5 |
+Mốc M1 là cuối ngày 03/01/2027. Sau ngày 29/12 còn 5 ngày lịch, gồm ngày 01/01 và cuối tuần. Chỉ 30–31/12 là ngày trong tuần ngoài ngày lễ. Hậu cần xác nhận lịch trực trước khi dựa vào thời gian cuối tuần.
 
-**Sprint 2 chỉ có 1 tuần, có ngày nghỉ 01/01, mà phải làm phần lớn luật trận.** Để kịp:
+[Lịch gốc](https://github.com/phanyen06ym-ien/du-an-ma/pull/31) phân bổ theo Sprint. Bảng dùng cửa sổ kế hoạch chung của Sprint, chưa có ngày riêng từng gói. Ngày theo UTC+7. **Bắt đầu thực tế chưa được xác nhận** cho cả 16 gói. Ngày lập issue và mở PR là hai mốc quan sát riêng. Hoàn tất kỹ thuật tính khi merge. Khoảng review tính cả hai ngày đầu và cuối, không đo giờ lập trình. Độ lệch bằng ngày merge trừ ngày cuối Sprint theo ngày lịch. Dấu âm là sớm.
 
-- Merge #11 và #9 trước 27/12, vì hầu hết việc của Sprint 2 cần hai phần này.
-- Làm 1.4.2 (đồng hồ) ngay trong Sprint 1 vì không phụ thuộc việc nào.
-- Nếu ngày 31/12 vẫn chưa có APK chơi trọn trận, dời 1.4.5 (ưu tiên Vừa) sang M2.
+| WBS | Kế hoạch từ → đến | Mở issue | Mở PR | Hoàn tất | Review (ngày) | Lệch (ngày) |
+|---|---|---|---|---|---|---|
+| 1.1.1 | 14/12 → 27/12 | 16/12 | 19/12 | 22/12 | 4 | -5 |
+| 1.1.2 | 14/12 → 27/12 | 16/12 | 18/12 | 24/12 | 7 | -3 |
+| 1.2.1 | 14/12 → 27/12 | 16/12 | 22/12 | 23/12 | 2 | -4 |
+| 1.2.2 | 14/12 → 27/12 | 26/12 | 26/12 | 26/12 | 1 | -1 |
+| 1.3.1 | 14/12 → 27/12 | 23/12 | 28/12 | 28/12 | 1 | 1 |
+| 1.3.2 | 28/12 → 03/01 | 23/12 | 24/12 | 24/12 | 1 | -10 |
+| 1.4.1 | 28/12 → 03/01 | 23/12 | 26/12 | 26/12 | 1 | -8 |
+| 1.4.2 | 14/12 → 27/12 | 24/12 | 24/12 | 25/12 | 2 | -2 |
+| 1.4.3 | 28/12 → 03/01 | 24/12 | 26/12 | 26/12 | 1 | -8 |
+| 1.4.4 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
+| 1.4.5 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
+| 1.5.1 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
+| 1.5.2 | 28/12 → 03/01 | 28/12 | 28/12 | 29/12 | 2 | -5 |
+| 1.5.3 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
+| 1.5.4 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
+| 1.5.5 | 28/12 → 03/01 | 28/12 | — | — | — | Chưa chốt |
 
-## 5. Khi bị trễ (đề xuất)
+Đối chiếu từng dòng với [issue và PR](WBS.md). Trong 6 gói Sprint 01, camera chậm 1 ngày. Va chạm, hồi sinh và kết quả được gộp sớm. [Báo cáo Sprint 01](../05-sprint-reports/Sprint-01/README.md) giữ nguyên mốc chốt 27/12.
 
-1. Hậu ghi tuần thực tế và lý do vào bảng dưới ở cuối mỗi Sprint.
-2. Trễ dưới 1 tuần: bỏ bớt việc ưu tiên Vừa của mốc đó.
-3. Trễ từ 1 tuần: họp cả nhóm, bớt tính năng. Không dời hạn nộp, không bỏ kiểm thử.
+## 5. Phụ thuộc và dự báo
 
-Lịch này không có thời gian cho chơi online. Muốn làm online thì phải bỏ bớt việc khác.
+```mermaid
+flowchart LR
+  A["1.1.1 Sàn"] --> B["1.1.2 Sân"]
+  B --> C["1.3.1 Camera"]
+  B --> D["1.3.2 Va chạm"]
+  J["1.2.1 Joystick"] --> C
+  J --> D
+  J --> K["1.2.2 Xóa lệnh"]
+  D --> E["1.4.1 Hồi sinh"]
+  E --> F["1.4.3 Kết quả"]
+  T["1.4.2 Đồng hồ"] --> F
+  F --> H["1.4.4 HUD"]
+  H --> P["1.4.5 Tạm dừng"]
+  K --> P
+  C --> X["1.5.2 APK"]
+  P --> X
+  F --> Q["1.5.1 Kiểm thử"]
+  X --> Y["1.5.3 FPS"]
+  X --> Z["1.5.4 Chơi thử"]
+  Q --> M["1.5.5 Nghiệm thu"]
+  Y --> M
+  Z --> M
+```
 
-| Sprint | Ngày xong thực tế | Lệch | Lý do và cách xử lý |
+Sơ đồ rút gọn các phụ thuộc bắc cầu. Trước khi gộp hồi sinh còn cần luật #23. Đo FPS và chơi thử có thể bắt đầu trên bản ứng viên. Nếu bản đó đổi, phải xác định phép thử nào cần chạy lại.
+
+**Cập nhật cuối ngày 29/12/2026.** #54, #55, #56 và #57 đã gộp. Ba công việc kiểm tra #49, #51, #52 kết thúc sớm 5 ngày so với cuối Sprint. [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) yêu cầu tối thiểu một người chơi trên điện thoại. Phản hồi giả lập được ghi riêng.
+
+| Việc còn lại | Điều kiện | Dự kiến | Người chốt |
 |---|---|---|---|
-| | | | |
+| [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) · WBS 1.5.5 | #42 và #49–52 đã đóng. Đối chiếu mã nguồn với APK, kết quả kiểm tra, nhận xét và phần hoãn | 1 ngày làm việc nếu đủ bằng chứng | Yến |
+
+Trong mạng công việc còn lại chỉ có #53. Nếu có đủ minh chứng và nhóm làm ngày 30/12 thì có thể ra quyết định cuối ngày đó, còn 4 ngày lịch đến 03/01. Đây là kịch bản dự kiến. Nếu phải dựng APK mới, Hậu xếp lại lịch cài, đo và thử lại phần bị ảnh hưởng trước khi tính ngày hoàn tất. Nếu thiếu bằng chứng, ghi rõ ở #53 và xử lý theo [quy trình thay đổi](CHANGE-MANAGEMENT.md).
+
+## 6. Đường găng và thời gian dự trữ
+
+Cách tính theo chương III môn Quản lý dự án. Tính xuôi EF = ES + thời lượng, tính ngược LS = LF − thời lượng, dự trữ = LS − ES. Ngày kết thúc tính cả ngày cuối. Tuần nghỉ Tết không tính vào thời lượng.
+
+| Sprint | Số ngày | ES sớm nhất | EF sớm nhất | LS muộn nhất | LF muộn nhất | Dự trữ (ngày) |
+|---|---:|---|---|---|---|---:|
+| 1 | 14 | 14/12 | 27/12 | 18/12 | 31/12 | 4 |
+| 2 | 7 | 28/12 | 03/01 | 01/01 | 07/01 | 4 |
+| 3 | 14 | 04/01 | 17/01 | 08/01 | 21/01 | 4 |
+| 4 | 7 | 18/01 | 24/01 | 22/01 | 28/01 | 4 |
+| 5 | 7 | 25/01 | 31/01 | 29/01 | 11/02 | 4 |
+| 6 | 14 | 08/02 | 21/02 | 12/02 | 25/02 | 4 |
+| 7 | 7 | 22/02 | 28/02 | 26/02 | 04/03 | 4 |
+| 8 | 7 | 01/03 | 07/03 | 05/03 | 11/03 | 4 |
+| 9 | 7 | 08/03 | 14/03 | 12/03 | 18/03 | 4 |
+
+Chín Sprint nối tiếp theo quan hệ kết thúc rồi mới bắt đầu, nên cả chuỗi là đường găng. **4 ngày dự trữ là phần dùng chung của cả dự án**, không phải mỗi Sprint có riêng 4 ngày. Sprint nào trễ 1 ngày thì các Sprint sau còn 3 ngày.
+
+Trong M1, sơ đồ ở mục 5 đã có thứ tự nhưng 16 gói chưa có ước lượng thời lượng. Vì vậy chưa kết luận được đường găng ở mức gói việc.
+
+### Ước lượng trước Sprint 3
+
+Mỗi người nhận gói ghi ba số giờ gồm lạc quan (O), khả năng cao nhất (M) và bi quan (P). Giờ dự kiến theo PERT là (O + 4M + P) / 6. Nhóm điền tại Sprint Planning ngày 04/01, không suy từ ngày mở issue của M1.
+
+| WBS | Người ước lượng | Cần xong trước | O | M | P | Dự kiến |
+|---|---|---|---|---|---|---|
+| 2.1 Nhân vật | — | — | — | — | — | — |
+| 2.2 Thử nghiệm ragdoll | — | — | — | — | — | — |
+| 2.3 HP và đấm | — | — | — | — | — | — |
+| 2.4 Máy đối thủ | — | — | — | — | — | — |
+| 2.5 Âm thanh | — | — | — | — | — | — |
+| 2.6 Giao diện trận | — | — | — | — | — | — |
+| 2.7 Tích hợp và nghiệm thu | — | 2.1 đến 2.6 | — | — | — | — |
+
+### Khi cần rút ngắn lịch
+
+| Cách | Áp dụng cho nhóm | Đánh đổi |
+|---|---|---|
+| Giảm phạm vi | Bỏ bớt gói ưu tiên Vừa của mốc đó | Phải qua [quản lý thay đổi](CHANGE-MANAGEMENT.md) |
+| Dồn lực (crashing) | Người đang rảnh hỗ trợ gói trên đường găng, tối đa 2 người mỗi issue | Tăng giờ công, cập nhật [dự toán](COST-PLAN.md) |
+| Làm song song (fast tracking) | Bắt đầu gói sau trên bản ứng viên khi gói trước chưa gộp | Có thể phải làm lại, ghi vào [sổ rủi ro](RISK-REGISTER.md) |
+
+Rút ngắn gói ngoài đường găng không làm dự án xong sớm hơn.

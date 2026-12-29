@@ -262,6 +262,154 @@ namespace DuAnMa.Tests
             CollectionAssert.AreEqual(new[] { MatchResult.OpponentWin, MatchResult.Draw }, results);
         }
 
+        [TestCase(0, MatchResult.Draw)]
+        [TestCase(1, MatchResult.OpponentWin)]
+        [TestCase(2, MatchResult.PlayerWin)]
+        public void M1_TimeoutWithRespawnAndReplay_OnlyOneResult(int falling, MatchResult expected)
+        {
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            Assert.AreEqual(600f, _manager.Remaining);
+            _manager.TickMatch(599.75f);
+            if (falling != 0)
+            {
+                var actor = falling == 1 ? _player : _opponent;
+                Assert.IsTrue(Fall(actor));
+                Assert.IsFalse(Fall(actor));
+                Assert.AreEqual(2, _manager.LivesOf(actor.Side));
+            }
+            _manager.TickMatch(.25f);
+            Assert.AreEqual(0f, _manager.Remaining);
+            _manager.TickMatch(10f);
+            _manager.TickRespawns(10f);
+            Assert.IsFalse(_manager.IsRunning);
+            CollectionAssert.AreEqual(new[] { expected }, results);
+            _manager.StartMatch();
+            Assert.AreEqual(3, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(3, _manager.LivesOf(Side.Opponent));
+            _manager.TickMatch(601f);
+            _manager.TickMatch(1f);
+            CollectionAssert.AreEqual(new[] { expected, MatchResult.Draw }, results);
+        }
+
+        [TestCase(true, MatchResult.OpponentWin)]
+        [TestCase(false, MatchResult.PlayerWin)]
+        public void M1_LastLifeAtDeadline_EndsOnce(bool playerFalls, MatchResult expected)
+        {
+            SetConfig(1, 2f);
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            _manager.TickMatch(_manager.Remaining - .01f);
+            float remaining = _manager.Remaining;
+            Assert.IsTrue(Fall(playerFalls ? _player : _opponent));
+            _manager.TickMatch(.02f);
+            Assert.AreEqual(remaining, _manager.Remaining);
+            _manager.TickMatch(600f);
+            Assert.AreEqual(remaining, _manager.Remaining);
+            Assert.IsFalse(_manager.IsRunning);
+            CollectionAssert.AreEqual(new[] { expected }, results);
+        }
+
+        [TestCase(Side.Player, MatchResult.OpponentWin)]
+        [TestCase(Side.Opponent, MatchResult.PlayerWin)]
+        public void M1_RespawnAtDeadline_NoLateRespawnOrSecondResult(Side side, MatchResult expected)
+        {
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            var actor = side == Side.Player ? _player : _opponent;
+            _manager.TickMatch(598f);
+            Assert.IsTrue(Fall(actor));
+            _manager.TickMatch(1.75f);
+            Assert.IsTrue(actor.IsRespawning);
+            Assert.IsEmpty(results);
+            _manager.TickMatch(.25f);
+            _manager.TickRespawns(2f);
+            _manager.TickMatch(1f);
+            Assert.AreEqual(0f, _manager.Remaining);
+            Assert.IsFalse(actor.gameObject.activeSelf);
+            Assert.AreEqual(2, _manager.LivesOf(side));
+            CollectionAssert.AreEqual(new[] { expected }, results);
+        }
+
+        [TestCase(Side.Player)]
+        [TestCase(Side.Opponent)]
+        public void M1_RestartDuringRespawn_NoStaleTimerOrDuplicateListener(Side side)
+        {
+            var actor = side == Side.Player ? _player : _opponent;
+            var changes = new List<int>();
+            var results = new List<MatchResult>();
+            _manager.LivesChanged += (who, left) => { if (who == side) changes.Add(left); };
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            Assert.IsTrue(Fall(actor));
+            _manager.TickMatch(1.5f);
+            _manager.StartMatch();
+            Assert.IsTrue(actor.gameObject.activeSelf);
+            Assert.IsFalse(actor.IsRespawning);
+            Assert.AreEqual(600f, _manager.Remaining);
+            Assert.IsTrue(Fall(actor));
+            Assert.IsFalse(Fall(actor));
+            _manager.TickMatch(.5f);
+            Assert.IsFalse(actor.gameObject.activeSelf);
+            _manager.TickMatch(1.5f);
+            Assert.IsTrue(actor.gameObject.activeSelf);
+            CollectionAssert.AreEqual(new[] { 3, 2, 3, 2 }, changes);
+            Assert.IsEmpty(results);
+        }
+
+        [Test]
+        public void M1_FullDurationInPhysicsSteps_OneDrawAndFrozenState()
+        {
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            for (int i = 0; i < 29999; i++) _manager.TickMatch(.02f);
+            Assert.IsEmpty(results);
+            Assert.Greater(_manager.Remaining, 0f);
+            // Allow one physics step of floating-point rounding, as in MatchTimerTests.
+            _manager.TickMatch(.02f);
+            _manager.TickMatch(.02f);
+            Assert.AreEqual(0f, _manager.Remaining);
+            Assert.IsFalse(_manager.IsRunning);
+            Assert.IsFalse(Fall(_player));
+            Assert.IsFalse(Fall(_opponent));
+            for (int i = 0; i < 100; i++) _manager.TickMatch(.02f);
+            Assert.AreEqual(3, _manager.LivesOf(Side.Player));
+            Assert.AreEqual(3, _manager.LivesOf(Side.Opponent));
+            CollectionAssert.AreEqual(new[] { MatchResult.Draw }, results);
+        }
+
+        [Test]
+        public void M1_BothLoseThreeLives_TwoRespawnsAndOneDraw()
+        {
+            var results = new List<MatchResult>();
+            _manager.MatchEnded += results.Add;
+            _manager.StartMatch();
+            for (int left = 2; left >= 0; left--)
+            {
+                Assert.IsTrue(Fall(_player));
+                Assert.IsTrue(Fall(_opponent));
+                Assert.IsFalse(Fall(_player));
+                Assert.IsFalse(Fall(_opponent));
+                Assert.AreEqual(left, _manager.LivesOf(Side.Player));
+                Assert.AreEqual(left, _manager.LivesOf(Side.Opponent));
+                _manager.TickMatch(2f);
+                if (left > 0)
+                {
+                    Assert.IsEmpty(results);
+                    Assert.IsTrue(_player.gameObject.activeSelf);
+                    Assert.IsTrue(_opponent.gameObject.activeSelf);
+                }
+            }
+            _manager.TickMatch(600f);
+            _manager.TickRespawns(2f);
+            Assert.IsTrue(_player.IsEliminated && _opponent.IsEliminated);
+            CollectionAssert.AreEqual(new[] { MatchResult.Draw }, results);
+        }
+
         private bool Fall(Fighter fighter)
         {
             return _zone.TryReportFall(fighter.GetComponent<BoxCollider>());

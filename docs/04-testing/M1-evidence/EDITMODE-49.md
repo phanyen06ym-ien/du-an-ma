@@ -1,6 +1,9 @@
 # Kết quả EditMode M1 (#49)
 
-Unity 6000.3.30f1 trên Windows. Bản riêng chạy lúc 2026-12-28 17:08:33Z (UTC). Bảng trích từ XML của Unity Test Runner. Không xác nhận kết quả của một commit mới trên develop.
+- **Trước khi bổ sung kiểm tra đồng hồ** — Theo [xác nhận của Yến trên PR #55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55#discussion_r5083622609), ngày 29/12/2026, Unity 6000.3.30f1 chạy EditMode trên commit `2faf7f768b53c7945770fd2444c3db87616891bf` đạt **86/86**, 0 thất bại, 0 bỏ qua.
+- **Sau khi bổ sung kiểm tra đồng hồ** — Commit test `dc06168baf73e6c290dc5a7d602910ba2172db2e`, 2026-12-29 12:21:43Z (UTC), Unity 6000.3.30f1 trên Windows, EditMode đạt **86/86**, 0 thất bại, 0 bỏ qua. Khi người chơi hoặc đối thủ mất mạng cuối sát hạn, thời gian còn lại giữ nguyên sau cả hai lần cập nhật 0,02 giây và 600 giây.
+
+Bảng dưới đây trích từ XML của lần chạy bản tích hợp riêng lúc 17:08:33 UTC ngày 28/12/2026, trước khi bổ sung kiểm tra đồng hồ.
 
 | Ca kiểm thử | Kết quả |
 |---|---|

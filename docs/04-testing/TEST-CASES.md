@@ -24,7 +24,7 @@ Gắn ảnh hoặc video và mã lỗi nếu kết quả khác kỳ vọng.
 
 ## Phần chưa thử đủ
 
-Ngày 29/12/2026 Yến quyết định không quay bù bốn ca “Một phần” trước khi mở PR. Phần thiếu đã có test tự động đạt trên cùng commit, nhưng test trong Editor không thay thế kết quả trên điện thoại.
+Yến thử bù bốn ca “Một phần” trước khi quyết định #53. Test tự động liên quan đã đạt trên cùng commit, nhưng test trong Editor không thay thế kết quả trên điện thoại.
 
 | Ca | Thiếu trên máy | Test tự động liên quan |
 |---|---|---|

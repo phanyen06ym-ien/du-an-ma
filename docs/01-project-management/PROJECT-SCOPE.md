@@ -15,7 +15,7 @@ Mục tiêu của bản đầu là game đối kháng vật lý 3D trên Android
 
 1. Từ APK mở thẳng vào sân, hiển thị hai bên 3 mạng và 10:00. Kéo joystick, camera bám người chơi. Rơi trừ đúng một mạng, còn mạng thì hồi sinh.
 2. Kiểm tra hết mạng, hết giờ, hòa và chơi lại theo [TC01–TC13](../04-testing/TEST-CASES.md). Chạy ít nhất một trận đủ 600 giây. Rời ứng dụng khi đang kéo phải xóa lệnh cũ và chờ xác nhận tiếp tục.
-3. Kiểm tra bố cục ngang ở hai tỷ lệ, ghi thiết bị, phiên bản và kết quả đo FPS trên điện thoại. M1 thu số đo để chốt mục tiêu. Mức trung bình 30 FPS đang là đề xuất cho M4.
+3. Kiểm tra bố cục ngang ở hai tỷ lệ, ghi thiết bị, phiên bản và kết quả đo FPS trên điện thoại. Mục tiêu M4 là trung bình ít nhất 30 FPS trên Galaxy A23.
 4. Theo [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52), ghi nhận ít nhất một trận của một người trên điện thoại. Nêu rõ thiết bị, phiên bản, cảm nhận và ý định chơi lại. Yến đối chiếu [16 gói WBS](WBS.md), lỗi còn mở, mã nguồn và APK trong [biên bản M1](../06-milestone-reports/M1-Prototype/README.md) trước khi quyết định.
 
 ## Ràng buộc và giả định

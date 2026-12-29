@@ -51,12 +51,13 @@
 ## Điều kiện cần Yến xác nhận
 
 - [ ] Chọn commit gắn tag. Sau khi squash merge, kiểm tra `Assets`, `Packages` và `ProjectSettings` giống `88f2554` rồi mới gắn tag trên commit của `develop`.
-- [ ] Chấp nhận hoặc yêu cầu thử tiếp [phần còn thiếu của TC08, TC11, TC12, TC13](../../04-testing/TEST-CASES.md). Ghi người phụ trách và hạn nếu hoãn.
-- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy. Máy thật mới thử Android 12, chưa có minh chứng trên Android 7.1. Thử thêm hoặc ghi lý do hoãn.
-- [ ] Ghi nhận phản hồi rằng lực đẩy làm trận kết thúc nhanh. Chốt thử lại ở M1 hay chuyển việc cân bằng sang M2. Ý định chơi lại chưa chứng minh gameplay đã vui.
-- [ ] Chốt máy tham chiếu, mục tiêu FPS, ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
+- [ ] Thử bù [phần còn thiếu của TC08, TC11, TC12, TC13](../../04-testing/TEST-CASES.md) trên Galaxy A23. Yến thực hiện.
+- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Yến xác nhận game nằm ngang khi cầm dọc máy. Máy thật mới thử Android 12. Nhóm có máy Android 7.1, Yến thử bản 0.1.0 (2) trên máy đó.
+- [x] Lực đẩy làm trận kết thúc nhanh. Ngày 29/12/2026 Yến quyết định chuyển việc cân chỉnh sang M2, WBS 2.3.
+- [x] Ngày 29/12/2026 Yến chốt Galaxy A23 là máy mục tiêu, trung bình ít nhất 30 FPS ở M4. Xem [giới hạn 30 FPS cần gỡ trước khi đo](../../04-testing/PERFORMANCE-TEST.md).
+- [ ] Ghi ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
 
-**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Chưa ghi nhận quyết định chính thức.
+**Người duyệt dự kiến** · Yến. **Ngày duyệt và kết luận** · Chưa ghi nhận. **Việc hoãn** · Cân chỉnh lực đẩy chuyển sang M2.
 
 ## M1 – Phản hồi chơi thử (#52)
 

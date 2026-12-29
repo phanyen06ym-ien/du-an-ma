@@ -129,3 +129,47 @@ Sơ đồ rút gọn các phụ thuộc bắc cầu. Trước khi gộp hồi si
 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) · WBS 1.5.5 | #42 và #49–52 đã đóng. Đối chiếu mã nguồn với APK, kết quả kiểm tra, nhận xét và phần hoãn | 1 ngày làm việc nếu đủ bằng chứng | Yến |
 
 Trong mạng công việc còn lại chỉ có #53. Nếu có đủ minh chứng và nhóm làm ngày 30/12 thì có thể ra quyết định cuối ngày đó, còn 4 ngày lịch đến 03/01. Đây là kịch bản dự kiến. Nếu phải dựng APK mới, Hậu xếp lại lịch cài, đo và thử lại phần bị ảnh hưởng trước khi tính ngày hoàn tất. Nếu thiếu bằng chứng, ghi rõ ở #53 và xử lý theo [quy trình thay đổi](CHANGE-MANAGEMENT.md).
+
+## 6. Đường găng và thời gian dự trữ
+
+Cách tính theo chương III môn Quản lý dự án. Tính xuôi EF = ES + thời lượng, tính ngược LS = LF − thời lượng, dự trữ = LS − ES. Ngày kết thúc tính cả ngày cuối. Tuần nghỉ Tết không tính vào thời lượng.
+
+| Sprint | Số ngày | ES sớm nhất | EF sớm nhất | LS muộn nhất | LF muộn nhất | Dự trữ (ngày) |
+|---|---:|---|---|---|---|---:|
+| 1 | 14 | 14/12 | 27/12 | 18/12 | 31/12 | 4 |
+| 2 | 7 | 28/12 | 03/01 | 01/01 | 07/01 | 4 |
+| 3 | 14 | 04/01 | 17/01 | 08/01 | 21/01 | 4 |
+| 4 | 7 | 18/01 | 24/01 | 22/01 | 28/01 | 4 |
+| 5 | 7 | 25/01 | 31/01 | 29/01 | 11/02 | 4 |
+| 6 | 14 | 08/02 | 21/02 | 12/02 | 25/02 | 4 |
+| 7 | 7 | 22/02 | 28/02 | 26/02 | 04/03 | 4 |
+| 8 | 7 | 01/03 | 07/03 | 05/03 | 11/03 | 4 |
+| 9 | 7 | 08/03 | 14/03 | 12/03 | 18/03 | 4 |
+
+Chín Sprint nối tiếp theo quan hệ kết thúc rồi mới bắt đầu, nên cả chuỗi là đường găng. **4 ngày dự trữ là phần dùng chung của cả dự án**, không phải mỗi Sprint có riêng 4 ngày. Sprint nào trễ 1 ngày thì các Sprint sau còn 3 ngày.
+
+Trong M1, sơ đồ ở mục 5 đã có thứ tự nhưng 16 gói chưa có ước lượng thời lượng. Vì vậy chưa kết luận được đường găng ở mức gói việc.
+
+### Ước lượng trước Sprint 3
+
+Mỗi người nhận gói ghi ba số giờ gồm lạc quan (O), khả năng cao nhất (M) và bi quan (P). Giờ dự kiến theo PERT là (O + 4M + P) / 6. Nhóm điền tại Sprint Planning ngày 04/01, không suy từ ngày mở issue của M1.
+
+| WBS | Người ước lượng | Cần xong trước | O | M | P | Dự kiến |
+|---|---|---|---|---|---|---|
+| 2.1 Nhân vật | — | — | — | — | — | — |
+| 2.2 Thử nghiệm ragdoll | — | — | — | — | — | — |
+| 2.3 HP và đấm | — | — | — | — | — | — |
+| 2.4 Máy đối thủ | — | — | — | — | — | — |
+| 2.5 Âm thanh | — | — | — | — | — | — |
+| 2.6 Giao diện trận | — | — | — | — | — | — |
+| 2.7 Tích hợp và nghiệm thu | — | 2.1 đến 2.6 | — | — | — | — |
+
+### Khi cần rút ngắn lịch
+
+| Cách | Áp dụng cho nhóm | Đánh đổi |
+|---|---|---|
+| Giảm phạm vi | Bỏ bớt gói ưu tiên Vừa của mốc đó | Phải qua [quản lý thay đổi](CHANGE-MANAGEMENT.md) |
+| Dồn lực (crashing) | Người đang rảnh hỗ trợ gói trên đường găng, tối đa 2 người mỗi issue | Tăng giờ công, cập nhật [dự toán](COST-PLAN.md) |
+| Làm song song (fast tracking) | Bắt đầu gói sau trên bản ứng viên khi gói trước chưa gộp | Có thể phải làm lại, ghi vào [sổ rủi ro](RISK-REGISTER.md) |
+
+Rút ngắn gói ngoài đường găng không làm dự án xong sớm hơn.

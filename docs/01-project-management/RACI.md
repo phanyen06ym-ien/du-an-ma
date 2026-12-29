@@ -36,3 +36,32 @@ Yến quản lý phạm vi và quyết định nghiệm thu. Hậu điều phố
 - Theo [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52), Yến chơi ít nhất một trận trên Galaxy A23, Trung tổng hợp và bổ sung nhận xét giả lập. Hậu tham vấn khi nhóm đánh giá lực đẩy.
 - Trước review, tác giả gửi PR và cách kiểm tra cho hai người còn lại theo [CODEOWNERS](../../.github/CODEOWNERS). Người khác tác giả kiểm tra và phê duyệt. A/R không cho phép tự duyệt PR.
 - Nếu thiếu bằng chứng, Trung ghi phần chưa đo, Hậu cập nhật ảnh hưởng đến lịch, Yến quyết định kiểm tra lại hoặc mở yêu cầu thay đổi. Chỉ Yến chốt #53 sau khi tham vấn hai thành viên.
+
+### Kiểm tra tải công việc
+
+Đếm trên 16 gói M1 trong bảng đầu.
+
+| Thành viên | Số gói giữ A | Số gói giữ R |
+|---|---:|---:|
+| Yến | 12 | 10 |
+| Hậu | 2 | 2 |
+| Trung | 2 | 5 |
+
+Yến giữ A ở 12/16 gói và còn quyết định nghiệm thu. Đây là số gói, chưa phải số giờ, nên chưa đủ để kết luận quá tải. Tuy vậy một người vắng có thể chặn nhiều gói. Đề xuất ở Sprint 3 chuyển bớt A của gói kỹ thuật cho người trực tiếp làm. Yến giữ A cho phạm vi và nghiệm thu.
+
+### Ma trận kỹ năng cho M2
+
+Chương V môn Quản lý dự án dùng ma trận này để giao đúng người và lập kế hoạch học. Mỗi người tự điền mức 0 chưa biết, 1 cần hỗ trợ, 2 tự làm được, 3 hướng dẫn được người khác.
+
+| Kỹ năng | Gói cần dùng | Yến | Hậu | Trung |
+|---|---|---|---|---|
+| Dựng model Blender | 2.1 | — | — | — |
+| Hoạt ảnh trong Unity | 2.1 | — | — | — |
+| Vật lý và ragdoll | 2.2 | — | — | — |
+| Lập trình luật trận C# | 2.3 | — | — | — |
+| Hành vi máy đối thủ | 2.4 | — | — | — |
+| Âm thanh | 2.5 | — | — | — |
+| Giao diện Unity UI | 2.6 | — | — | — |
+| Kiểm thử trên Android | 2.7 | — | — | — |
+
+Gói nào không ai đạt mức 2 thì thêm việc học hoặc thử nghiệm trước khi cam kết ngày. Khi lập lịch, mỗi người ghi ngày bận để tránh giao trùng.

@@ -18,6 +18,25 @@ Từ 15 điểm báo Yến trong ngày. Từ 8–14 kiểm tra mỗi ngày đế
 | R06 · 1.5.4 | Khái quát trải nghiệm của một người cho cả nhóm | 3 × 4 = 12 | Trung | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) có một người chơi trên máy thật | Ghi riêng kết quả theo môi trường | Trước khi đổi lực đẩy, thử so sánh hai mức trên cùng máy và ghi phản hồi |
 | R07 · 1.4.5 | Trở lại ứng dụng làm trôi giờ hoặc chạy lệnh cũ | 2 × 4 = 8 | Yến | TC13 mất mạng, tự chạy hoặc có hai hộp thoại | Thử cả khóa máy và đổi ứng dụng khi kéo | Ghi thứ tự sự kiện, kiểm tra lại [cơ chế tạm dừng](../02-mobile-development/APP-LIFECYCLE.md) trên đúng bản |
 | R08 · 6.1 | Nhầm bản Android với sản phẩm đủ chuẩn môn Triển khai | 4 × 5 = 20 | Yến | Thiếu web, API hoặc bằng chứng triển khai cloud | Đối chiếu [bảng INFO3004](../05-sprint-reports/Sprint-01/README.md) với giảng viên | Tách kế hoạch học phần, mở yêu cầu thay đổi nếu dùng chung dự án. Chỉ đóng khi rõ phạm vi và có bằng chứng tương ứng |
+| R09 · 6.1 | Không ghi giờ công nên không biết dự án vượt hay dưới dự toán | 4 × 3 = 12 | Hậu | Hết Sprint 02 chưa có bảng giờ thực tế | Mỗi người ghi giờ theo mã WBS khi đóng issue | Ghi từ Sprint 3, không ước ngược số giờ M1. Đóng khi có đủ giờ của một Sprint và tính được chỉ số ở [dự toán](COST-PLAN.md) |
+
+## Chiến lược ứng phó đề xuất
+
+Theo chương VI môn Quản lý dự án, mỗi rủi ro chọn một trong bốn hướng là tránh, giảm nhẹ, chuyển giao hoặc chấp nhận. Rủi ro từ 15 điểm cần thêm phương án rút lui. Hậu và nhóm xác nhận bảng này.
+
+| Mã | Nhóm rủi ro | Chiến lược | Phương án rút lui |
+|---|---|---|---|
+| R01 | Chất lượng | Giảm nhẹ | Không bắt buộc |
+| R02 | Chất lượng | Giảm nhẹ | Dựng APK mới từ commit ứng viên, ghi mã băm mới và thử lại phần bị ảnh hưởng |
+| R03 | Yêu cầu | Tránh, không dùng số giả lập để chốt mục tiêu | Lùi việc chốt ngưỡng FPS, chỉ công bố số đo của A23 |
+| R04 | Chất lượng | Giảm nhẹ | Không bắt buộc |
+| R05 | Tiến độ | Giảm nhẹ | Ghi M1 chưa đạt, nêu phần thiếu và ngày kiểm tra lại, không gắn tag |
+| R06 | Yêu cầu | Chấp nhận ở M1, thu thêm phản hồi ở M2 | Không bắt buộc |
+| R07 | Chất lượng | Giảm nhẹ | Không bắt buộc |
+| R08 | Yêu cầu | Tránh, hỏi giảng viên trước khi làm thêm | Tách sản phẩm INFO3004 thành kế hoạch riêng, không ghép vào game |
+| R09 | Chi phí | Giảm nhẹ | Không bắt buộc |
+
+Sau khi xử lý, chấm lại P và I. Nếu điểm vẫn từ 15 thì chọn cách khác và lặp lại. Rà toàn bộ sổ ở đầu và cuối mỗi mốc, khi đổi yêu cầu, đổi người hoặc gặp lỗi kỹ thuật lớn. Việc giảm rủi ro cần nhiều công phải có issue và mã WBS.
 
 ## Theo dõi sau xử lý
 

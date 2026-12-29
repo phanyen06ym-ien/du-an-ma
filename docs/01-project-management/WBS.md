@@ -92,6 +92,21 @@ Máy đối thủ làm ở M2 (Yến chọn ngày 23/12/2026, nhóm xác nhận 
 | 6.2 | Yêu cầu và thiết kế | Luật chơi, GDD, SRS, UML | #23, #24, #25, #30 |
 | 6.3 | Cấu hình project và kiểm tra tự động | Project mở được trên máy cả nhóm, PR được kiểm tra | #18 |
 
+### Kiểm tra gói việc trước khi giao
+
+Chương II môn Quản lý dự án nêu sáu tiêu chí để biết một gói đã chia đủ nhỏ. Dùng danh sách này khi tách M2 đến M5.
+
+| Tiêu chí | Câu hỏi | Tình trạng 16 gói M1 |
+|---|---|---|
+| Đo được trạng thái | Biết gói xong hay chưa? | Đạt, theo issue và PR |
+| Có mốc đầu và cuối | Sự kiện nào mở và đóng gói? | Có mốc cuối. Chưa ghi ngày bắt đầu thực tế |
+| Có đầu ra | Bàn giao tệp hoặc kết quả nào? | Đạt, ở cột đầu ra |
+| Ước lượng được | Mất bao nhiêu giờ, bao nhiêu tiền? | **Chưa có** |
+| Thời lượng hợp lý | Xong gọn trong một Sprint? | Có hạn theo Sprint, chưa có giờ riêng |
+| Độc lập | Làm liền mạch, không chờ thêm thông tin? | Phụ thuộc đã ghi trong bảng mục 2 |
+
+M2 bổ sung ước lượng và ngày bắt đầu thực tế theo [Gantt](GANTT.md).
+
 ## 5. Quy tắc cập nhật
 
 - Mỗi gói việc của M1 thành 1 Issue, tối đa 2 người làm. Tiêu đề Issue theo [CONTRIBUTING.md](../../CONTRIBUTING.md).

@@ -42,3 +42,7 @@ stateDiagram-v2
 Trạng thái nằm trong bộ nhớ của tiến trình. Android hủy tiến trình, lưu trận qua lần khởi động mới và đồng bộ trận online nằm ngoài cơ chế này. Khi lỗi, ghi thứ tự callback, tốc độ trước khi dừng, số mạng, thời gian, thiết bị, commit và cách tái hiện. Kiểm tra riêng [input](MOBILE-INPUT.md) nếu nhân vật tự chạy, kiểm tra cờ và tốc độ nếu đồng hồ không tiếp tục.
 
 Bản #54 dùng Unity 6000.3.30f1, IL2CPP ARM64, Development Build 0.1.0 (1). APK được tạo trước commit tích hợp 6145b6c. Khi kiểm thử lại, đối chiếu SHA-256 trong PR và [quy trình Android](../03-software-deployment/ANDROID-BUILD.md). Không dùng kết quả của scene riêng thay cho kiểm thử phiên bản sẽ gắn tag.
+
+## Liên hệ bài giảng Mobile
+
+Bài 02 yêu cầu dọn dẹp tác vụ phụ khi component bị gỡ, nếu không sẽ rò rỉ bộ nhớ hoặc tác vụ chạy tiếp. [MatchHud](../../Assets/_Project/Scripts/UI/MatchHud.cs) làm việc tương đương. OnEnable đăng ký LivesChanged và MatchEnded, OnDisable hủy cả hai rồi trả lại tốc độ thời gian. Khi thêm sự kiện mới ở M2, thêm cả hai phía trong cùng PR.

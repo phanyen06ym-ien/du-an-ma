@@ -46,4 +46,12 @@ Khi mất tiêu điểm hoặc vào nền, PlayerMovement còn gọi Reset trên
 
 Trong #54, cấu hình Android giới hạn vùng vẽ, HUD còn neo theo Screen.safeArea. Joystick dùng Canvas và neo trái dưới, không tự đọc Screen.safeArea. Khi thay thiết bị có vùng khuyết khác, kiểm tra lại cả hai hướng ngang. Nếu lỗi, ghi mã bản, tỷ lệ, vị trí chạm và video theo [ca kiểm thử](../04-testing/TEST-CASES.md).
 
-**Liên hệ bài 01–04 Mobile.** Dữ liệu hướng, trạng thái của từng thành phần, bố cục co giãn và sự kiện chạm được hiện thực bằng C#, Unity UI và Input System. Cấu hình nằm trong prefab, quyền sở hữu lần chạm nằm trong component, vận tốc do bước vật lý quyết định.
+**Liên hệ bài giảng Mobile**
+
+| Bài | Khái niệm trong React Native | Phần tương ứng trong Unity |
+|---|---|---|
+| 02 | State thay đổi thì giao diện vẽ lại | `_pointerId` cho biết ai đang giữ cần. Núm về tâm khi giá trị này bị xóa |
+| 03 | Flexbox và kích thước logic giúp bố cục co giãn | Canvas tham chiếu 1920 × 1080, neo trái dưới |
+| 04 | onPressIn, onPressOut của vùng chạm | PointerDown, PointerUp trên Handle |
+
+Đây là đối chiếu về ý tưởng. Dự án dùng C# và Unity UI, không dùng React Native.

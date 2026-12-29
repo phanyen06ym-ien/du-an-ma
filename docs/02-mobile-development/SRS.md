@@ -109,7 +109,7 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 | NFR01 | Hiệu năng | Trung bình ít nhất 30 FPS trên máy mục tiêu Galaxy A23 | M1 đo, M4 đạt | T, theo [PERFORMANCE-TEST.md](../04-testing/PERFORMANCE-TEST.md) |
 | NFR02 | Hiệu năng | Giới hạn RAM và dung lượng APK: TBD | M4 | T |
 | NFR03 | Độ tin cậy | Chơi 10 trận liên tiếp không bị thoát game (đề xuất) | M4 | T |
-| NFR04 | Tương thích | Cài và chạy được trên Android 7.1 (API 25) trở lên, chip ARM64 | M1 | T |
+| NFR04 | Tương thích | Cài và chạy được trên Android 7.1 (API 25) trở lên, chip ARM64 | M1 trên Android 12, M4 trên Android 7.1 | T |
 | NFR05 | Khả năng tương tác | Game luôn nằm ngang, kể cả khi cầm dọc điện thoại | M1 | T |
 | NFR06 | Khả năng tương tác | Joystick, số mạng, đồng hồ nằm trong vùng an toàn trên ít nhất 2 tỷ lệ màn hình | M1 | D |
 | NFR07 | Bảo trì | Phần tính mạng và thời gian kiểm thử được bằng EditMode, không cần mở scene | M1 | T |

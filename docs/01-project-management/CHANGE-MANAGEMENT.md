@@ -27,3 +27,4 @@ Ghi quyết định Online trước M3. Từ M4 chỉ hoàn thiện nội dung �
 |---|---|---|---|---|
 | 29/12/2026 | Tiêu chí chơi thử M1 giảm từ ba người xuống tối thiểu một người chơi trên điện thoại | Phản hồi về độ vui chưa đại diện, xem R06 | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52), [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Yến xác nhận khi review |
 | 29/12/2026 | Chuyển việc cân chỉnh lực đẩy từ M1 sang M2, gói 2.3 | Thêm việc cho Sprint 4, tính vào ước lượng M2. M1 không đổi | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53), [phản hồi #52](../06-milestone-reports/M1-Prototype/README.md) | Yến |
+| 30/12/2026 | Hoãn thử trên Android 7.1 (NFR04) từ M1 sang M4 | Chưa xác nhận game chạy trên bản Android thấp nhất đã công bố. Cần có máy hoặc giả lập trước M4 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53), [biên bản M1](../06-milestone-reports/M1-Prototype/README.md) | Yến |

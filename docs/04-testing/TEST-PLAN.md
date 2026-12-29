@@ -14,7 +14,7 @@ Phân loại theo chương VII môn Quản lý dự án và bài 00 môn Phát t
 | Nhiều thiết bị | [Thử thiết bị](DEVICE-TEST.md) | Mỗi mốc | Một máy thật, một giả lập |
 | Giao diện, trải nghiệm | Hai tỷ lệ màn hình, phản hồi người chơi | Mỗi mốc | Một người trên điện thoại |
 | Bảo mật | Không lưu bí mật trong app, kiểm tra quyền Android của APK | Trước M5 | Chưa làm |
-| Chấp nhận | Yến đối chiếu tiêu chí và ký biên bản | Cuối mốc | Chờ #53 |
+| Chấp nhận | Yến đối chiếu tiêu chí và ký biên bản | Cuối mốc | M1 đạt ngày 30/12/2026 |
 
 ## Quy tắc
 

@@ -28,7 +28,7 @@ flowchart LR
 
 ## 2. M1 Prototype
 
-**Ngày 29/12/2026 · 15/16 gói đã gộp vào develop, 0 PR triển khai còn mở trong 16 gói, 1 gói chờ nghiệm thu.** Đây là số gói theo trạng thái, không phải phần trăm công sức. Chưa có quyết định phát hành.
+**Ngày 30/12/2026 · Hoàn thành 16/16 gói. Yến nghiệm thu M1 đạt.** Đây là số gói theo trạng thái, không phải phần trăm công sức. Tag [`v0.1.0`](https://github.com/phanyen06ym-ien/du-an-ma/tree/v0.1.0), xem [biên bản M1](../06-milestone-reports/M1-Prototype/README.md).
 
 Đối chiếu [đặc tả](../02-mobile-development/SRS.md), [ca kiểm thử](../04-testing/TEST-CASES.md), [phân công](RACI.md) và [lịch](GANTT.md). Mỗi hàng có một đầu ra riêng. Ví dụ 1.4.3 quyết định kết quả, 1.4.4 hiển thị kết quả và 1.5.1 kiểm chứng độc lập. Có thể thử riêng trước khi đủ phụ thuộc, nhưng chỉ tính hoàn thành khi đầu ra đã được kiểm tra và gộp. Riêng 1.5.5 cần quyết định của Product Owner.
 
@@ -49,7 +49,7 @@ flowchart LR
 | 1.5.2 | APK M1 | APK ARM64 chơi trọn trận và chơi lại. Ghi phiên bản, mã nguồn, máy, ảnh hai tỷ lệ và nơi tải | 1.3.1, 1.3.2, 1.4.1–5 | NFR04–06 · TC01–13 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Đã gộp |
 | 1.5.3 | Hiệu năng | Bảng FPS khi di chuyển và va chạm ghi máy, cấu hình, bản build, thời lượng và giới hạn phép đo | 1.5.2 | NFR01 · đo M1 | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Đã gộp |
 | 1.5.4 | Chơi thử | Ít nhất một người chơi ít nhất một trận trên điện thoại, ghi thiết bị, bản build, cảm nhận lực đẩy và ý định chơi lại | 1.5.2 | Đánh giá FR01, FR02, FR13 | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Đã gộp |
-| 1.5.5 | Nghiệm thu | Biên bản đối chiếu 16 gói, tồn đọng, quyết định của Yến và tag v0.1.0 nếu đạt | 1.2.2, 1.5.1–4 | Toàn bộ M1 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Chờ quyết định |
+| 1.5.5 | Nghiệm thu | Biên bản đối chiếu 16 gói, tồn đọng, quyết định của Yến và tag v0.1.0 nếu đạt | 1.2.2, 1.5.1–4 | Toàn bộ M1 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Đạt 30/12/2026 |
 
 ### Điều kiện chuyển sang nghiệm thu
 

@@ -22,3 +22,23 @@ Ngày 29/12/2026, các PR #54–57 đã gộp. Yến thử trên Galaxy A23, Tru
 - Hậu rà [rủi ro](RISK-REGISTER.md) và công việc bị chặn mỗi ngày. Khi cùng người nhận nhiều việc, lập thêm phương án tuần tự trước khi hứa ngày giao.
 - Nếu dự báo trễ, Yến đưa phương án giảm phạm vi ra nhóm duyệt. Giữ các bước kiểm thử và ghi rõ việc hoãn. Không tự đổi hạn nộp.
 - Tuân thủ [quy trình Git](../../CONTRIBUTING.md). Nếu bản build thay đổi sau khi thử, xác định các ca chịu ảnh hưởng và chạy lại trước khi ký nhận.
+
+## Các bên liên quan
+
+Mức ảnh hưởng và quan tâm là đánh giá đề xuất, nhóm xác nhận.
+
+| Bên | Ảnh hưởng | Quan tâm | Cách làm việc |
+|---|---|---|---|
+| Giảng viên các môn | Cao | Chưa rõ | Gửi câu hỏi về yêu cầu và công nghệ trước M2, lưu câu trả lời vào issue `decision` |
+| Ba thành viên | Cao | Cao | Họp 15 phút hằng ngày trên Zalo, review chéo |
+| Người chơi thử | Thấp | Cao | Ghi phản hồi theo thiết bị và phiên bản |
+
+## Kết thúc mốc và rút kinh nghiệm
+
+Cuối mỗi mốc họp một buổi ngắn. Phân tích cách làm việc, không đánh giá cá nhân.
+
+1. Trước buổi họp, Hậu gom số gói xong, ngày lệch, giờ công, số thay đổi yêu cầu và lỗi.
+2. Mỗi người nêu một việc nên giữ, một việc nên đổi.
+3. Chọn tối đa hai cải tiến, giao người và hạn, ghi vào báo cáo Sprint cuối của mốc.
+
+Khi kết thúc M5, bàn giao APK, mã nguồn, hướng dẫn cài và hướng dẫn chơi. Đối chiếu lại ba tiêu chí thành công trong [điều lệ](PROJECT-CHARTER.md).

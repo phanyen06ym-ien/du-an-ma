@@ -44,6 +44,7 @@
 
 - [ ] Xác định commit phát hành và kiểm chứng bản cài tương ứng. Nếu dựng lại, lưu mã băm mới, chạy lại các phép thử chịu ảnh hưởng và giữ riêng số liệu cũ.
 - [ ] Rà [TC01–TC13](../../04-testing/TEST-CASES.md), đặc biệt trận đủ 600 giây, hai trường hợp hết giờ và bốn góc camera. Ghi kết quả hoặc quyết định xử lý phần thiếu, kèm người phụ trách và hạn.
+- [ ] Quyết định về NFR04 và NFR05 trong [SRS](../../02-mobile-development/SRS.md). Máy thật mới thử Android 12, chưa có minh chứng trên Android 7.1 hoặc khi cầm dọc máy. Thử thêm hoặc ghi lý do hoãn.
 - [ ] Ghi nhận phản hồi rằng lực đẩy làm trận kết thúc nhanh. Chốt thử lại ở M1 hay chuyển việc cân bằng sang M2. Ý định chơi lại chưa chứng minh gameplay đã vui.
 - [ ] Chốt máy tham chiếu, mục tiêu FPS, ngày duyệt, quyết định và lý do tại #53. Chỉ gắn tag khi đạt và cập nhật liên kết tại đây.
 

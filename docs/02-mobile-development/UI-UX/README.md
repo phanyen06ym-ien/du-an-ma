@@ -32,3 +32,21 @@ HUD cập nhật theo Screen.safeArea. [Joystick](../../../Assets/_Project/Prefa
 [PR #54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) ghi nhận Galaxy A23 Android 12 ở 2408 × 1080 và 1920 × 1080 mô phỏng bằng ADB trên cùng máy. Đây là hai tỷ lệ trên một thiết bị. Khi thử thêm máy, lưu tên máy, độ phân giải, bản APK và ảnh lúc chơi, tạm dừng, kết thúc theo [hướng dẫn kiểm thử thiết bị](../../04-testing/DEVICE-TEST.md).
 
 Đối chiếu [ca kiểm thử](../../04-testing/TEST-CASES.md), [điều khiển](../MOBILE-INPUT.md) và [vòng đời ứng dụng](../APP-LIFECYCLE.md). Thanh HP, nút đấm và menu thuộc các mốc sau.
+
+## Luồng màn hình dự kiến cho M3
+
+Bài 05–06 môn Phát triển ứng dụng di động mô tả điều hướng kiểu ngăn xếp. Mở màn hình mới là đặt lên trên, quay lại là bỏ lớp trên cùng. Đề xuất áp dụng như sau, nhóm duyệt khi lập kế hoạch M3.
+
+```mermaid
+flowchart LR
+  M[Menu] -->|Bắt đầu| T[Trận]
+  M -->|Cài đặt| S[Cài đặt]
+  S -->|Quay lại| M
+  T -->|Hết trận| K[Kết quả]
+  K -->|Chơi lại| T
+  K -->|Về menu| M
+```
+
+- Nút quay lại của Android ở Cài đặt đưa về Menu. Trong trận, nút này mở hộp thoại Tạm dừng, không thoát ngay.
+- Vùng chạm của nút có thể rộng hơn hình vẽ để dễ bấm. Thử bằng ngón cái trên điện thoại.
+- Không dùng riêng màu để phân biệt hai bên. Giữ cả tên và số như hiện tại.

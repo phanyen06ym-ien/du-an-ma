@@ -8,6 +8,16 @@ Nhóm Yến, Hậu và Tiến Trung phát triển game đối kháng vật lý 3
 
 Bản phát hành đầu tiên cho phép một người chơi đấu với máy trên Android. Nhóm bàn giao APK đã ký, hướng dẫn cài đặt, mã nguồn có tag, kết quả kiểm thử và các giới hạn đã biết. Xem [phạm vi](PROJECT-SCOPE.md) và [các mốc](MILESTONES.md).
 
+### Tiêu chí thành công
+
+Chương I và VIII môn Quản lý dự án xét ba tiêu chí là đúng hạn, trong ngân sách và đúng yêu cầu.
+
+| Tiêu chí | Cách đo | Nguồn |
+|---|---|---|
+| Đúng hạn | M5 xong ngày 14/03/2027, muộn nhất 18/03/2027 | [Gantt](GANTT.md) |
+| Trong ngân sách | Giờ công thực tế so với 360 giờ, tiền thực chi ghi riêng | [Dự toán](COST-PLAN.md) |
+| Đúng yêu cầu | Qua điều kiện từng mốc, ca kiểm thử có minh chứng | [Mốc](MILESTONES.md), [ca kiểm thử](../04-testing/TEST-CASES.md) |
+
 ## Ai chịu trách nhiệm
 
 | Bên liên quan | Trách nhiệm và quyết định |
@@ -17,6 +27,8 @@ Bản phát hành đầu tiên cho phép một người chơi đấu với máy 
 | Tiến Trung | Tổng hợp kiểm thử luật trận, hiệu năng và phản hồi M1 |
 | Cả nhóm | Phát triển, review chéo và đối chiếu phiên bản khi so sánh phản hồi |
 | Giảng viên từng môn | Xác nhận yêu cầu học phần, nền tảng và hình thức đánh giá |
+
+Dự án chưa xác định người bảo trợ. Đây là mục cần có trong điều lệ, nhóm hỏi giảng viên ai giữ vai trò này. Yến và Hậu chia nhau công việc của quản lý dự án. Yến giữ phạm vi và quyết định, Hậu giữ lịch, điều phối và rủi ro.
 
 ## Giới hạn và quyết định còn mở
 

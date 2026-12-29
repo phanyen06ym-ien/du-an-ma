@@ -7,7 +7,7 @@ Bản thiết kế để ba người viết code khớp nhau trước khi làm p
 - **Luật trận:** [GAME-RULES.md](../GAME-RULES.md)
 - **Yêu cầu:** [SRS.md](../SRS.md)
 
-**Đã có trong code:** `PlayerMovement` (#9), `MatchConfig`, `MatchTimer`, `MatchClock` (#37), `MatchRules`, `MatchResult` (#38). Các lớp khác là dự kiến. Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
+**Trạng thái 29/12/2026** · Các phần của M1 đã tích hợp qua [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54). Sơ đồ dưới đây là bản thiết kế ban đầu. Mã thực tế có điểm khác, ví dụ `MatchHud` hiển thị luôn màn kết quả thay cho lớp `ResultScreen` riêng. Xem [kiến trúc thực tế](../ARCHITECTURE.md). Khi code khác sơ đồ thì sửa sơ đồ trong cùng PR đó.
 
 ## 1. Ca sử dụng
 

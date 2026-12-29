@@ -28,7 +28,7 @@ flowchart LR
 
 ## 2. M1 Prototype
 
-**Ngày 29/12/2026 · 11/16 gói đã gộp vào develop, 4 PR mở, 1 gói chờ nghiệm thu.** Đây là số gói theo trạng thái, không phải phần trăm công sức. Chưa có quyết định phát hành.
+**Ngày 29/12/2026 · 15/16 gói đã gộp vào develop, 0 PR triển khai còn mở trong 16 gói, 1 gói chờ nghiệm thu.** Đây là số gói theo trạng thái, không phải phần trăm công sức. Chưa có quyết định phát hành.
 
 Đối chiếu [đặc tả](../02-mobile-development/SRS.md), [ca kiểm thử](../04-testing/TEST-CASES.md), [phân công](RACI.md) và [lịch](GANTT.md). Mỗi hàng có một đầu ra riêng. Ví dụ 1.4.3 quyết định kết quả, 1.4.4 hiển thị kết quả và 1.5.1 kiểm chứng độc lập. Có thể thử riêng trước khi đủ phụ thuộc, nhưng chỉ tính hoàn thành khi đầu ra đã được kiểm tra và gộp. Riêng 1.5.5 cần quyết định của Product Owner.
 
@@ -45,16 +45,16 @@ flowchart LR
 | 1.4.3 | Kết quả | MatchManager kết luận một lần, hết giờ so mạng, dừng cập nhật khi kết thúc | 1.4.1, 1.4.2 | FR07, FR08, FR12 · TC07–08, TC11 | [#38](https://github.com/phanyen06ym-ien/du-an-ma/issues/38) | [#41](https://github.com/phanyen06ym-ien/du-an-ma/pull/41) | Đã gộp |
 | 1.4.4 | HUD và chơi lại | Hiện mạng, giờ và một kết quả. Chơi lại đặt lại vị trí, 3 mạng và 600 giây | 1.4.3 | FR09–11 · TC09–10 | [#44](https://github.com/phanyen06ym-ien/du-an-ma/issues/44) | [#46](https://github.com/phanyen06ym-ien/du-an-ma/pull/46) | Đã gộp |
 | 1.4.5 | Tạm dừng | Đóng băng đồng hồ và hồi sinh, chỉ chạy khi người chơi xác nhận | 1.4.2, 1.4.4, 1.2.2 | FR15 · TC13 | [#45](https://github.com/phanyen06ym-ien/du-an-ma/issues/45) | [#47](https://github.com/phanyen06ym-ien/du-an-ma/pull/47) | Đã gộp |
-| 1.5.1 | Kiểm thử luật | Báo cáo EditMode ghi commit, số đạt và trượt, kiểm tra không phát kết quả hai lần | 1.4.1, 1.4.2, 1.4.3 | NFR07 · TC03–08, TC11 | [#49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) | [#55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55) | Chờ duyệt |
-| 1.5.2 | APK M1 | APK ARM64 chơi trọn trận và chơi lại. Ghi phiên bản, mã nguồn, máy, ảnh hai tỷ lệ và nơi tải | 1.3.1, 1.3.2, 1.4.1–5 | NFR04–06 · TC01–13 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Chờ duyệt |
-| 1.5.3 | Hiệu năng | Bảng FPS khi di chuyển và va chạm ghi máy, cấu hình, bản build, thời lượng và giới hạn phép đo | 1.5.2 | NFR01 · đo M1 | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Chờ duyệt |
-| 1.5.4 | Chơi thử | Mỗi người chơi một trận trên điện thoại, ghi thiết bị, bản build, cảm nhận lực đẩy và ý định chơi lại | 1.5.2 | Đánh giá FR01, FR02, FR13 | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Chờ duyệt |
+| 1.5.1 | Kiểm thử luật | Báo cáo EditMode ghi commit, số đạt và trượt, kiểm tra không phát kết quả hai lần | 1.4.1, 1.4.2, 1.4.3 | NFR07 · TC03–08, TC11 | [#49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) | [#55](https://github.com/phanyen06ym-ien/du-an-ma/pull/55) | Đã gộp |
+| 1.5.2 | APK M1 | APK ARM64 chơi trọn trận và chơi lại. Ghi phiên bản, mã nguồn, máy, ảnh hai tỷ lệ và nơi tải | 1.3.1, 1.3.2, 1.4.1–5 | NFR04–06 · TC01–13 | [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | [#54](https://github.com/phanyen06ym-ien/du-an-ma/pull/54) | Đã gộp |
+| 1.5.3 | Hiệu năng | Bảng FPS khi di chuyển và va chạm ghi máy, cấu hình, bản build, thời lượng và giới hạn phép đo | 1.5.2 | NFR01 · đo M1 | [#51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) | Đã gộp |
+| 1.5.4 | Chơi thử | Ít nhất một người chơi ít nhất một trận trên điện thoại, ghi thiết bị, bản build, cảm nhận lực đẩy và ý định chơi lại | 1.5.2 | Đánh giá FR01, FR02, FR13 | [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) | Đã gộp |
 | 1.5.5 | Nghiệm thu | Biên bản đối chiếu 16 gói, tồn đọng, quyết định của Yến và tag v0.1.0 nếu đạt | 1.2.2, 1.5.1–4 | Toàn bộ M1 | [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | — | Chờ quyết định |
 
 ### Điều kiện chuyển sang nghiệm thu
 
 - Bản #50 dùng cả tạm dừng và hủy input. Kiểm tra chung TC13 dù mỗi phần có PR riêng. [Điều khiển](../02-mobile-development/MOBILE-INPUT.md) và [vòng đời](../02-mobile-development/APP-LIFECYCLE.md) mô tả hai trách nhiệm này.
-- Đối chiếu bản APK với mã nguồn trước khi so sánh số liệu. #56 ghi nhận LDPlayer, cần phân biệt với điện thoại. #57 cần đủ phản hồi có tên thiết bị của từng thành viên. Xem [rủi ro](RISK-REGISTER.md).
+- [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) đã điều chỉnh tiêu chí chơi thử. Yến chơi trên Galaxy A23, Trung thử thêm trên giả lập. [#56](https://github.com/phanyen06ym-ien/du-an-ma/pull/56) ghi riêng hai môi trường. Xem [rủi ro](RISK-REGISTER.md) trước khi kết luận về độ vui và máy mục tiêu.
 - Yến ghi quyết định vào [biên bản M1](../06-milestone-reports/M1-Prototype/README.md). Chỉ tạo tag trên commit đã kiểm thử khi đạt. Xử lý thay đổi phạm vi theo mục 5.
 
 ## 3. M2 đến M5

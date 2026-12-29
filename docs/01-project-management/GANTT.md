@@ -86,10 +86,10 @@ Mốc M1 là cuối ngày 03/01/2027. Sau ngày 29/12 còn 5 ngày lịch, gồm
 | 1.4.3 | 28/12 → 03/01 | 24/12 | 26/12 | 26/12 | 1 | -8 |
 | 1.4.4 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
 | 1.4.5 | 28/12 → 03/01 | 26/12 | 27/12 | 28/12 | 2 | -6 |
-| 1.5.1 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
-| 1.5.2 | 28/12 → 03/01 | 28/12 | 28/12 | — | — | Chưa chốt |
-| 1.5.3 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
-| 1.5.4 | 28/12 → 03/01 | 28/12 | 29/12 | — | — | Chưa chốt |
+| 1.5.1 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
+| 1.5.2 | 28/12 → 03/01 | 28/12 | 28/12 | 29/12 | 2 | -5 |
+| 1.5.3 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
+| 1.5.4 | 28/12 → 03/01 | 28/12 | 29/12 | 29/12 | 1 | -5 |
 | 1.5.5 | 28/12 → 03/01 | 28/12 | — | — | — | Chưa chốt |
 
 Đối chiếu từng dòng với [issue và PR](WBS.md). Trong 6 gói Sprint 01, camera chậm 1 ngày. Va chạm, hồi sinh và kết quả được gộp sớm. [Báo cáo Sprint 01](../05-sprint-reports/Sprint-01/README.md) giữ nguyên mốc chốt 27/12.
@@ -122,18 +122,10 @@ flowchart LR
 
 Sơ đồ rút gọn các phụ thuộc bắc cầu. Trước khi gộp hồi sinh còn cần luật #23. Đo FPS và chơi thử có thể bắt đầu trên bản ứng viên. Nếu bản đó đổi, phải xác định phép thử nào cần chạy lại.
 
-**CPM cho phần còn lại, kịch bản đề xuất từ 30/12.** Một đơn vị là một ngày lịch có người làm. Giả định chốt APK và rà test độc lập mỗi việc 1 ngày, kiểm tra FPS và phản hồi mỗi việc 1 ngày sau khi xác nhận APK, nghiệm thu 1 ngày. Tính tiến từ 0 và tính lùi từ ngày hoàn tất sớm nhất.
+**Cập nhật cuối ngày 29/12/2026.** #54, #55, #56 và #57 đã gộp. Ba công việc kiểm tra #49, #51, #52 kết thúc sớm 5 ngày so với cuối Sprint. [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) yêu cầu tối thiểu một người chơi trên điện thoại. Phản hồi giả lập được ghi riêng.
 
-| Issue | Trước | ES | EF | LS | LF | Dự trữ nội bộ |
-|---|---|---:|---:|---:|---:|---:|
-| #49 | — | 0 | 1 | 1 | 2 | 1 |
-| #50 | — | 0 | 1 | 0 | 1 | 0 |
-| #51 | #50 | 1 | 2 | 1 | 2 | 0 |
-| #52 | #50 | 1 | 2 | 1 | 2 | 0 |
-| #53 | #49–52 | 2 | 3 | 2 | 3 | 0 |
+| Việc còn lại | Điều kiện | Dự kiến | Người chốt |
+|---|---|---|---|
+| [#53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) · WBS 1.5.5 | #42 và #49–52 đã đóng. Đối chiếu mã nguồn với APK, kết quả kiểm tra, nhận xét và phần hoãn | 1 ngày làm việc nếu đủ bằng chứng | Yến |
 
-ES/EF là mốc bắt đầu/kết thúc sớm, LS/LF là mốc muộn. Hai đường găng giả định đi từ #50 qua #51 hoặc #52 đến #53. Tổng 3 ngày, dư 2 ngày lịch đến hạn nếu làm liên tục. Trung phụ trách cả hai nhánh. Nếu phải làm tuần tự, cần 4 ngày, dư 1 ngày. Với lịch chỉ làm 30–31/12, cả hai phương án đều thiếu thời gian.
-
-**Hành động.** Ngày 30/12 Yến xác nhận quyền tải và bản dùng để đo, Trung đối chiếu #55. Ngày 31/12 cả nhóm đối chiếu #56, #57. Nếu thiếu người hoặc bản thay đổi, Hậu báo ngay cho Yến, xếp lại lịch kiểm tra và chốt người trực. Không bỏ kiểm thử hoặc gắn tag sớm. Nếu chưa đủ bằng chứng trước hạn, ghi chưa đạt ở #53 và mở [yêu cầu thay đổi](CHANGE-MANAGEMENT.md). Không tự dời hạn nộp.
-
-Chưa có ba ước lượng lạc quan, khả dĩ nhất và bi quan cho từng việc. Khi người làm cung cấp, Hậu tính PERT bằng (O + 4M + P)/6 và cập nhật lại đường găng.
+Trong mạng công việc còn lại chỉ có #53. Nếu có đủ minh chứng và nhóm làm ngày 30/12 thì có thể ra quyết định cuối ngày đó, còn 4 ngày lịch đến 03/01. Đây là kịch bản dự kiến. Nếu phải dựng APK mới, Hậu xếp lại lịch cài, đo và thử lại phần bị ảnh hưởng trước khi tính ngày hoàn tất. Nếu thiếu bằng chứng, ghi rõ ở #53 và xử lý theo [quy trình thay đổi](CHANGE-MANAGEMENT.md).

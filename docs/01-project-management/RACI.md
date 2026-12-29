@@ -20,7 +20,7 @@ Yến quản lý phạm vi và quyết định nghiệm thu. Hậu điều phố
 | 1.5.1 | [Kiểm thử luật #49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) | A | C | R |
 | 1.5.2 | [APK M1 #50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) | A/R | C | C |
 | 1.5.3 | [Hiệu năng #51](https://github.com/phanyen06ym-ien/du-an-ma/issues/51) | A | C | R |
-| 1.5.4 | [Chơi thử #52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | A/R | R | R |
+| 1.5.4 | [Chơi thử #52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) | A/R | C | R |
 | 1.5.5 | [Nghiệm thu #53](https://github.com/phanyen06ym-ien/du-an-ma/issues/53) | A/R | C | C |
 
 ### Điều phối và bàn giao
@@ -33,6 +33,6 @@ Yến quản lý phạm vi và quyết định nghiệm thu. Hậu điều phố
 | Tổng kết Sprint | A | R | C | [Báo cáo](../05-sprint-reports/Sprint-01/README.md) phân biệt số liệu và nhận xét |
 | Đối chiếu bản cài, mã nguồn và kết quả | A/R | C | R | Yến cấp quyền bản thử, Trung ghi đúng tệp và máy trong báo cáo |
 
-- #52 do Trung tổng hợp. Yến và Hậu cũng phải tự chơi và gửi nhận xét. Mỗi người có trách nhiệm thực hiện dù chỉ một người được giao issue.
+- Theo [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52), Yến chơi ít nhất một trận trên Galaxy A23, Trung tổng hợp và bổ sung nhận xét giả lập. Hậu tham vấn khi nhóm đánh giá lực đẩy.
 - Trước review, tác giả gửi PR và cách kiểm tra cho hai người còn lại theo [CODEOWNERS](../../.github/CODEOWNERS). Người khác tác giả kiểm tra và phê duyệt. A/R không cho phép tự duyệt PR.
 - Nếu thiếu bằng chứng, Trung ghi phần chưa đo, Hậu cập nhật ảnh hưởng đến lịch, Yến quyết định kiểm tra lại hoặc mở yêu cầu thay đổi. Chỉ Yến chốt #53 sau khi tham vấn hai thành viên.

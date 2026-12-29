@@ -44,7 +44,7 @@ Hồ sơ hỗ trợ gồm [khung tài liệu #21](https://github.com/phanyen06ym
 | Kiểm thử scene riêng chưa bảo đảm chạy cả trận | Kiểm tra từ scene khởi động đến Chơi lại trên APK | Yến ghi máy và bản cài ở [#50](https://github.com/phanyen06ym-ien/du-an-ma/issues/50) |
 | Số ca thay đổi theo nhánh | Ghi commit, môi trường và tập test cùng kết quả | Trung đối chiếu [#49](https://github.com/phanyen06ym-ien/du-an-ma/issues/49) với phiên bản tích hợp |
 
-**Kế hoạch tới 03/01.** Xác nhận cùng bản APK, rà báo cáo kiểm thử, FPS và phản hồi của ba người. Đối chiếu [rủi ro](../../01-project-management/RISK-REGISTER.md) trước [quyết định M1](https://github.com/phanyen06ym-ien/du-an-ma/issues/53). Chưa tạo tag khi thiếu minh chứng.
+**Kế hoạch tới 03/01.** Xác nhận cùng bản APK, rà báo cáo kiểm thử, FPS và phản hồi của ba người theo kế hoạch ban đầu. Sau Sprint, [#52](https://github.com/phanyen06ym-ien/du-an-ma/issues/52) đã chốt tối thiểu một người chơi trên điện thoại. [#57](https://github.com/phanyen06ym-ien/du-an-ma/pull/57) ghi nhận kết quả ngày 29/12, thuộc Sprint 02. Đối chiếu [rủi ro](../../01-project-management/RISK-REGISTER.md) trước [quyết định M1](https://github.com/phanyen06ym-ien/du-an-ma/issues/53). Chưa tạo tag khi thiếu minh chứng.
 
 ## Đối chiếu ba học phần · bổ sung ngày 29/12
 

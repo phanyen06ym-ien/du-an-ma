@@ -45,3 +45,15 @@ Ngày 29/12, [báo cáo kiểm thử](../04-testing/TEST-REPORT.md) đã có c�
 Mỗi lần rà soát lưu ngày, mã, P và I mới, người xác nhận, liên kết bằng chứng và lần kiểm tra tiếp theo trong issue nhãn `risk`. Chưa giảm điểm nếu mới có phương án. Ngày 30/12 ưu tiên quyền truy cập APK, phạm vi INFO3004 và lịch review. Ngày 31/12 đối chiếu kết quả thực tế trước khi báo cáo #53.
 
 Luật rơi đã thống nhất ở [#23](https://github.com/phanyen06ym-ien/du-an-ma/issues/23). Nếu kỳ vọng giữa hai test khác nhau, đối chiếu [GAME-RULES](../02-mobile-development/GAME-RULES.md) trước khi sửa code. Sang M2, Hậu rà lại tải vật lý khi thêm ragdoll và sai lệch trạng thái nếu cân nhắc online.
+
+## Theo dõi M2 · #67
+
+Đề xuất rà vào cuối mỗi tuần và ngay khi xuất hiện dấu hiệu dưới đây. Người theo dõi ghi mã build, bằng chứng và kết quả thử lại.
+
+| Mã | Dấu hiệu | Ảnh hưởng | Theo dõi | Phòng ngừa và xử lý |
+|---|---|---|---|---|
+| M2-01 | Hai nhân vật rung hoặc FPS trung bình dưới 30 trên A23 | Khó điều khiển | Hậu | So cùng scene từ tuần đầu, giảm số khớp hoặc dùng thân đơn |
+| M2-02 | HP bằng 0 và KillZone cùng trừ mạng | Sai kết quả | Yến | Dùng một cổng xử lý mất mạng, chặn phát hành đến khi ca hồi quy đạt |
+| M2-03 | Máy tự lao khỏi mép trên sân trống | Không thử được trận đầy đủ | Hậu | Thử bốn cạnh, ưu tiên hướng về tâm rồi kiểm tra lại |
+| M2-04 | Giữ joystick làm mất lần chạm nút đấm | Không thể vừa đi vừa đánh | Trung | Tách mã ngón tay, kiểm tra cả hai thứ tự chạm trên A23 |
+| M2-05 | Prefab chưa có ngày 12/01 | Chậm tích hợp | Yến | Thử luật bằng khối M1, chạy lại với prefab thật trước nghiệm thu |

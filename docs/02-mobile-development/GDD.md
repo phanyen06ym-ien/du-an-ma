@@ -57,7 +57,7 @@ flowchart LR
 |---|---|---|---|
 | Di chuyển | Joystick ảo góc dưới bên trái | M1 | PR #22 |
 | Đẩy | Lao vào đối thủ, không có nút riêng | M1 | Chưa làm |
-| Đấm | Nút bên phải màn hình | M2 | Đề xuất |
+| Đấm | Nút bên phải màn hình | M2 | FR18 |
 | Túm và ném | | | Chưa chốt |
 | Nhảy | | | Chưa chốt |
 
@@ -87,13 +87,15 @@ Bản đầu có 1 nhân vật. Thử nghiệm ragdoll: [RAGDOLL.md](RAGDOLL.md)
 
 Bản đầu người chơi đấu với 1 nhân vật do máy điều khiển, dùng chung luật, tốc độ và số mạng với người chơi.
 
-Đề xuất hành vi tối thiểu:
+Hành vi tối thiểu từ M2 (FR21, #64), ưu tiên tránh mép trước khi truy đuổi.
 
 1. Tiến lại gần người chơi.
-2. Đẩy người chơi về phía mép gần nhất.
+2. Đấm khi vào tầm và đẩy người chơi về phía mép qua va chạm.
 3. Quay vào giữa khi chính mình đứng sát mép.
 
-Máy làm ở mốc nào và có mấy mức độ khó: Chưa chốt. Khi chưa có máy, M1 dùng khối đứng yên để thử lực đẩy.
+M2 thay khối đứng yên của M1 bằng đối thủ máy. Số mức khó vẫn để mở. Máy dùng cùng giới hạn di chuyển, tầm đấm và hồi chiêu với người chơi.
+
+Trong trận, giữ joystick để di chuyển và chạm nút đấm bằng ngón khác. Nhân vật nghiêng theo đà, lấy lại thăng bằng sau va chạm. Khi hết giờ, HUD hiển thị kết quả theo thứ tự mạng rồi HP, bằng cả hai thì hòa. Xem [luật trận](GAME-RULES.md), [thiết kế đấm](COMBAT-SYSTEM.md) và [kiểm chứng FR16–FR21](SRS.md).
 
 ## 9. Sàn đấu
 
@@ -138,7 +140,7 @@ Tài nguyên lấy từ bên ngoài phải ghi nguồn và giấy phép theo m�
 | Mốc | Game có gì |
 |---|---|
 | M1 Prototype | Sàn, joystick, camera, đẩy nhau, 3 mạng, đồng hồ, kết quả |
-| M2 Vertical slice | Một trận hoàn chỉnh: nhân vật thật, HP, đấm, âm thanh, giao diện |
+| M2 Vertical slice | Một trận hoàn chỉnh với máy, nhân vật 3D, HP, đấm, âm thanh, giao diện |
 | M3 Alpha | Đủ tính năng, có menu |
 | M4 Beta | Đủ nội dung, sửa lỗi, tối ưu |
 | M5 Gold | Phát hành APK đã ký |
@@ -153,7 +155,6 @@ Tài nguyên lấy từ bên ngoài phải ghi nguồn và giấy phép theo m�
 
 | Câu hỏi | Ai chốt | Cần trước |
 |---|---|---|
-| Máy đối thủ làm ở M1 hay M2? | Cả nhóm | Sprint Planning gần nhất |
 | Có mấy mức độ khó? | Cả nhóm | Khi làm máy đối thủ |
 | Có nút nhảy không? | Cả nhóm | Kết thúc M1 |
 | Có túm và ném không? | Cả nhóm | Bắt đầu M2 |

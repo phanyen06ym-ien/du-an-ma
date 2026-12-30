@@ -112,3 +112,47 @@ M2 bổ sung ước lượng và ngày bắt đầu thực tế theo [Gantt](GAN
 - Mỗi gói việc của M1 thành 1 Issue, tối đa 2 người làm. Tiêu đề Issue theo [CONTRIBUTING.md](../../CONTRIBUTING.md).
 - GitHub là nguồn trạng thái hiện tại. Khi chốt Sprint, cập nhật ngày đối chiếu, PR và số gói cùng lúc.
 - Thêm hoặc bỏ gói việc thì mở Issue `change-request` theo [CHANGE-MANAGEMENT.md](CHANGE-MANAGEMENT.md). Mã đã bỏ không dùng lại.
+
+## 4. Kế hoạch M2 · 04–24/01/2027
+
+Mục tiêu là cài APK trên Galaxy A23 và chơi trọn một trận offline với máy. Cột trước ghi STT nội bộ, dấu # dành cho issue GitHub. 2.0 là phần quản lý và thiết kế dùng chung. Xem [lịch](GANTT.md), [phân công](RACI.md) và [rủi ro](RISK-REGISTER.md).
+
+| STT | Gói | Đầu ra kiểm tra được | Cần xong trước |
+|---|---|---|---|
+| 1 | 2.0 | [#63](https://github.com/phanyen06ym-ien/du-an-ma/issues/63) · Phân rã WBS và điều kiện bàn giao | M1 đạt |
+| 2 | 2.0 | [#64](https://github.com/phanyen06ym-ien/du-an-ma/issues/64) · GDD và SRS xác định FR21 | 1 |
+| 3 | 2.0 | [#65](https://github.com/phanyen06ym-ien/du-an-ma/issues/65) · Ba sơ đồ UML và trách nhiệm lớp | 2 |
+| 4 | 2.0 | [#66](https://github.com/phanyen06ym-ien/du-an-ma/issues/66) · Thiết kế di chuyển và phép thử ragdoll | 2 |
+| 5 | 2.0 | [#67](https://github.com/phanyen06ym-ien/du-an-ma/issues/67) · Gantt, RACI, sổ rủi ro | 1 |
+| 6 | 2.1 | Model Blender đúng tỉ lệ sân | 2 |
+| 7 | 2.1 | Rig biến dạng được ở khuỷu và gối | 6 |
+| 8 | 2.1 | Prefab dùng chung cho người và máy | 7 |
+| 9 | 2.1 | Clip đứng, đi, chạy và đấm chuyển được trong Unity | 8 |
+| 10 | 2.1 | Sân có collider, KillZone và hai điểm xuất hiện | 2 |
+| 11 | 2.2 | Tăng tốc và hãm khi thả cần | 4 |
+| 12 | 2.2 | Xoay theo hướng cần, không đổi hướng khi cần ở tâm | 11 |
+| 13 | 2.2 | Lảo đảo rồi tự cân bằng sau va chạm | 11,12 |
+| 14 | 2.2 | Bật ragdoll và lấy lại điều khiển | 8,13 |
+| 15 | 2.2 | Bảng đo hai lực và hai cấu hình trên A23 | 10,14 |
+| 16 | 2.2 | Biên bản chọn cấu hình kèm số đo | 15 |
+| 17 | 2.3 | HP mỗi mạng đúng FR16 | 3 |
+| 18 | 2.3 | Hitbox chỉ trừ một lần mỗi đòn | 17 |
+| 19 | 2.3 | Đòn trúng đẩy đúng hướng, có phản ứng | 13,18 |
+| 20 | 2.3 | Hết HP và rơi cùng lượt chỉ mất một mạng | 17,18 |
+| 21 | 2.3 | Kết quả hết giờ theo FR19 | 20 |
+| 22 | 2.4 | Máy thu hẹp khoảng cách trên sân trống | 10,12 |
+| 23 | 2.4 | Máy đấm đúng tầm và đẩy bằng va chạm | 19,22 |
+| 24 | 2.4 | Máy đổi hướng trước mép khi không bị đẩy | 22 |
+| 25 | 2.5 | Tiếng bước chân và va chạm theo sự kiện | 9,13 |
+| 26 | 2.5 | Tiếng đấm, rơi và kết quả phát một lần | 19,21 |
+| 27 | 2.6 | Hai thanh HP khớp dữ liệu khi hồi sinh | 20 |
+| 28 | 2.6 | Vừa giữ cần vừa bấm đấm trên Android | 18 |
+| 29 | 2.6 | HUD ngang không che vùng điều khiển | 27,28 |
+| 30 | 2.7 | Unit test HP, sát thương, mạng và hòa đạt | 21 |
+| 31 | 2.7 | Chạy trọn trận với máy trên scene tích hợp | 9,16,21,23,24,25,26,29 |
+| 32 | 2.7 | Ghi FPS và phản hồi đa chạm trên A23 với APK ứng viên | 31,33 |
+| 33 | 2.7 | Xuất APK ứng viên cài được từ scene đã kiểm tra | 30,31 |
+| 34 | 2.7 | Biên bản quyết định online M3 có lý do | 32 |
+| 35 | 2.7 | PO nghiệm thu APK, báo cáo và gắn tag v0.2.0 khi đạt | 5,32,34 |
+
+Chỉ đề nghị phát hành khi có kết quả FR16–FR21, bằng chứng đo trên máy thật, quyết định vật lý và quyết định phạm vi M3. Nếu APK thay đổi sau kiểm thử, ghi lại mã bản dựng và chạy lại các ca bị ảnh hưởng.

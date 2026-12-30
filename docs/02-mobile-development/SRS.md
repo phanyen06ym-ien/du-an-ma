@@ -76,10 +76,10 @@ Người chơi điện thoại, không cần kỹ năng đặc biệt, điều k
 | FR07 | Một bên hết mạng thì trận kết thúc, bên còn lại thắng | M1 | Cao | T | TC07 |
 | FR08 | Hết giờ thì bên nhiều mạng hơn thắng, bằng mạng thì hòa | M1 | Cao | T | TC08 |
 | FR12 | Trận đã kết thúc thì không trừ thêm mạng và đồng hồ dừng | M1 | Cao | T | TC11 |
-| FR16 | Mỗi mạng bắt đầu với 100 HP, HP không xuống dưới 0 | M2 | Cao | T | Viết ở M2 |
-| FR17 | HP về 0 thì mất đúng 1 mạng, còn mạng thì hồi sinh với 100 HP | M2 | Cao | T | Viết ở M2 |
-| FR18 | Một đòn đánh chỉ trừ HP một lần | M2 | Cao | T | Viết ở M2 |
-| FR19 | Hết giờ mà bằng mạng thì bên nhiều HP hơn thắng, bằng HP thì hòa | M2 | Cao | T | Viết ở M2 |
+| FR16 | Mỗi mạng bắt đầu với 100 HP, HP không xuống dưới 0 | M2 | Cao | T | M2-16 |
+| FR17 | HP về 0 thì mất đúng 1 mạng, còn mạng thì hồi sinh với 100 HP | M2 | Cao | T | M2-17 |
+| FR18 | Một đòn đánh chỉ trừ HP một lần | M2 | Cao | T | M2-18 |
+| FR19 | Hết giờ mà bằng mạng thì bên nhiều HP hơn thắng, bằng HP thì hòa | M2 | Cao | T | M2-19 |
 
 Từ M2, FR19 thay phần "bằng mạng thì hòa" của FR08.
 
@@ -90,14 +90,14 @@ Từ M2, FR19 thay phần "bằng mạng thì hòa" của FR08.
 | FR09 | Trong trận luôn hiện số mạng của hai bên và thời gian còn lại | M1 | Cao | D | TC09 |
 | FR10 | Hết trận hiện đúng một kết quả: thắng, thua hoặc hòa | M1 | Cao | T | TC07, TC08 |
 | FR11 | Bấm chơi lại thì mạng, đồng hồ và vị trí trở về như đầu trận | M1 | Cao | T | TC10 |
-| FR20 | Trong trận hiện HP của hai bên | M2 | Cao | D | Viết ở M2 |
+| FR20 | Trong trận hiện HP của hai bên | M2 | Cao | D | M2-20 |
 
 ### 3.4 Đối thủ và ứng dụng
 
 | Mã | Yêu cầu | Mốc | Ưu tiên | Cách kiểm | Ca |
 |---|---|---|---|---|---|
 | FR15 | Rời ứng dụng giữa trận thì đồng hồ tạm dừng, quay lại thì hỏi trước khi chơi tiếp | M1 | Vừa | T | TC13 |
-| FR21 | Máy điều khiển được một nhân vật, theo cùng luật với người chơi | TBD | Cao | D | Viết khi chốt mốc |
+| FR21 | Máy tiếp cận, đấm trong tầm, đẩy và tránh mép theo cùng luật với người chơi | M2 | Cao | D | M2-21 |
 | FR22 | Lưu âm lượng và độ nhạy, mở lại game vẫn còn | M3 | Vừa | T | Viết ở M3 |
 
 ## 4. Yêu cầu phi chức năng
@@ -133,6 +133,18 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 | Mã | Còn thiếu | Cần trước |
 |---|---|---|
 | FR04 | Thời gian chờ và bảo vệ khi hồi sinh | Khi làm phần mất mạng của M1 |
-| FR21 | Máy đối thủ làm ở mốc nào | Sprint Planning gần nhất |
 | NFR02 | Giới hạn RAM và dung lượng APK | Bắt đầu M4 |
 | NFR03 | Có giữ mức 10 trận không | Bắt đầu M4 |
+
+## 8. Kiểm chứng M2 · #64
+
+Áp dụng [luật trận](GAME-RULES.md) cho cả hai bên. Đây là ca thiết kế, chưa có kết quả chạy. Đối chiếu số liệu HUD với trạng thái trận và lưu video trên Android.
+
+| Ca | Yêu cầu | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| M2-16 | FR16 | Bắt đầu, gây sát thương vượt HP còn lại | Ban đầu 100 HP, giá trị nhỏ nhất là 0 |
+| M2-17 | FR17 | Cho bên còn 2 mạng hết HP rồi chạm KillZone trước hồi sinh | Còn 1 mạng, xuất hiện lại với 100 HP. Lặp lại ở mạng cuối thì kết thúc |
+| M2-18 | FR18 | Một cú đấm chạm hai collider trong nhiều bước vật lý | Chỉ một lần trừ sát thương, đòn kế tiếp được tính riêng |
+| M2-19 | FR19 | Hết 600 giây ở 2–1 mạng, rồi 2–2 với HP 40–60 và 60–60 | Bên thứ nhất thắng, bên thứ hai thắng, hòa theo thứ tự |
+| M2-20 | FR20 | Lần lượt đánh mỗi bên, sau đó hồi sinh | Chỉ thanh bên trúng giảm, thanh của bên hồi sinh trở về đầy |
+| M2-21 | FR21 | Đứng yên giữa sân, cho máy từ xa tới gần. Đặt máy hướng ra từng cạnh, không tác động lực ngoài | Khoảng cách giảm, máy đấm trong tầm và đẩy khi va chạm. Ở cả bốn cạnh máy đổi hướng trước khi rơi. Lặp M2-16 đến M2-19 cho máy |

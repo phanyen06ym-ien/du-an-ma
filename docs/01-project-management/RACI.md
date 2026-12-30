@@ -65,3 +65,20 @@ Chương V môn Quản lý dự án dùng ma trận này để giao đúng ngư�
 | Kiểm thử trên Android | 2.7 | — | — | — |
 
 Gói nào không ai đạt mức 2 thì thêm việc học hoặc thử nghiệm trước khi cam kết ngày. Khi lập lịch, mỗi người ghi ngày bận để tránh giao trùng.
+
+## M2 · #67
+
+Yến nhận toàn bộ nhóm A. Vai trò các gói còn lại là đề xuất cho Sprint Planning, chưa giao issue.
+
+| WBS | Đầu ra | Yến | Hậu | Trung |
+|---|---|---|---|---|
+| 2.0 | #63 WBS, #67 lịch và rủi ro | A/R | C | C |
+| 2.0 | #64 luật, #65 UML, #66 vật lý | A/R | C | C |
+| 2.1 | Nhân vật và sân | A/R | C | R |
+| 2.2 | Thử nghiệm vật lý | C | A/R | R |
+| 2.3 | HP và chiến đấu | A/R | R | C |
+| 2.4 | Đối thủ máy | C | A/R | I |
+| 2.5 | Âm thanh | I | C | A/R |
+| 2.6 | HUD và điều khiển | A/R | I | C |
+| 2.7 | Kiểm thử và đo máy | C | R | A/R |
+| 2.7 | APK, quyết định M3 và nghiệm thu | A/R | C | C |

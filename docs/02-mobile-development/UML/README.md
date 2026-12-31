@@ -317,3 +317,90 @@ Trong lúc một nhân vật chờ hồi sinh, trận vẫn ở `Playing` và đ
 | Chờ bao lâu thì hồi sinh? | `MatchConfig.RespawnDelay` |
 | Vừa hồi sinh có được bảo vệ không? | `Fighter` |
 | Máy đối thủ (M2) đưa hướng di chuyển vào bằng cách nào? | Có thể phải tách phần đọc action khỏi `PlayerMovement` |
+
+<a id="m2"></a>
+
+## M2 · Thiết kế gameplay #65
+
+### Sơ đồ lớp
+
+```mermaid
+classDiagram
+    class ICommandSource {
+        <<interface>>
+        +ReadMove()
+        +ConsumePunch()
+    }
+    TouchInput ..|> ICommandSource
+    BotInput ..|> ICommandSource
+    FighterMotor --> ICommandSource
+    Punch --> ICommandSource
+    Punch --> MatchManager : ReportHit
+    KillZone --> MatchManager : ReportFall
+    MatchManager *-- "2" FighterState
+    class FighterState {
+        +int hp
+        +int lives
+        +bool respawning
+    }
+    MatchManager --> MatchRules : Evaluate
+    MatchManager --> MatchHud : Notify
+```
+
+### Trạng thái của một đấu sĩ
+
+```mermaid
+stateDiagram-v2
+    [*] --> SanSang
+    SanSang --> Dam : nhận lệnh hợp lệ
+    Dam --> SanSang : hết hồi chiêu
+    SanSang --> MatThangBang : trúng đòn
+    Dam --> MatThangBang : bị ngắt đòn
+    MatThangBang --> SanSang : đứng vững
+    SanSang --> MatMang : rơi hoặc hết HP
+    Dam --> MatMang : rơi hoặc hết HP
+    MatThangBang --> MatMang : rơi hoặc hết HP
+    MatMang --> HoiSinh : còn mạng và còn giờ
+    HoiSinh --> SanSang : còn giờ và hết chờ, đặt lại thân và HP
+    HoiSinh --> [*] : hết giờ, so mạng trước khi hồi sinh
+    MatMang --> [*] : hết mạng
+```
+
+Trạng thái trận có ưu tiên cao hơn. Hết giờ hoặc đối thủ hết mạng sẽ dừng mọi trạng thái trên, kể cả khi đang hồi sinh.
+
+### Trình tự một đòn trúng
+
+```mermaid
+sequenceDiagram
+    participant I as ICommandSource
+    participant P as Punch
+    participant M as MatchManager
+    participant F as FighterMotor
+    participant H as MatchHud
+    P->>I: ConsumePunch()
+    I-->>P: Có lệnh
+    P->>M: ReportHit(attackId, target)
+    alt Trận đang chạy và đòn hợp lệ
+        M->>H: Cập nhật HP
+        alt HP còn dương
+            M->>F: Áp lực đẩy
+        else HP bằng 0
+            M->>M: Khóa lượt sống và trừ một mạng
+            M->>H: Cập nhật số mạng ngay
+            alt Hết mạng hoặc hết giờ
+                M->>H: Hiện kết quả một lần
+            else Còn mạng và còn giờ
+                M->>M: Bắt đầu chờ, đồng hồ trận tiếp tục chạy
+                alt Hết giờ trước hoặc cùng lúc hết chờ
+                    M->>M: So mạng cả hai bên, chỉ so HP nếu bằng mạng
+                    M->>H: Chốt kết quả một lần và hủy hồi sinh
+                else Hết chờ khi trận vẫn đang chạy
+                    M->>F: Đặt lại tại điểm xuất hiện
+                    M->>H: Cập nhật 100 HP
+                end
+            end
+        end
+    else Trùng đòn hoặc đã khóa
+        M-->>P: Bỏ qua
+    end
+```

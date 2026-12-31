@@ -22,6 +22,7 @@ Khi trúng đòn, tạm giảm điều khiển và cho thân nghiêng theo xung 
 1. Giữ nguyên scene, vị trí, khối lượng, bước vật lý và cấu hình đồ họa. Lấy J là xung lực chuẩn của bản thử, ghi giá trị thực và đơn vị N·s trước khi chạy.
 2. Với mỗi phương án, thử 1 và 2 nhân vật ở J và 1,5J. Lặp mỗi tổ hợp 3 lần, mỗi lần 60 giây gồm đứng yên, đổi hướng, va chạm và phục hồi. Với một nhân vật, phát xung lực từ bộ thử tại cùng điểm.
 3. Ghi mã build, FPS trung bình, quãng trượt, thời gian lấy lại điều khiển, số lần rung kéo dài, xuyên sàn và phản hồi người thử. Lưu video cùng [báo cáo](../04-testing/TEST-REPORT.md).
-4. Loại cấu hình xuyên sàn hoặc kẹt điều khiển. Ưu tiên hybrid nếu cả ba lượt hai nhân vật đạt trung bình 30 FPS trở lên và người thử nhận biết hướng đánh tốt hơn. Nếu không, giữ thân đơn khi đạt kiểm tra điều khiển. Nếu cả hai lỗi, sửa và đo lại. Mốc 30 FPS là tiêu chí so sánh đề xuất cho M2, NFR01 vẫn nghiệm thu ở M4.
+4. Đặt giới hạn thử nghiệm 60 FPS cho cả hai phương án theo [quy trình đo](../04-testing/PERFORMANCE-TEST.md) trước khi chạy. Mỗi mức lực với hai nhân vật cần đủ ba lượt trung bình từ 30 FPS trở lên. Mục tiêu tối ưu là 45 FPS. Không yêu cầu đạt 60 FPS.
+5. Loại phương án xuyên sàn, kẹt điều khiển hoặc dưới ngưỡng tối thiểu. Nếu cả hai đạt, ưu tiên phương án đạt 45 FPS ổn định hơn. Khi hiệu năng tương đương, chọn hybrid nếu người thử nhận biết hướng đánh tốt hơn, nếu không thì giữ thân đơn. Nếu cả hai đều không đạt, sửa và đo lại.
 
 Chưa có số đo M2. Ghi quyết định sau thử nghiệm ở WBS 2.2.

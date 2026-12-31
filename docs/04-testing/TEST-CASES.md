@@ -1,4 +1,6 @@
-# Ca kiểm thử M1
+# Ca kiểm thử trận đấu
+
+## M1
 
 Dùng cùng bản build khi so sánh thiết bị. Kỳ vọng về luật lấy từ [GAME-RULES.md](../02-mobile-development/GAME-RULES.md), mã yêu cầu lấy từ [SRS.md](../02-mobile-development/SRS.md).
 
@@ -23,3 +25,15 @@ Gắn ảnh hoặc video và mã lỗi nếu kết quả khác kỳ vọng.
 | TC13 | FR14, FR15 | Đang kéo joystick thì chuyển ứng dụng, rồi quay lại | Nhân vật không tự chạy, đồng hồ tạm dừng, game hỏi trước khi chơi tiếp | Đạt · rời game khi đang giữ cần, dừng ở 09:07, không tự chạy. Khóa máy cũng dừng |
 
 Muốn thử nhanh TC06 và TC08, dùng bản build có thời gian trận ngắn hơn và ghi rõ trong kết quả. Vẫn phải chạy đủ 600 giây ít nhất một lần.
+
+## M2 · Hết giờ khi chờ hồi sinh (M2-19a)
+
+Dùng bản thử có thời gian chờ hồi sinh lớn hơn 0. Cho B mất hai mạng và hồi sinh xong, A còn đủ 3 mạng. Cho A rơi khi thời gian trận còn ngắn hơn thời gian chờ. Xác nhận A đã mất đúng một mạng và đang chờ trước khi đồng hồ về 0.
+
+| Lượt | Tại thời điểm hết giờ | Kết quả mong đợi | Trạng thái |
+|---|---|---|---|
+| 1 | A là người chơi, còn 2 mạng và đang chờ. Máy B còn 1 mạng trên sân | HUD người chơi hiện Thắng | Chưa chạy |
+| 2 | A là máy, còn 2 mạng và đang chờ. Người chơi B còn 1 mạng trên sân | HUD người chơi hiện Thua | Chưa chạy |
+| 3 | Lặp lượt 1, đặt thời điểm hết chờ trùng bước hết giờ | A thắng, không xuất hiện lại | Chưa chạy |
+
+Quay HUD từ trước lúc rơi đến sau thời gian chờ. Kiểm tra đồng hồ dừng ở 0, mạng giữ nguyên 2–1, chỉ hiện kết quả một lần. Bấm chơi lại và kiểm tra cả hai có 3 mạng, không còn lệnh hồi sinh cũ. Ghi mã build, thiết bị và video vào [báo cáo](TEST-REPORT.md).

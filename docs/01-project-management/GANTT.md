@@ -175,3 +175,19 @@ Mỗi người nhận gói ghi ba số giờ gồm lạc quan (O), khả năng c
 | Làm song song (fast tracking) | Bắt đầu gói sau trên bản ứng viên khi gói trước chưa gộp | Có thể phải làm lại, ghi vào [sổ rủi ro](RISK-REGISTER.md) |
 
 Rút ngắn gói ngoài đường găng không làm dự án xong sớm hơn.
+
+## Lịch thực hiện M2 · #67
+
+Ngày trong tháng 01/2027, tính cả hai đầu. Đây là lịch đề xuất theo [STT trong WBS](WBS.md), chưa phải số giờ PERT đã xác nhận. Các gói có thể chạy song song, từng đầu ra vẫn phải đủ phụ thuộc trước khi bàn giao.
+
+| Gói | 04–10/01 | 11–17/01 | 18–24/01 | Mốc kiểm tra |
+|---|---|---|---|---|
+| 2.0 | 04–05 | | | Khóa phạm vi FR21 |
+| 2.1 | 05–10 | 11–12 | | Prefab và sân dùng được |
+| 2.2 | 06–10 | 11–14 | | So lực và chọn cấu hình |
+| 2.3 | 06–10 | 11–14 | | Kiểm tra trừ mạng một lần |
+| 2.4 | 09–10 | 11–16 | | Máy tránh mép và đánh |
+| 2.5, 2.6 | | 11–17 | | Nghe và thấy phản hồi khi đánh |
+| 2.7 | | 15–17 | 18–24 | Unit test → tích hợp 18 → APK 19 → A23 20–21 → sửa và thử lại 22 → quyết định M3 ngày 23 → nghiệm thu 24 |
+
+Nếu thử nghiệm 2.2 trễ ngày 14, dùng thân đơn để tích hợp và tiếp tục đo riêng. Nếu ca mất mạng hoặc kết thúc sai, hoãn tag và báo Yến đánh giá lại lịch.

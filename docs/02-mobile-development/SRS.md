@@ -74,7 +74,7 @@ Người chơi điện thoại, không cần kỹ năng đặc biệt, điều k
 | FR05 | Bắt đầu trận, mỗi bên có 3 mạng | M1 | Cao | T | TC05 |
 | FR06 | Đồng hồ đếm ngược từ 600 giây và không xuống dưới 0 | M1 | Cao | T | TC06 |
 | FR07 | Một bên hết mạng thì trận kết thúc, bên còn lại thắng | M1 | Cao | T | TC07 |
-| FR08 | Hết giờ thì bên nhiều mạng hơn thắng, bằng mạng thì hòa | M1 | Cao | T | TC08 |
+| FR08 | Hết giờ thì so số mạng còn lại kể cả bên đang chờ hồi sinh. Bên nhiều mạng hơn thắng, bằng mạng thì hòa ở M1 | M1 | Cao | T | TC08 |
 | FR12 | Trận đã kết thúc thì không trừ thêm mạng và đồng hồ dừng | M1 | Cao | T | TC11 |
 | FR16 | Mỗi mạng bắt đầu với 100 HP, HP không xuống dưới 0 | M2 | Cao | T | M2-16 |
 | FR17 | HP về 0 thì mất đúng 1 mạng, còn mạng thì hồi sinh với 100 HP | M2 | Cao | T | M2-17 |
@@ -106,7 +106,7 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 
 | Mã | Đặc tính | Yêu cầu | Mốc | Cách kiểm |
 |---|---|---|---|---|
-| NFR01 | Hiệu năng | Trung bình ít nhất 30 FPS trên máy mục tiêu Galaxy A23 | M1 đo, M4 đạt | T, theo [PERFORMANCE-TEST.md](../04-testing/PERFORMANCE-TEST.md) |
+| NFR01 | Hiệu năng | Galaxy A23 cần trung bình ít nhất 30 FPS. Mục tiêu tối ưu là 45 FPS. Giới hạn bản thử là 60 FPS | M1 đo, M4 đạt | T, theo [PERFORMANCE-TEST.md](../04-testing/PERFORMANCE-TEST.md) |
 | NFR02 | Hiệu năng | Giới hạn RAM và dung lượng APK: TBD | M4 | T |
 | NFR03 | Độ tin cậy | Chơi 10 trận liên tiếp không bị thoát game (đề xuất) | M4 | T |
 | NFR04 | Tương thích | Cài và chạy được trên Android 7.1 (API 25) trở lên, chip ARM64 | M1 trên Android 12, M4 trên Android 7.1 | T |
@@ -146,5 +146,6 @@ Nhóm theo các đặc tính chất lượng của ISO/IEC 25010:2023. Số có 
 | M2-17 | FR17 | Cho bên còn 2 mạng hết HP rồi chạm KillZone trước hồi sinh | Còn 1 mạng, xuất hiện lại với 100 HP. Lặp lại ở mạng cuối thì kết thúc |
 | M2-18 | FR18 | Một cú đấm chạm hai collider trong nhiều bước vật lý | Chỉ một lần trừ sát thương, đòn kế tiếp được tính riêng |
 | M2-19 | FR19 | Hết 600 giây ở 2–1 mạng, rồi 2–2 với HP 40–60 và 60–60 | Bên thứ nhất thắng, bên thứ hai thắng, hòa theo thứ tự |
+| M2-19a | FR08, FR10, FR19 | A vừa mất một mạng, còn 2 và đang chờ hồi sinh. B còn 1 mạng, đang trên sân. Để đồng hồ về 0 rồi đảo vai | Bên còn 2 mạng thắng ngay trong cả hai lượt. Không hồi sinh muộn hay đổi kết quả. Xem [ca kiểm thử](../04-testing/TEST-CASES.md) |
 | M2-20 | FR20 | Lần lượt đánh mỗi bên, sau đó hồi sinh | Chỉ thanh bên trúng giảm, thanh của bên hồi sinh trở về đầy |
 | M2-21 | FR21 | Đứng yên giữa sân, cho máy từ xa tới gần. Đặt máy hướng ra từng cạnh, không tác động lực ngoài | Khoảng cách giảm, máy đấm trong tầm và đẩy khi va chạm. Ở cả bốn cạnh máy đổi hướng trước khi rơi. Lặp M2-16 đến M2-19 cho máy |

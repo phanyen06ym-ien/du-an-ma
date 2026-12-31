@@ -95,7 +95,7 @@ Hành vi tối thiểu từ M2 (FR21, #64), ưu tiên tránh mép trước khi t
 
 M2 thay khối đứng yên của M1 bằng đối thủ máy. Số mức khó vẫn để mở. Máy dùng cùng giới hạn di chuyển, tầm đấm và hồi chiêu với người chơi.
 
-Trong trận, giữ joystick để di chuyển và chạm nút đấm bằng ngón khác. Nhân vật nghiêng theo đà, lấy lại thăng bằng sau va chạm. Khi hết giờ, HUD hiển thị kết quả theo thứ tự mạng rồi HP, bằng cả hai thì hòa. Xem [luật trận](GAME-RULES.md), [thiết kế đấm](COMBAT-SYSTEM.md) và [kiểm chứng FR16–FR21](SRS.md).
+Trong trận, giữ joystick để di chuyển và chạm nút đấm bằng ngón khác. Nhân vật nghiêng theo đà, lấy lại thăng bằng sau va chạm. Khi hết giờ, HUD hiển thị kết quả theo thứ tự mạng rồi HP, bằng cả hai thì hòa. Nếu A đang chờ hồi sinh với 2 mạng và B đứng trên sân với 1 mạng thì A thắng ngay, không cần quay lại sân. Xem [luật trận](GAME-RULES.md), [thiết kế đấm](COMBAT-SYSTEM.md) và [kiểm chứng FR16–FR21](SRS.md).
 
 ## 9. Sàn đấu
 

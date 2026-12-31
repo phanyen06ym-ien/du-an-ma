@@ -361,7 +361,8 @@ stateDiagram-v2
     Dam --> MatMang : rơi hoặc hết HP
     MatThangBang --> MatMang : rơi hoặc hết HP
     MatMang --> HoiSinh : còn mạng và còn giờ
-    HoiSinh --> SanSang : đặt lại thân và HP
+    HoiSinh --> SanSang : còn giờ và hết chờ, đặt lại thân và HP
+    HoiSinh --> [*] : hết giờ, so mạng trước khi hồi sinh
     MatMang --> [*] : hết mạng
 ```
 
@@ -385,11 +386,18 @@ sequenceDiagram
             M->>F: Áp lực đẩy
         else HP bằng 0
             M->>M: Khóa lượt sống và trừ một mạng
-            alt Còn mạng và còn giờ
-                M->>F: Đặt lại tại điểm xuất hiện
-                M->>H: Cập nhật mạng và 100 HP
-            else Kết thúc
+            M->>H: Cập nhật số mạng ngay
+            alt Hết mạng hoặc hết giờ
                 M->>H: Hiện kết quả một lần
+            else Còn mạng và còn giờ
+                M->>M: Bắt đầu chờ, đồng hồ trận tiếp tục chạy
+                alt Hết giờ trước hoặc cùng lúc hết chờ
+                    M->>M: So mạng cả hai bên, chỉ so HP nếu bằng mạng
+                    M->>H: Chốt kết quả một lần và hủy hồi sinh
+                else Hết chờ khi trận vẫn đang chạy
+                    M->>F: Đặt lại tại điểm xuất hiện
+                    M->>H: Cập nhật 100 HP
+                end
             end
         end
     else Trùng đòn hoặc đã khóa

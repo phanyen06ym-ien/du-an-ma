@@ -53,4 +53,6 @@ Các thành phần mới dưới đây là đề xuất triển khai. Xem [ba s�
 | MatchManager | Đòn hợp lệ, KillZone và đồng hồ | Sở hữu HP, mạng và trạng thái trận, dùng MatchRules để so kết quả |
 | MatchHud, âm thanh | Sự kiện HP, mất mạng, kết quả | Hiển thị và phát âm thanh một lần trên mỗi chuyển trạng thái |
 
+Mỗi bước, MatchManager xử lý các lần mất mạng trước khi xét hết giờ, rồi mới xử lý hồi sinh nếu trận vẫn chạy. MatchRules nhận số mạng từ dữ liệu trận kể cả khi đối tượng trên sân đang ẩn. Trạng thái chờ không đồng nghĩa với bị loại. Nếu A còn 2 mạng đang chờ và B còn 1 mạng trên sân, A thắng khi hết giờ. Khóa kết quả, hủy bộ đếm hồi sinh và chỉ gửi một sự kiện kết thúc cho HUD.
+
 Khi tạm dừng, khóa cả hai nguồn lệnh và đồng hồ. Khi chơi lại, xóa lệnh chờ, mã đòn, vận tốc và dữ liệu trận cũ trước khi mở điều khiển. Bot chỉ phát lệnh, không trực tiếp sửa HP hoặc vị trí.

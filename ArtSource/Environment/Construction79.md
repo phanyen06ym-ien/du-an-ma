@@ -17,7 +17,7 @@ Unity Test Runner đạt 10/10 PlayMode và 86/86 EditMode. Chạy lại hai ca 
 | ConstructionArenaKeepsSpawnAndCameraAfterEdgeFall | Hai nhân vật xuất hiện trên sàn. Người chơi đứng sát mép trái, rơi qua trigger do trọng lực, còn 2 mạng. Đối thủ còn 3. Camera giữ độ cao, bám lại người chơi khi hồi sinh đúng điểm. |
 | PrototypeStartsRespawnsAndReplays | Đối thủ mất từng mạng qua KillZone, hồi sinh khi còn mạng. Trận kết thúc và chơi lại được. |
 
-Chưa đo trên Android. Khi thử trên thiết bị, đặt giới hạn thử nghiệm 60 FPS, ghi tên máy, phiên bản Android, thời lượng và FPS trung bình. Ngưỡng đạt tối thiểu 30 FPS, mục tiêu 45 FPS.
+Galaxy A23 (Android 12), ba lượt 60 giây đạt 44,89 / 44,89 / 44,90 FPS. Trung bình 44,90 FPS, đạt tối thiểu 30 FPS, còn dưới mục tiêu 45 FPS. Giới hạn thử nghiệm 60 FPS. [Ảnh và số liệu](../../docs/04-testing/M2-evidence/arena79/README.md)
 
 ## Xuất lại từ Blender 5.2.2
 

@@ -1,0 +1,4 @@
+run,seconds,intervals,fps,mean_ms,p95_ms,max_ms,over50ms,min_overlap,focus_misses,battery_start_C,battery_end_C
+run1,59.9846,2693,44.89,22.27,33.03,33.97,0,79,0,26.8,27.6
+run2,59.9849,2693,44.89,22.27,33.2,33.9,0,83,0,27.6,28.2
+run3,59.9957,2694,44.9,22.27,22.69,34.06,0,82,0,28.2,28.5
